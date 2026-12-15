@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>rk-forge 教程目录 · 讨论稿</title>
+<style>
+:root{--paper:#f7f8f5;--ink:#183730;--quiet:#526961;--line:#dbe4dd;--accent:#086858;--green:#e1f1ea;--warm:#f8ecd6;--mono:ui-monospace,'Cascadia Code',monospace}*{box-sizing:border-box}html{scroll-padding-block-start:25px}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.75 system-ui,'Noto Sans CJK SC','Microsoft YaHei',sans-serif}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #dd921c;outline-offset:3px}a{color:var(--accent);text-underline-offset:4px}b{font-weight:650}button{border:0;background:none;padding:0}code{font-family:var(--mono);font-size:.92em}main,header>div{width:min(1190px,92vw);margin:auto}header{background:#133d36;color:#f5faf6;border-bottom:4px solid #d9b270}header>div{padding:24px 0 25px}header h1{font-size:clamp(27px,3.2vw,39px);letter-spacing:-.03em;margin:12px 0 5px;font-weight:660;line-height:1.4}header h1 span{color:#9ed3bc;font-weight:550;font-family:var(--mono);font-size:.83em;margin-right:.4em}header p{color:#d5e9e1;margin:0;max-width:865px;font-size:15px}.mast,.bar,.actions,.filter,.brand,.stamp{display:flex;align-items:center;gap:9px}.mast,.bar{justify-content:space-between}.stamp,.eyebrow{font-size:12px;letter-spacing:.08em;font-weight:600}.stamp{color:#cdded7;letter-spacing:.03em;font-weight:450}.brand{color:#f1dbb0;font-size:13px;letter-spacing:.06em}.brand:before{content:'';border:2px solid #e6c282;width:11px;height:11px;border-radius:3px;box-shadow:inset 0 0 0 3px #133d36,inset 0 0 0 6px #e6c282}.bar{margin-top:22px;gap:14px;flex-wrap:wrap}.filter,.actions{flex-wrap:wrap}.profile{font-size:14px;padding:6px 13px;background:#fff;border:1px solid #d1ded6;border-radius:8px;font-weight:520}.profile:hover{border-color:#327967}.profile[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}input{background:white;border:1px solid #c8d7ce;border-radius:8px;padding:7px 12px;font-size:14px;width:220px;min-width:0}.explain{font-size:15px;color:var(--quiet);margin:14px 0 19px;max-width:980px}.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:40px;border-top:1px solid var(--line);padding-top:19px}aside{position:sticky;top:10px;align-self:start;max-height:calc(100vh - 20px);overflow:auto}nav{padding-right:5px}nav a{display:block;font-size:14px;padding:6px 13px;text-decoration:none;color:#254940;border-left:2px solid transparent;margin:2px 0;border-radius:0 6px 6px 0}nav a:hover,nav a.active{background:#e5f0e9;border-left-color:#197565;color:#08584c}.group{color:#62766f;margin:19px 0 6px 13px}.group:first-child{margin-top:6px}.asidefooter{margin:24px 13px;color:var(--quiet);font-size:13px}#mobile{display:none}article{min-width:0}.tools{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--quiet);padding-top:3px}.actions{gap:15px}.actions button,.empty button{color:var(--accent);font-weight:550}.actions button:hover,.empty button:hover{text-decoration:underline}section{margin:28px 0 37px}section h2{font-size:clamp(20px,2.1vw,25px);line-height:1.4;font-weight:660;margin:0 0 13px;display:flex;gap:12px;align-items:baseline}.num{font-family:var(--mono);font-size:15px;color:var(--accent);font-weight:500;letter-spacing:.03em}details{background:#fff;border-radius:11px;border:1px solid var(--line);margin:8px 0;overflow:hidden}details[open]{border-color:#aeccbd}summary{list-style:none;display:flex;align-items:center;gap:15px;padding:15px 19px;cursor:pointer}summary:focus-visible{outline-offset:-4px}summary::-webkit-details-marker{display:none}summary:hover{background:#f3f9f6}.label{font-size:12px;background:var(--green);color:#105d4f;flex-shrink:0;text-align:center;min-width:76px;padding:2px 9px;border-radius:6px;font-weight:600;letter-spacing:.01em}.label.muted{background:#edf0f4;color:#445368}.label.core{background:var(--warm);color:#855515}.ttl{flex:1;min-width:0;line-height:1.55;font-weight:590}.chev{flex-shrink:0;width:9px;height:9px;transform:rotate(45deg);border-right:1.7px solid #447569;border-bottom:1.7px solid #447569;margin:0 5px 4px 0}details[open] .chev{transform:rotate(225deg);margin:5px 5px 0 0}.inside{padding:0 20px 18px;font-size:15px;color:#243f38}ol{margin:0 0 14px 0;list-style:none;counter-reset:lesson;padding:0}li{padding:10px 0;border-top:1px solid #eaf0eb;display:grid;grid-template-columns:32px 1fr;gap:7px;counter-increment:lesson;align-items:baseline}li:before{content:counter(lesson,decimal-leading-zero);font-size:12px;color:#5b796e;font-family:var(--mono)}.check{border-left:3px solid #75ab92;background:#f0f7f3;padding:11px 15px;font-size:14px;margin:0;border-radius:0 8px 8px 0}.check b{color:var(--accent);margin-right:12px;white-space:nowrap}.reference{padding-top:10px;border-top:1px solid #e8ede8;margin:10px 0}.footnote,footer{font-size:13px;color:var(--quiet)}footer{padding:22px 0 42px;border-top:1px solid var(--line)}footer a{float:right}.empty{padding:36px 0}.empty button{margin-left:10px}[hidden]{display:none!important}.nojs{font-size:14px}.js{display:none}body.live .js{display:flex}
+@media(max-width:960px){.layout{grid-template-columns:1fr;gap:12px;padding-top:14px}aside{display:none}body.live #mobile{display:block;width:100%;padding:8px 9px;font-size:14px;border-radius:7px;background:white;border:1px solid var(--line)}.bar{align-items:stretch}input{width:100%}.explain{font-size:14px}section{margin:22px 0 30px}}
+@media(max-width:600px){.stamp,.brand{font-size:11px}.brand{letter-spacing:0}.mast{gap:5px}header>div{padding:18px 0}header p{font-size:14px}.bar{margin-top:15px}.filter{gap:6px}.profile{font-size:13px;padding:5px 8px}summary{padding:14px 12px;gap:10px}.label{min-width:0;font-size:11px;padding:2px 6px}.ttl{font-size:15px}.inside{padding:0 13px 13px;font-size:14px}li{grid-template-columns:23px 1fr;gap:4px}.actions{gap:10px}.check{padding:9px 12px}.chev{width:8px;height:8px}.tools{font-size:12px}.num{font-size:13px}}
+@media print{body{background:white;font-size:11pt}header{background:none;border-color:#666}header,header *{color:black!important}header>div{padding:0}aside,.js,.actions,body.live .js,body.live #mobile,.mast,footer a{display:none!important}.layout{display:block}details{break-inside:avoid}summary{padding:7px}li{padding:4px 0}section{margin:16px 0}h2{break-after:avoid}.chev{display:none}}
+.labbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:17px 0 8px;font-size:14px}.labbar label{display:flex;align-items:center;gap:7px;cursor:pointer;color:#075f50;font-weight:620}.labbar input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px;margin:0;padding:0}.labbar select{padding:5px 10px;border-radius:7px;border:1px solid #b7c8c0;background:white}.labbar small{font-size:13px;color:#536e62}.labinfo{margin:2px 0 14px;font-size:14px;color:#415e54}.labinfo b{margin-right:9px}.labinfo.source{margin:14px 0 4px}.labinfo.progress{margin-bottom:0}.labinfo.progress b{color:#885619}.labinfo.source b{color:#086858}.labinfo.gear{background:#f5f7f6;border-radius:6px;padding:9px 12px}.label.gear{color:#535578;background:#efeff9}.label.log{color:#8b5814;background:#fbefd9}body.labmode section h2 .num{display:none}.tools span{font-variant-numeric:tabular-nums}.explain{max-width:1060px}
+@media(max-width:600px){.labbar{gap:8px}.labbar small{display:none}.labbar select{font-size:13px}.labinfo{font-size:13px}.labinfo.gear{padding:8px 10px}summary{align-items:flex-start}.chev{margin-top:5px}details[open] .chev{margin-top:8px}}
+</style></head>
+<body id="top"><header><div><div class="mast"><span class="brand">ROCKCHIP · 嵌入式 Linux</span><span class="stamp">目录讨论稿　2026.12.15</span></div><h1><span>rk-forge</span>教程目录</h1><p>只要你改过一段 C 程序，能看懂变量、条件和循环，就可以从这里开始。没用过串口、没写过指针、没在终端里敲过命令，都可以跟着练。只学手头那块板，不要求先学 i.MX6ULL。</p></div></header>
+<main><div class="bar js"><div class="filter" role="group" aria-label="按学习路线筛选"><button class="profile" data-for="all" aria-pressed="true">全部目录</button><button class="profile" data-for="b35" aria-pressed="false">RK3506B</button><button class="profile" data-for="b56" aria-pressed="false">RK3568 Linux</button><button class="profile" data-for="android" aria-pressed="false">RK3568 Android</button><button class="profile" data-for="b58" aria-pressed="false">RK3588</button><button class="profile" data-for="sim" aria-pressed="false">暂时无板</button></div><input type="search" id="find" placeholder="在当前路线搜课，如串口" aria-label="按标题和内容搜索"></div>
+<div class="labbar js" id="labbar"><label><input type="checkbox" id="lab">只看外设实验</label><select id="kind" aria-label="按器材和学习方式筛选" hidden><option value="">全部实验</option><option>板载起步</option><option>配件选修</option><option>记录排查</option><option>驱动基础</option></select><small id="labhelp">可按器材选课，也可以搜索芯片型号、总线或厂商章节。</small></div>
+<p id="explain" class="explain">这是拟建目录。展开章名查看小节和实验，文末可对照已有材料。</p>
+<div class="layout"><aside><nav aria-label="篇目"><div class="eyebrow group">新手从这里开始</div>
+<a href="#part1" data-nav="part1">第一次上电</a>
+<a href="#part2" data-nav="part2">第一个 Linux 程序</a>
+<div class="eyebrow group">继续学 Linux</div>
+<a href="#part3" data-nav="part3">读懂启动记录</a>
+<a href="#part4" data-nav="part4">从源码构建系统</a>
+<a href="#part5" data-nav="part5">Linux 应用编程</a>
+<div class="eyebrow group">选一块板做项目</div>
+<a href="#part6" data-nav="part6">RK3506B 工业 Linux</a>
+<a href="#part7" data-nav="part7">RK3568 Linux 驱动</a>
+<a href="#part8" data-nav="part8">RK3568 Android 应用</a>
+<a href="#part9" data-nav="part9">RK3588 端侧 AI 与媒体</a>
+<div class="eyebrow group">查阅</div>
+<a href="#part10" data-nav="part10">随用随查</a></nav><div class="asidefooter"><a href="#top">回到顶部选板 ↑</a></div></aside>
+<article><select id="mobile" aria-label="跳到所选篇目"><option value="">跳至篇目…</option><option value="part1">第一次上电</option><option value="part2">第一个 Linux 程序</option><option value="part3">读懂启动记录</option><option value="part4">从源码构建系统</option><option value="part5">Linux 应用编程</option><option value="part6">RK3506B 工业 Linux</option><option value="part7">RK3568 Linux 驱动</option><option value="part8">RK3568 Android 应用</option><option value="part9">RK3588 端侧 AI 与媒体</option><option value="part10">随用随查</option></select>
+<div class="tools js"><span id="result" aria-live="polite"></span><div class="actions"><button id="expand">展开全部</button><button id="fold">收起全部</button><button id="print">打印本路线</button></div></div>
+<div class="empty" hidden>这条路线里没找到匹配的章节。<button id="reset">清除筛选</button></div>
+<section id="part1"><h2><span class="num">01</span>第一次上电</h2>
+<details data-route="linux" open><summary><span class="label ">入门</span><span class="ttl">从单片机的 main 函数讲起</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>以前给单片机烧一个程序，现在开发板里都装了什么？</span></li>
+<li><span>分清开发电脑和开发板，看看一条命令要在哪边输入</span></li>
+<li><span>从板上丝印找到型号和版本，按资料核对电源、调试口和串口电平</span></li>
+<li><span>打开串口终端，按本板资料选择端口和波特率，学会把开机时显示的文字保存下来</span></li>
+</ol>
+<p class="check"><b>动手检查</b>在自己的板卡照片上标出供电口和调试口。没有板就用课程配图。下面只选一个入口。</p>
+</div></details>
+<details data-route="b35"><summary><span class="label ">RK3506B</span><span class="ttl">用串口看正点原子 ATK-DLRK3506B 开机</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>认出仓库里叫 AES 的这块板，接好串口，先保留现有系统</span></li>
+<li><span>观察不插 SD 卡时的启动记录，找到登录提示和系统版本</span></li>
+<li><span>认识 SD 卡和板载闪存两条启动路，确认哪份镜像可供恢复</span></li>
+</ol>
+<p class="check"><b>动手检查</b>保存一次从上电到登录的记录，指出用什么判断启动介质。看不出来的部分留到启动课再查。</p>
+</div></details>
+<details data-route="b56"><summary><span class="label ">RK3568</span><span class="ttl">在正点原子 ATK-DLRK3568 上登录 Linux</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>核对底板和核心板版本，分清调试串口和用于烧录的 USB 口</span></li>
+<li><span>识别现有系统。出厂装的是 Android 时，怎样保留它并选择 Linux 实验环境？</span></li>
+<li><span>跟随板载存储 eMMC 的启动记录，找到 Linux 版本和登录提示</span></li>
+</ol>
+<p class="check"><b>动手检查</b>保存这次启动用的板型、系统和串口记录。暂不具备切换系统的条件时，先读配套日志。</p>
+</div></details>
+<details data-route="b58"><summary><span class="label ">RK3588</span><span class="ttl">在迅为 iTOP-RK3588 上找到 Linux 控制台</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>对照板型确认电源、散热和调试串口，辨认当前系统</span></li>
+<li><span>不接屏幕也能学：从串口登录，查看系统版本和存储设备</span></li>
+<li><span>有屏幕时对照桌面和串口，判断系统已经启动到了哪一步</span></li>
+</ol>
+<p class="check"><b>动手检查</b>仅凭串口记录判断 Linux 有没有运行。桌面没出现时，给出下一步要查的地方。</p>
+</div></details>
+<details data-route="sim"><summary><span class="label ">暂时无板</span><span class="ttl">用已有日志跟一次开机</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>打开一份带板型和版本的串口记录，区分电脑发出的命令和板子返回的文字</span></li>
+<li><span>对照一份正常记录和一份中途停止的记录，找出最后一个相同的步骤</span></li>
+<li><span>准备电脑上的 Linux 终端。Windows 读者在这里先跟下一篇的 WSL 2 安装小节做一遍</span></li>
+</ol>
+<p class="check"><b>动手检查</b>标注手里这份日志能说明什么。没有硬件时，供电、接线和实际启动介质留待开发板实验。</p>
+</div></details>
+</section>
+<section id="part2"><h2><span class="num">02</span>第一个 Linux 程序</h2>
+<details data-route="linux"><summary><span class="label ">入门</span><span class="ttl">登录以后，先在板上做点什么？</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>读懂命令提示符，试试查看当前目录和命令帮助</span></li>
+<li><span>新建一份文本，换个目录找回来，认识相对路径和绝对路径</span></li>
+<li><span>谁能读写这份文件？从一次权限错误认识用户和文件权限</span></li>
+<li><span>运行一个程序再停掉它，看看进程和单片机主循环有什么不同</span></li>
+<li><span>系统开机多久了？读出内核提供的运行时间，把结果保存到文件</span></li>
+</ol>
+<p class="check"><b>动手检查</b>独立保存两次运行时间，解释哪个数字在增长。无板时在电脑的 Linux 环境完成。</p>
+</div></details>
+<details data-route="linux"><summary><span class="label ">入门</span><span class="ttl">在电脑上编译第一份 C 程序</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>已经用 Linux 的读者检查现有环境，Windows 读者用 WSL 2 在电脑里运行 Linux</span></li>
+<li><span>从终端编辑、编译和运行一份 C 程序，读懂第一条编译错误</span></li>
+<li><span>用 Git 取得课程示例，改一行输出，再查看自己改了什么</span></li>
+<li><span>从一段文本里读出秒数，边写程序边补字符串、指针和函数参数</span></li>
+</ol>
+<p class="check"><b>动手检查</b>在电脑上运行一个小工具，给它已知的秒数，核对它换算出的时、分、秒。不会写文件读取也能先测换算逻辑。</p>
+</div></details>
+<details data-route="linux"><summary><span class="label ">入门</span><span class="ttl">把电脑上的程序送到开发板</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>用 C 标准库打开和读取 <code>/proc/uptime</code>，取出开机秒数，给读不到文件的情况加一句说明</span></li>
+<li><span>为什么电脑上的程序放到板子上不一定能跑？认识交叉编译和 ARM 的 32 位、64 位目标</span></li>
+<li><span>只安装本板需要的编译器，检查生成的程序适合哪种处理器、依赖哪些库。无板读者选一种 ARM 目标即可</span></li>
+<li><span>选一种传文件的办法：查到板子的 IP 地址后用 SSH 远程传输，离线时用本板支持的介质</span></li>
+<li><span>在板上运行，分清路径不对、没有执行权限和缺少运行库</span></li>
+</ol>
+<p class="check"><b>动手检查</b>改掉程序的一行输出，重新编译后在板上看见新文字，并用系统读数核对开机时长。无板时用 QEMU 用户态模式运行 ARM 程序，它读取的仍是所在 Linux 环境的信息。</p>
+</div></details>
+</section>
+<section id="part3"><h2><span class="num">03</span>读懂启动记录</h2>
+<details data-route="linux"><summary><span class="label ">系统基础</span><span class="ttl">上电到登录，中间有哪些程序在运行？</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>芯片上电后从哪儿取第一段指令？认识片内启动程序和 Rockchip 的早期固件集合 rkbin</span></li>
+<li><span>内存什么时候能用？分清早期加载程序和引导程序 U-Boot 的工作</span></li>
+<li><span>在串口记录里找到 U-Boot 读入内核的位置，看懂它传给 Linux 的启动参数</span></li>
+<li><span>Linux 到哪里找程序和配置？从根文件系统跟到第一个用户进程，再到登录提示</span></li>
+<li><span>只看见一半日志时，怎么判断下一步该查引导程序、内核还是用户系统？</span></li>
+</ol>
+<p class="check"><b>动手检查</b>回到第一次保存的记录，标出能看见的交接点。日志里没有打印的阶段，用板级资料说明，别把推测当成串口输出。</p>
+</div></details>
+<details data-route="linux"><summary><span class="label ">系统基础</span><span class="ttl">Linux 怎么知道板子上接了什么？</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>从单片机里初始化串口的代码，过渡到 Linux 应用、驱动和硬件各自的分工</span></li>
+<li><span>设备树是一份硬件描述：从原理图上的接口找到控制器、引脚和板级接线</span></li>
+<li><span>认识设备树源文件和编译后的 DTB，核对这次启动实际传给内核的是哪一份</span></li>
+<li><span>沿一条设备日志找到驱动，再看应用能从哪里读到设备信息</span></li>
+</ol>
+<p class="check"><b>动手检查</b>选本板已确认的设备，把硬件连接、内核日志和应用访问方式对应起来。无板可以用随课材料做阅读练习。</p>
+</div></details>
+</section>
+<section id="part4"><h2><span class="num">04</span>从源码构建系统</h2>
+<details data-route="linux"><summary><span class="label ">系统实作</span><span class="ttl">为自己的板构建一套主线 Linux</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>分清厂商开发包和上游主线源码，查清这块板仍要使用哪些厂商固件</span></li>
+<li><span>用 Git 取到指定版本，认识子模块和板级补丁，读懂仓库的板卡配置</span></li>
+<li><span>让仓库的构建工具 forge 检查环境，找到本次选用的工具链和源码版本</span></li>
+<li><span>对照一次构建认识 Make 的编译规则和 Kconfig 的配置选项，找到真正生效的设置</span></li>
+<li><span>编译引导程序、内核和设备树，逐一核对本板要用的文件</span></li>
+<li><span>根文件系统里放什么？给开机时长工具加上可辨认的标记，准备把它装进系统</span></li>
+</ol>
+<p class="check"><b>动手检查</b>列出自己编出的文件和各自用途。接下来只跟本板的一组课完成打包和启动，先确认备份能用、恢复入口能进，再考虑写入介质。</p>
+</div></details>
+<details data-route="b35"><summary><span class="label ">RK3506B</span><span class="ttl">从 SD 卡试启动到板载闪存</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>用 Buildroot 生成小型用户系统，区分 SD 卡版和闪存版的分区及文件系统</span></li>
+<li><span>核对 Rockchip 的镜像封装，先在专用实验卡上完成手动引导和自动启动</span></li>
+<li><span>确认备用启动方法可用后，再学习写入板载闪存和首次启动时的初始化</span></li>
+</ol>
+<p class="check"><b>动手检查</b>确认这一轮内核与根文件系统各自来自哪里，运行自己放进去的小工具，再回到原先能启动的系统。</p>
+</div></details>
+<details data-route="b56"><summary><span class="label ">RK3568</span><span class="ttl">在 eMMC 上启动自己构建的系统</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>分辨早期固件、U-Boot 和装有内核与设备树的 FIT 镜像，核对板级补丁</span></li>
+<li><span>用 Buildroot 生成根文件系统并装入开机时长工具，核对分区表和内核要挂载的分区</span></li>
+<li><span>保存恢复所需的文件，按本板方式写入和启动，对照源码版本检查登录结果</span></li>
+</ol>
+<p class="check"><b>动手检查</b>解释为什么 U-Boot 里的存储编号和 Linux 的设备名可能不同，核对本次加载的设备树与程序版本。公开补丁补齐、复建通过后再开放整套跟做。</p>
+</div></details>
+<details data-route="b58"><summary><span class="label ">RK3588</span><span class="ttl">从串口登录到自己的 Ubuntu 系统</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>核对早期引导文件的组合，读一次内存初始化后反复重启的记录</span></li>
+<li><span>准备适合 ARM64 的 Ubuntu 根文件系统，加上自己的工具，核对 eMMC 分区</span></li>
+<li><span>备份并确认恢复入口，从串口检查新系统。需要图形界面时再装桌面</span></li>
+<li><span>选修：通过网络加载内核和根文件系统，练习不反复写入 eMMC 的调试方法</span></li>
+</ol>
+<p class="check"><b>动手检查</b>不依赖显示器确认新内核、根文件系统和程序版本。用网络启动时，另记哪些文件来自开发电脑。</p>
+</div></details>
+<details data-route="sim"><summary><span class="label ">暂时无板</span><span class="ttl">用 QEMU 观察系统启动</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>区分只运行一个 ARM 程序和模拟一台机器，准备仓库的 QEMU 补丁及所需构建产物</span></li>
+<li><span>在 RK3568 简化模型中进入 U-Boot，观察它怎样加载 FIT 镜像</span></li>
+<li><span>或在 RK3588 简化模型中观察 Ubuntu 启动到登录，和开发板记录比较</span></li>
+<li><span>在支持的模拟环境里换一个带标记的用户程序，重新启动后检查版本</span></li>
+</ol>
+<p class="check"><b>动手检查</b>只选一个模型，记录从哪一阶段开始模拟、用了哪些文件、哪些外设没有模拟。这里不验证闪存可靠性和硬件加速性能。</p>
+</div></details>
+<details data-route="linux"><summary><span class="label muted">进阶</span><span class="ttl">改过系统以后怎么查问题？</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>只改一个内核选项，比较配置差异、构建结果和启动日志</span></li>
+<li><span>修改一处无关启动的设备树描述，核对内核实际读到的值，恢复原版</span></li>
+<li><span>读懂构建脚本，判断改过源码以后哪些文件需要重新生成</span></li>
+<li><span>把修改整理为补丁，换一个干净目录复建，用版本对比找出引入故障的那次改动</span></li>
+</ol>
+<p class="check"><b>动手检查</b>交给另一位读者一组补丁和两份启动记录，让他独立重现变化，再退回原版。</p>
+</div></details>
+</section>
+<section id="part5"><h2><span class="num">05</span>Linux 应用编程</h2>
+<details data-route="linux"><summary><span class="label ">应用基础</span><span class="ttl">把小工具改成能反复使用的程序</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>给程序加命令行参数，接受输入文件，遇到坏数据时返回错误原因</span></li>
+<li><span>文件描述符是什么？对比 C 标准库和 Linux 的读写接口，处理一次没读完的情况</span></li>
+<li><span>把时间换算和文件读取分开，用结构体保存一次采样，用 Make 编译多个源文件</span></li>
+<li><span>用调试器单步跟踪一次错误，分清程序崩溃、系统调用失败和输出不对</span></li>
+</ol>
+<p class="check"><b>动手检查</b>用正常、空白和损坏的样本测试程序。板上换用同一组样本，检查结果是否一致。</p>
+</div></details>
+<details data-route="linux"><summary><span class="label ">应用实作</span><span class="ttl">从单片机串口收到第一帧数据</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>没有外设时用一对虚拟串口练习，有单片机时核对电平和接线，避开调试串口</span></li>
+<li><span>用 termios 设置串口参数，观察一次发送为什么可能需要读好几次</span></li>
+<li><span>从字节流里找出一帧数据，处理半帧、连在一起的两帧和校验错误</span></li>
+<li><span>用 poll 等待数据和超时，比较程序空转与等待时的处理器占用</span></li>
+</ol>
+<p class="check"><b>动手检查</b>发送同一组样本，改变每次发送的长度，接收程序仍能还原相同的有效帧。</p>
+</div></details>
+<details data-route="linux"><summary><span class="label ">应用实作</span><span class="ttl">让程序自己运行并报告状态</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>区分程序和进程，处理退出信号，关闭文件和串口</span></li>
+<li><span>一边采集一边写文件：什么时候需要线程，怎样让两边安全地交换数据？</span></li>
+<li><span>认识 IP 地址、端口和套接字，在电脑上接收开发板发来的状态信息。无板时先让两个程序在本地通信</span></li>
+<li><span>给断网和写满磁盘准备处理办法，限制缓存大小并保留错误记录</span></li>
+<li><span>让程序开机自动运行：按所选系统学习启动脚本或 systemd 服务，检查失败后能否恢复</span></li>
+</ol>
+<p class="check"><b>动手检查</b>做一个能查询状态、能正常停止的采集服务。模拟断网后恢复连接，核对漏了哪些记录、有没有重复发送。</p>
+</div></details>
+</section>
+<section id="part6"><h2><span class="num">06</span>RK3506B 工业 Linux</h2>
+<details data-route="b35"><summary><span class="label core">第一项实验</span><span class="ttl">重新上电后，我写的配置还在吗？</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>从挂载信息分清内存里的临时目录、SD 卡分区和板载闪存</span></li>
+<li><span>在实验目录保存配置，正常关机后重新上电，用校验值核对内容</span></li>
+<li><span>对照一次失败记录，区别写错目录、根文件系统只读和闪存读错数据</span></li>
+</ol>
+<p class="check"><b>动手检查</b>指出哪份配置在重启后保留，解释原因。没有可靠恢复手段时，只做读日志和非破坏性练习。</p>
+</div></details>
+<details data-route="b35"><summary><span class="label ">工业系统</span><span class="ttl">存储故障与启动恢复</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>从一页数据读到一个擦除块，理解 SPI-NAND 闪存的坏块和纠错</span></li>
+<li><span>Linux 怎样管理裸闪存？沿 MTD 分区、UBI 卷和 UBIFS 文件系统追一份配置</span></li>
+<li><span>首次启动时谁在写根文件系统？对照内存里的临时系统和最终运行的系统</span></li>
+<li><span>为什么刚写完能读，重启却失败？用历史记录比较写入方式和读回结果</span></li>
+<li><span>从备用介质进入恢复环境，恢复实验配置，重新验证常规启动</span></li>
+</ol>
+<p class="check"><b>动手检查</b>保留正常启动、故障识别和恢复后的对照记录。恢复练习使用可替换的实验介质，不要求故意损坏板载存储。</p>
+</div></details>
+<details data-route="b35" data-kind="板载起步"><summary><span class="label ">板载起步</span><span class="ttl">DS1 心跳灯为什么自己会闪？</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<p class="labinfo gear"><b>器材</b>板载 DS1 和电源指示灯 DS2，无需扩展模块。</p>
+<ol>
+<li><span>从原理图区分接在电源上的灯和能让程序控制的灯，找到通用输入输出引脚 GPIO</span></li>
+<li><span>看设备树怎样描述灯的有效电平，找到 Linux 的 LED 驱动和当前闪烁规则</span></li>
+<li><span>记录原来的规则，改成手动亮灭，再让采集程序用灯表示有没有收到数据</span></li>
+</ol>
+<p class="check"><b>动手检查</b>停止采集后恢复原来的闪烁规则，说明为什么始终亮着的 DS2 不能代替 DS1。</p>
+<p class="labinfo source"><b>教材</b>正点原子《ATK-DLRK3506 嵌入式 Linux 驱动开发指南》V1.2 第 5、7 章，《ATK-DLRK3506B 快速体验》V1.2 §3.1。</p>
+<p class="labinfo progress"><b>进展</b>厂商给出了出厂系统的操作。主线镜像里的灯名、触发方式和实际亮灭待验证。</p>
+</div></details>
+<details data-route="b35" data-kind="配件选修"><summary><span class="label gear">配件选修</span><span class="ttl">UART2 收到单片机发来的数据了吗？</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<p class="labinfo gear"><b>器材</b>一块电平匹配的单片机板或 USB 转串口模块。选做 RS-485 时另需匹配的收发器和对端。</p>
+<ol>
+<li><span>区分调试串口与业务串口，沿原理图找到 UART2，再看 RMIO 怎样把信号分配到引脚</span></li>
+<li><span>从设备树、串口驱动注册和终端设备名追到应用，核对两端的串口参数</span></li>
+<li><span>让单片机每秒发一帧带序号的数据，暂停后恢复，再检查丢帧和半帧</span></li>
+</ol>
+<p class="check"><b>动手检查</b>给出发送序号和接收记录。区分串口没有注册、参数不匹配和应用解析错误。</p>
+<p class="labinfo source"><b>教材</b>正点原子《ATK-DLRK3506 嵌入式 Linux 驱动开发指南》V1.2 第 10 章，《RMIO 复用手册》V1.0。</p>
+<p class="labinfo progress"><b>进展</b>仓内有 UART2 注册记录。单片机联调和 RS-485 收发另测。</p>
+</div></details>
+<details data-route="b35" data-kind="记录排查"><summary><span class="label log">记录排查</span><span class="ttl">SPI0 有了设备节点，为什么还不能说回环成功？</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<p class="labinfo gear"><b>器材</b>先读原理图与现有记录。确认底板引出和引脚功能后，才考虑用跳线做收发回环。</p>
+<ol>
+<li><span>从控制器、片选和时钟找到 SPI 的发送与接收引脚，查明当前底板是否引出</span></li>
+<li><span>对照厂商的回环示例与本仓的设备节点，区分驱动加载、应用能打开设备和引脚实际收发</span></li>
+<li><span>有条件时用不同字节序列比较发出和读回的数据，选用逻辑分析仪核对时钟和片选</span></li>
+</ol>
+<p class="check"><b>动手检查</b>指出缺少哪一项证据就不能确认回环成功，没确认引出位置时保留为阅读题。</p>
+<p class="labinfo source"><b>教材</b>正点原子《ATK-DLRK3506 嵌入式 Linux 驱动开发指南》V1.2 §9.5、§9.8。</p>
+<p class="labinfo progress"><b>进展</b>厂商写明引出 SPI0，<a target="_blank" rel="noopener noreferrer" href="https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/7b84a663316654bd995b81d142baafabdbd71b9e/document/tutorial/peripherals/01_eth_spi_mmc.md">仓内实验</a> 只到设备节点。当时的板卡记录与手册说法不同，需要核对底板版本及接插件。</p>
+</div></details>
+<details data-route="b35" data-kind="配件选修"><summary><span class="label gear">配件选修</span><span class="ttl">MIPI 屏的画面、背光和触摸为什么可以各坏一处？</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<p class="labinfo gear"><b>器材</b>与底板和排线匹配的显示触摸模组。教材使用 5.5 英寸屏，换屏时重新查型号和时序。</p>
+<ol>
+<li><span>沿显示接口找画面数据，沿 PWM 脉宽调制通道找背光控制，只操作屏幕的亮度接口</span></li>
+<li><span>沿 I²C 总线查 Goodix 触摸控制器的地址和中断，分清设备描述存在与芯片实际应答</span></li>
+<li><span>分别检查测试图、亮度变化和触摸事件，判断黑屏与触摸无响应各该查哪里</span></li>
+</ol>
+<p class="check"><b>动手检查</b>对照没有接屏时的历史日志，解释为什么看到触摸设备名仍可能读不到芯片。</p>
+<p class="labinfo source"><b>教材</b>正点原子《ATK-DLRK3506 嵌入式 Linux 驱动开发指南》V1.2 第 6、8、11 章，《快速体验》V1.2 §3.2。</p>
+<p class="labinfo progress"><b>进展</b><a target="_blank" rel="noopener noreferrer" href="https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/7b84a663316654bd995b81d142baafabdbd71b9e/document/tutorial/peripherals/04_i2c_uart_rmio.md">仓内 I²C 记录</a> 有总线注册和未接触摸芯片时的读失败。显示和触摸功能需配屏验证。</p>
+</div></details>
+<details data-route="b35" data-kind="配件选修"><summary><span class="label gear">配件选修</span><span class="ttl">ES8388 声卡：录下一句话，再从耳机里听回来</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<p class="labinfo gear"><b>器材</b>板载麦克风和 ES8388 音频编解码器，回放另备匹配的耳机。</p>
+<ol>
+<li><span>找出谁用 I²C 配置音频芯片，谁经 SAI1 串行音频接口传采样数据</span></li>
+<li><span>用 Linux 声音接口 ALSA 选录音设备，录一段短音频，根据采样率和时长估算数据量</span></li>
+<li><span>比较录音波形和安静片段，检查音量及输出路径后再低音量回放</span></li>
+</ol>
+<p class="check"><b>动手检查</b>分别记录系统认出声卡、文件里有声音信号和耳机能听见的结果。</p>
+<p class="labinfo source"><b>教材</b>正点原子《ATK-DLRK3506 嵌入式 Linux 驱动开发指南》V1.2 第 13 章，《快速体验》V1.2 §3.5。</p>
+<p class="labinfo progress"><b>进展</b><a target="_blank" rel="noopener noreferrer" href="https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/7b84a663316654bd995b81d142baafabdbd71b9e/document/tutorial/peripherals/05_audio.md">仓内音频课</a> 已有数字播放记录，麦克风录音和耳机模拟输出还要实测。</p>
+</div></details>
+<details data-route="b35" data-kind="记录排查"><summary><span class="label log">记录排查</span><span class="ttl">同一颗 USB 无线模块，为什么 Wi-Fi 和蓝牙要分开查？</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<p class="labinfo gear"><b>器材</b>可先读日志。实作核对 RTL8733BU 模块，另备测试热点、蓝牙对端和一个普通 U 盘。</p>
+<ol>
+<li><span>插入 U 盘，观察 USB 主机控制器发现设备，再看存储驱动怎样接手</span></li>
+<li><span>对照无线模块的 USB 接口和驱动，区分设备出现、无线网卡出现和拿到网络地址</span></li>
+<li><span>查找蓝牙控制器，解释同一模块上的 Wi-Fi 能联网为何不能证明蓝牙可用</span></li>
+</ol>
+<p class="check"><b>动手检查</b>分别列出 USB 设备、无线网卡和蓝牙控制器。只给自己实际测过的功能写测试结果。</p>
+<p class="labinfo source"><b>教材</b>正点原子《ATK-DLRK3506 嵌入式 Linux 驱动开发指南》V1.2 第 14、15 章，《快速体验》V1.2 §3.3、§3.6、§3.7。</p>
+<p class="labinfo progress"><b>进展</b>仓内有 <a target="_blank" rel="noopener noreferrer" href="https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/7b84a663316654bd995b81d142baafabdbd71b9e/document/tutorial/peripherals/02_usb.md">USB 主机</a> 和 <a target="_blank" rel="noopener noreferrer" href="https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/7b84a663316654bd995b81d142baafabdbd71b9e/document/tutorial/peripherals/03_wifi.md">Wi-Fi 移植</a> 记录，蓝牙待适配验证。</p>
+</div></details>
+<details data-route="b35" data-kind="配件选修"><summary><span class="label gear">配件选修</span><span class="ttl">交换两根网线，双网口网关还知道设备在哪边吗？</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<p class="labinfo gear"><b>器材</b>板上两个网口、网线和隔离的实验网络。只有一根网线时可逐口观察。</p>
+<ol>
+<li><span>看网口控制器怎样与负责电信号的 PHY 芯片配合，把两个物理插座对应到系统接口</span></li>
+<li><span>观察插拔网线时的链路状态、地址和收发计数，区分网线已连和应用能通信</span></li>
+<li><span>一个口连接采集端，另一个口连接开发电脑，观察采集服务如何处理断网和重连</span></li>
+</ol>
+<p class="check"><b>动手检查</b>画出本板的两个插座与接口名的对应关系，核对一次断网前后的数据序号。</p>
+<p class="labinfo source"><b>教材</b>正点原子《ATK-DLRK3506 嵌入式 Linux 驱动开发指南》V1.2 第 12 章，《快速体验》V1.2 §3.4。</p>
+<p class="labinfo progress"><b>进展</b>仓内有双网口记录，网关转发和断网补传要在项目中另测。</p>
+</div></details>
+<details data-route="b35"><summary><span class="label core">项目任选</span><span class="ttl">数据采集终端或 OpenWrt 网关</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>数据采集终端：把串口采集服务装入 Buildroot，给记录加时间戳，断网时暂存，恢复后补传</span></li>
+<li><span>OpenWrt 网关：换用面向网络设备的系统，配置两个网口和自启服务，练习备份、恢复配置</span></li>
+</ol>
+<p class="check"><b>动手检查</b>选择一个项目，交给同伴一份能重建的系统和一套检查步骤。采集终端核对数据是否完整，网关核对网络和配置能否恢复。</p>
+</div></details>
+</section>
+<section id="part7"><h2><span class="num">07</span>RK3568 Linux 驱动</h2>
+<details data-route="b56" data-kind="板载起步"><summary><span class="label ">板载起步</span><span class="ttl">让绿色 LED 闪起来，程序退出后谁还在控制它？</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<p class="labinfo gear"><b>器材</b>底板上的绿色用户 LED，和电源指示灯分开辨认。</p>
+<ol>
+<li><span>从原理图找到有效电平和通用输入输出引脚 GPIO，核对设备树里的引脚复用</span></li>
+<li><span>通过 Linux 的 LED 接口改变亮度，对比应用循环闪烁和内核定时触发两种做法</span></li>
+<li><span>退出应用再观察灯，查一查标准驱动替我们做了哪些工作，恢复原来的设置</span></li>
+</ol>
+<p class="check"><b>动手检查</b>解释哪种做法能在程序正常退出后继续闪烁，并把灯恢复到实验前的状态。</p>
+<p class="labinfo source"><b>教材</b>正点原子《ATK-DLRK3568 嵌入式 Linux 驱动开发指南》V1.4 第 6、8–10、14、20 章，《开发板硬件参考手册》V1.1 §3.26。</p>
+<p class="labinfo progress"><b>进展</b>仓内配置启用了 GPIO LED 驱动。本板对应节点和亮灭实验待公开版本复验。</p>
+</div></details>
+<details data-route="b56" data-kind="板载起步"><summary><span class="label ">板载起步</span><span class="ttl">旋转电位器，再看看四个按键怎样共用一路 ADC</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<p class="labinfo gear"><b>器材</b>板载 VR1 电位器和四个用户按键。旋钮和按键使用不同采样通道。</p>
+<ol>
+<li><span>认识把电压变成数字的 ADC，转动 VR1，记录两端和中点的原始读数及换算比例</span></li>
+<li><span>对照按键电阻网络，理解为什么四个按键能在同一通道上产生不同电压</span></li>
+<li><span>对照设备树里的判定阈值与 adc-keys 驱动，用 Linux 输入事件查看按下和松开</span></li>
+<li><span>比较单片机轮询和等待按键事件两种写法，给应用增加一个按键切换显示单位的功能</span></li>
+</ol>
+<p class="check"><b>动手检查</b>做一张按键与事件码的对应表，解释为什么转动 VR1 不应改变按键编号。</p>
+<p class="labinfo source"><b>教材</b>正点原子《RK3568 驱动开发指南》V1.4 第 13、22、38 章，《硬件参考手册》V1.1 §3.22、§3.24，《Buildroot 系统快速体验手册》V1.3 §3.2、§3.13。</p>
+<p class="labinfo progress"><b>进展</b><a target="_blank" rel="noopener noreferrer" href="https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/7b84a663316654bd995b81d142baafabdbd71b9e/document/logs/rk3568/202607261311.txt">启动记录</a> 中有 adc-keys 注册信息。四键事件和旋钮采样仍要实测，不能从注册信息推断读数正确。</p>
+</div></details>
+<details data-route="b56" data-kind="板载起步"><summary><span class="label ">板载起步</span><span class="ttl">没联网，开发板怎么知道现在几点？</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<p class="labinfo gear"><b>器材</b>板载实时时钟和可用的备用电池。没有电池时只观察本次启动如何设置时间。</p>
+<ol>
+<li><span>分清开机时长、系统时间和掉电后仍可计时的实时时钟 RTC</span></li>
+<li><span>对照厂商样例和仓内记录，为什么都叫 rtc0，使用的时钟却可能不同？</span></li>
+<li><span>找到设备树里的总线和地址，检查内核启用了哪个驱动，再从应用读取时间</span></li>
+<li><span>确认备用电池可用，断开网络并关闭自动校时，关机断电一段时间后再开机，检查时钟在断电时是否继续走动</span></li>
+</ol>
+<p class="check"><b>动手检查</b>指出这一次设置系统时间的是哪一个设备，用日志和用户程序各验证一次。硬件型号仍以实物为准。</p>
+<p class="labinfo source"><b>教材</b>正点原子《RK3568 驱动开发指南》V1.4 第 29 章的 RK809 内部时钟和第 31 章的外置 AT8563T，《硬件参考手册》V1.1 §3.18。</p>
+<p class="labinfo progress"><b>进展</b>仓内日志显示 rtc-pcf8563 驱动在 I²C 总线 5 的地址 0x51 注册了 rtc0 并设置系统时间。只凭驱动名不能确定焊接的芯片型号。</p>
+</div></details>
+<details data-route="b56" data-kind="驱动基础"><summary><span class="label muted">驱动基础</span><span class="ttl">应用调用 read 以后，内核做了什么？</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<p class="labinfo gear"><b>器材</b>能加载匹配内核模块的实验系统。用内存模拟一只开关，不抢占现有 LED 驱动使用的引脚。</p>
+<ol>
+<li><span>从应用里的指针追到内核，认识用户空间、内核空间和数据复制</span></li>
+<li><span>为正在运行的内核编译一个练习模块，检查加载、卸载和版本匹配</span></li>
+<li><span>对比普通字符设备和杂项设备的注册方式，查看设备文件怎样出现和消失</span></li>
+<li><span>两个进程同时操作开关会怎样？比较互斥保护前后的结果</span></li>
+<li><span>用定时器模拟按键事件，比较阻塞读取、非阻塞读取、poll 等待和异步通知</span></li>
+<li><span>改成平台驱动，从设备树匹配到初始化函数 probe，练习申请资源、失败清理和移除</span></li>
+</ol>
+<p class="check"><b>动手检查</b>让测试程序读到预期数据。故意省略一项练习设备的依赖，解释失败日志，恢复后再测。</p>
+<p class="labinfo source"><b>教材</b>正点原子《RK3568 驱动开发指南》V1.4 第 5、7、11–12、14–19、21 章。中断实作接下一章的传感器。</p>
+<p class="labinfo progress"><b>进展</b>拟新增的教学模块。是否允许加载模块、编译时用的内核配置和系统工具都要先核对。</p>
+</div></details>
+<details data-route="b56" data-kind="板载起步"><summary><span class="label ">板载起步</span><span class="ttl">AP3216C 光传感器：遮住光线和伸手靠近，读数一样吗？</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<p class="labinfo gear"><b>器材</b>底板 U22 光环境传感器和一张不透光的卡片。先核对本板是否装有 AP3216C。</p>
+<ol>
+<li><span>保持卡片距离不变，改变光照。再尽量保持光照不变，移动卡片，分别记录环境光、接近和红外通道</span></li>
+<li><span>对照原理图找到 I²C5，写设备树节点和最小 I²C 驱动，读出第一组有效数据</span></li>
+<li><span>保持实验条件相近，把直接读写寄存器改成内核的 regmap 寄存器访问接口，复查读数和错误处理</span></li>
+<li><span>把同一颗器件接入 Linux 的工业输入输出子系统 IIO，按通道提供数据，写一个 C 程序读取它们</span></li>
+<li><span>选做：查清中断脚接法，学习阈值事件与线程化中断，比较定期读取和收到通知再读取</span></li>
+</ol>
+<p class="check"><b>动手检查</b>用同一组遮光和靠近动作复测各版驱动，比较变化方向和有效范围。接近通道的原始数值不能直接当成厘米。</p>
+<p class="labinfo source"><b>教材</b>正点原子《RK3568 驱动开发指南》V1.4 第 28 章 I²C、第 36 章 regmap、第 37 章 IIO，另参第 15 章中断。《硬件参考手册》V1.1 §3.16，《Buildroot 系统快速体验手册》V1.3 §3.18。</p>
+<p class="labinfo progress"><b>进展</b>厂商有实验，仓内主线适配待验证。第一节可以用匹配的厂商系统观察，后三种驱动写法分别构建测试，同一时间只让一个驱动管理器件。</p>
+</div></details>
+<details data-route="b56" data-kind="板载起步"><summary><span class="label ">板载起步</span><span class="ttl">SH3001 六轴传感器：做一个能判断板子朝向的水平仪</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<p class="labinfo gear"><b>器材</b>底板 U20 六轴传感器。用终端显示结果，不需要屏幕。</p>
+<ol>
+<li><span>将板子平放、竖放、翻面，观察重力在三个加速度轴上的分量，辨认坐标方向</span></li>
+<li><span>转动后停下来，比较陀螺仪测得的角速度与加速度读数，解释两种数据各能回答什么</span></li>
+<li><span>沿用上一章的总线与寄存器访问方法，读取有符号采样值，按量程换算单位</span></li>
+<li><span>给连续采样加时间戳和静止偏差校准，选做数据就绪中断与缓冲读取</span></li>
+</ol>
+<p class="check"><b>动手检查</b>用未参与校准的朝向测试水平仪。桌面静止时角速度应接近零，三轴加速度的合量应接近当地重力加速度。</p>
+<p class="labinfo source"><b>教材</b>正点原子《RK3568 驱动开发指南》V1.4 第 44 章，《硬件参考手册》V1.1 §3.12，《Buildroot 系统快速体验手册》V1.3 §3.7。</p>
+<p class="labinfo progress"><b>进展</b>厂商有六轴测试。主线驱动接入和水平仪为拟做实验，先确认传感器安装方向及当前驱动接口。</p>
+</div></details>
+<details data-route="b56" data-kind="配件选修"><summary><span class="label gear">配件选修</span><span class="ttl">用红外遥控器切换传感器读数</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<p class="labinfo gear"><b>器材</b>板载红外接收头和支持 NEC 编码的遥控器。没有传感器数据时用两段录好的样本。</p>
+<ol>
+<li><span>从一次按键的脉冲宽度，认识红外接收、解码和键码映射的分工</span></li>
+<li><span>对照厂商的 PWM 输入捕获方案，检查主线系统中的遥控器驱动和输入事件</span></li>
+<li><span>区分单击、长按重复和松开，让应用用遥控器切换光照和姿态两页</span></li>
+</ol>
+<p class="check"><b>动手检查</b>同一按键短按一次只换一页。出现连跳时，用原始事件判断重复来自遥控协议还是应用。</p>
+<p class="labinfo source"><b>教材</b>正点原子《RK3568 驱动开发指南》V1.4 第 22、39 章，《硬件参考手册》V1.1 §3.15，《Buildroot 系统快速体验手册》V1.3 §3.16。</p>
+<p class="labinfo progress"><b>进展</b>厂商实验使用板载接收头。主线驱动选择、解码方式和实际遥控器键表待确认。</p>
+</div></details>
+<details data-route="b56" data-kind="配件选修"><summary><span class="label gear">配件选修</span><span class="ttl">PWM 风扇怎样随温度改变转速？</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<p class="labinfo gear"><b>器材</b>与底板风扇接口匹配的四线可调速风扇。没有风扇可以先读温度和散热策略。</p>
+<ol>
+<li><span>用一周期内有效电平所占的比例理解 PWM 调速，核对风扇的控制与测速信号</span></li>
+<li><span>读处理器温度、散热策略和风扇驱动状态，分清目标档位和实际转速</span></li>
+<li><span>观察日常负载变化时系统怎样调整散热，解释升档、降档使用不同温度的原因</span></li>
+</ol>
+<p class="check"><b>动手检查</b>按时间排出温度和散热档位。有测速信号才记录转速，不关闭温度保护，也不让两个控制程序同时调速。</p>
+<p class="labinfo source"><b>教材</b>正点原子《RK3568 驱动开发指南》V1.4 第 23 章，《硬件参考手册》V1.1 §3.23，《Buildroot 系统快速体验手册》V1.3 §3.25。</p>
+<p class="labinfo progress"><b>进展</b>仓内配置启用了 PWM 风扇驱动，控制信号、测速和自动调速仍需配件验证。</p>
+</div></details>
+<details data-route="b56" data-kind="配件选修"><summary><span class="label gear">配件选修</span><span class="ttl">SPI 回环、RS-485 和 CAN：怎样证明数据到了对端？</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<p class="labinfo gear"><b>器材</b>三项任选。SPI 用已确认的扩展口和跳线，串口用匹配的 RS-232 或 RS-485 对端，CAN 用独立实验总线、第二节点和合适的终端电阻。</p>
+<ol>
+<li><span>SPI：核对引脚复用，用回环数据比较发送与接收缓冲区，有仪器时再对照波形</span></li>
+<li><span>串口：分清逻辑电平串口、RS-232 和 RS-485，观察半双工方向切换过晚会漏掉哪部分应答</span></li>
+<li><span>CAN：用 Linux 的 SocketCAN 接口做双节点收发，比较控制器内部回环和对端收到数据的区别</span></li>
+</ol>
+<p class="check"><b>动手检查</b>选一种接口，用递增序号统计丢失和重复。给出能证明数据到达哪一端的记录。</p>
+<p class="labinfo source"><b>教材</b>正点原子《RK3568 SPI 回环测试参考手册》V1.0 §2.2，《RK3568 驱动开发指南》V1.4 第 32、33 章，《硬件参考手册》V1.1 §3.2、§3.3、§3.8。</p>
+<p class="labinfo progress"><b>进展</b>仓内日志有 can0 注册和时钟警告，尚不能据此确认双节点通信。SPI、串口回环和实线收发分别复验。</p>
+</div></details>
+<details data-route="b56" data-kind="配件选修"><summary><span class="label gear">配件选修</span><span class="ttl">在 MIPI 屏上画线，手指落点为什么会偏？</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<p class="labinfo gear"><b>器材</b>与板卡匹配的触摸屏及排线。有 HDMI 显示器时可以只做输出对比。</p>
+<ol>
+<li><span>从显示控制器跟到面板，区分图像、背光和触摸。比较 MIPI DSI、HDMI、LVDS 和 eDP 所需的硬件</span></li>
+<li><span>对照设备树和驱动读回的芯片标识，解释为什么板级资料写 GT911，而一次实验读到 GT928</span></li>
+<li><span>读取多点触摸事件，按触点编号在画布上连线，检查旋转、镜像和缩放</span></li>
+</ol>
+<p class="check"><b>动手检查</b>在四角和中心各点一次，再用两根手指画线，判断偏差来自坐标转换还是事件处理。</p>
+<p class="labinfo source"><b>教材</b>正点原子《RK3568 驱动开发指南》V1.4 第 24–27、42 章，《Buildroot 系统快速体验手册》V1.3 §3.3。资料包中第 27 章仅见标题，eDP 先做接口对比。</p>
+<p class="labinfo progress"><b>进展</b><a target="_blank" rel="noopener noreferrer" href="https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/7b84a663316654bd995b81d142baafabdbd71b9e/document/tutorial/rk3568/02_peripherals.md">仓内移植记录</a> 有显示和触摸设备注册记录，板级补丁尚未补齐。多点画线和其他显示接口要另验。</p>
+</div></details>
+<details data-route="b56" data-kind="记录排查"><summary><span class="label log">记录排查</span><span class="ttl">耳机插进去了，RK809 声卡为什么没出现？</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<p class="labinfo gear"><b>器材</b>先用启动日志。修复验证需要匹配的耳机和音频测试文件。</p>
+<ol>
+<li><span>找到耳机检测脚和音频主时钟引脚，追到两处设备树的引脚复用配置</span></li>
+<li><span>沿日志回到第一个引脚申请失败的位置，判断声卡初始化为何中断</span></li>
+<li><span>按原理图检查可行的修正，分别复测声卡注册、插拔事件和实际播放</span></li>
+</ol>
+<p class="check"><b>动手检查</b>指出谁先占用了引脚，哪个驱动因此没有完成初始化。没有修复记录时，只给出排查依据和复测方法。</p>
+<p class="labinfo source"><b>教材</b>正点原子《RK3568 驱动开发指南》V1.4 第 10、43、47 章，《硬件参考手册》V1.1 §3.14。</p>
+<p class="labinfo progress"><b>进展</b><a target="_blank" rel="noopener noreferrer" href="https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/7b84a663316654bd995b81d142baafabdbd71b9e/document/logs/rk3568/202607261311.txt">启动日志</a> 中有引脚冲突和声卡初始化失败，尚不能把耳机插拔与播放写成已经可用。</p>
+</div></details>
+<details data-route="b56" data-kind="配件选修"><summary><span class="label gear">配件选修</span><span class="ttl">U 盘、SATA 和 M.2 硬盘在 Linux 里有什么不同？</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<p class="labinfo gear"><b>器材</b>优先用空闲 U 盘。另有硬盘时先核对 M.2 插槽支持的协议、硬盘规格与供电。</p>
+<ol>
+<li><span>插入 U 盘，看 USB 控制器发现设备，跟到块设备、分区和文件系统挂载</span></li>
+<li><span>找出 SATA 和通过 PCIe 连接的 NVMe 硬盘各自经过的驱动，辨认 M.2 外形与传输协议</span></li>
+<li><span>读取同一份测试文件，记录耗时和处理器占用，认识 DMA 怎样让设备直接搬运数据</span></li>
+</ol>
+<p class="check"><b>动手检查</b>画出一个设备从总线到文件的路径。只用测试文件做读取对比，不改分区，不向系统盘写测试数据。</p>
+<p class="labinfo source"><b>教材</b>正点原子《RK3568 驱动开发指南》V1.4 第 34、35、45、46 章，《Buildroot 系统快速体验手册》V1.3 §3.8、§3.21、§3.22。</p>
+<p class="labinfo progress"><b>进展</b>高速接口尚需按底板和设备确认。没有配套硬盘时，选读系统怎样识别现有 eMMC。</p>
+</div></details>
+<details data-route="b56" data-kind="记录排查"><summary><span class="label log">记录排查</span><span class="ttl">两个网口为什么交换了名字，Wi-Fi 又在哪里？</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<p class="labinfo gear"><b>器材</b>先看本板启动记录。验证网口用一根网线，验证无线联网另备测试热点。</p>
+<ol>
+<li><span>按控制器地址追踪同一网口在 U-Boot 和 Linux 中的名字，核对物理插座</span></li>
+<li><span>从驱动注册追到网线连接、地址获取和应用通信，用内核跟踪工具找一次等待过长的原因</span></li>
+<li><span>看 SDIO 总线发现无线模块后还缺什么，分清驱动编译、固件加载和真正连上热点</span></li>
+</ol>
+<p class="check"><b>动手检查</b>指出地址 fe010000 对应的控制器在两段记录里分别叫什么。对无线模块另列一项还需验证的行为。</p>
+<p class="labinfo source"><b>教材</b>正点原子《RK3568 驱动开发指南》V1.4 第 40、41 章，《硬件参考手册》V1.1 §3.4、§3.5、§3.27。第 30 章 5G 标为待更新，本期不安排蜂窝模块实作。</p>
+<p class="labinfo progress"><b>进展</b>双网口有历史记录，Wi-Fi 驱动接入构建后仍需在板上验证。网口外接芯片以底板版本和实物为准。</p>
+</div></details>
+<details data-route="b56"><summary><span class="label muted">进阶</span><span class="ttl">数据传输、显示与驱动调试</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>用 DMA 让设备直接搬运数据，区分处理器和设备看到的地址，检查缓存一致性</span></li>
+<li><span>从两个网口的启动编号追到实际接口，测一次传输速度和处理器占用</span></li>
+<li><span>选修：在硬件条件满足时，选 USB 或 PCIe 跟踪一次设备发现与数据传输</span></li>
+<li><span>选修：跟踪一帧图像怎样送到屏幕，再看触摸坐标怎样回到应用</span></li>
+<li><span>用内核跟踪工具找一次等待过长的原因，检查修改后的延迟和错误次数</span></li>
+</ol>
+<p class="check"><b>动手检查</b>选一个接口做前后对比，保留相同负载下的测量方法和原始数据。没有配套屏幕时不要求完成显示实验。</p>
+</div></details>
+<details data-route="b56"><summary><span class="label core">项目任选</span><span class="ttl">外设自检工具或触控终端</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>外设自检工具：枚举设备，读取测量值，区分没有驱动、设备缺席和读数异常</span></li>
+<li><span>触控终端：确认屏幕和输入设备适配后，显示采集结果，处理触摸输入和设备断连</span></li>
+</ol>
+<p class="check"><b>动手检查</b>从一套干净的源码恢复实验环境，执行自动检查，给出一份别人看得懂的故障报告。</p>
+</div></details>
+</section>
+<section id="part8"><h2><span class="num">08</span>RK3568 Android 应用</h2>
+<details data-route="android"><summary><span class="label ">独立入门</span><span class="ttl">先在电脑上写一个小应用</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>在 Android Studio 里建立项目，跟着按钮事件学够用的 Kotlin 语法</span></li>
+<li><span>在 Android 模拟器里运行，显示一份录好的设备状态数据</span></li>
+<li><span>给加载失败和无数据两种情况设计提示，练习用 logcat 查看应用日志</span></li>
+</ol>
+<p class="check"><b>动手检查</b>在模拟器中切换正常和错误样本，确认页面和日志都能解释发生了什么。到这里不需要开发板。</p>
+</div></details>
+<details data-route="android"><summary><span class="label core">板端项目</span><span class="ttl">把设备状态显示在 RK3568 上</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>确认本板适用的厂商 Android 镜像和恢复方式，单独保存版本与启动记录</span></li>
+<li><span>用 Android 调试工具 ADB 安装、启动和更新应用，检查权限与运行日志</span></li>
+<li><span>从测试服务读取设备状态，断开网络后恢复显示，比较模拟器和板上的行为</span></li>
+</ol>
+<p class="check"><b>动手检查</b>交付应用安装包以及一次异常恢复记录。板端部署以适配镜像可用为前提，不要求编译 Android 系统或移植硬件抽象层。</p>
+</div></details>
+</section>
+<section id="part9"><h2><span class="num">09</span>RK3588 端侧 AI 与媒体</h2>
+<details data-route="b58"><summary><span class="label core">第一项实验</span><span class="ttl">让开发板处理一张自己的图片</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>看懂一张图的宽高、颜色顺序和每行实际占用的字节数</span></li>
+<li><span>用处理器把图缩小，保存结果，拿一张有方向标记的测试图检查颜色和方向</span></li>
+<li><span>用图像加速单元 RGA 做同样的工作，比较输出差异和耗时，查明时间花在哪里</span></li>
+</ol>
+<p class="check"><b>动手检查</b>保留原图、两种处理结果和计时范围。只用文件输入，不要求购买摄像头。硬件加速部分以配套驱动和库验证通过为前提。</p>
+</div></details>
+<details data-route="b58" data-kind="板载起步"><summary><span class="label ">板载起步</span><span class="ttl">旋钮调节告警阈值，让 LED 和蜂鸣器给出不同提示</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<p class="labinfo gear"><b>器材</b>按迅为 V2.0 底板资料核对电位器、LED11、LED12 和蜂鸣器。缺少输出器件时先用终端显示提示。</p>
+<ol>
+<li><span>转动电位器，从 ADC 模数转换器读取采样值，按换算比例得到电压，记录实际范围</span></li>
+<li><span>用两盏灯分别显示正常和越界，理解 LED 驱动与应用各自负责什么</span></li>
+<li><span>用 PWM 脉宽调制控制短提示音，给告警加上不同的进入和退出阈值，避免旋钮稍抖就反复响</span></li>
+</ol>
+<p class="check"><b>动手检查</b>缓慢转过阈值再转回来，记录两次切换的读数。停止程序后确保提示音也停止。</p>
+<p class="labinfo source"><b>教材</b>迅为《iTOP-3588 开发板快速测试手册》V2.2 §4.10、§4.29、§4.30，《驱动开发指南（重制版）》1.1 第 187–194、225–233 章。</p>
+<p class="labinfo progress"><b>进展</b>厂商说明有底板版本限制。当前主线配置下的通道、灯和蜂鸣器要逐项确认，不能直接沿用厂商的设备编号。</p>
+</div></details>
+<details data-route="b58" data-kind="板载起步"><summary><span class="label ">板载起步</span><span class="ttl">DHT11 测的是室温，为什么处理器的温度高得多？</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<p class="labinfo gear"><b>器材</b>迅为 V2.0 底板实装的 DHT11 温湿度模块。没有模块可用样例数据练习显示。</p>
+<ol>
+<li><span>找到环境温湿度传感器和处理器内部温度测点，对照 Linux 的传感器接口与温控接口</span></li>
+<li><span>按器件允许的采样周期读温湿度，分清单位、过期数据和读取失败</span></li>
+<li><span>播放一段视频，记录室温与处理器温度随时间的变化，把时间和温度写到画面上</span></li>
+</ol>
+<p class="check"><b>动手检查</b>在同一张时间表里标明两个测点、单位与采样间隔，说明缺失读数为何不能填成零。</p>
+<p class="labinfo source"><b>教材</b>迅为《iTOP-3588 开发板快速测试手册》V2.2 §3.31、§4.28，《驱动开发指南（重制版）》1.1 第 228–232 章。</p>
+<p class="labinfo progress"><b>进展</b>厂商给出 V2.0 底板的 DHT11 测试。先确认手里的底板版本，主线驱动和数据叠加实验待验证。</p>
+</div></details>
+<details data-route="b58" data-kind="配件选修"><summary><span class="label gear">配件选修</span><span class="ttl">DS18B20 温度探头：一根信号线怎么分清两只探头？</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<p class="labinfo gear"><b>器材</b>外接一只或两只 DS18B20，使用电平匹配且有合适上拉的单总线接口。无需 DHT11。</p>
+<ol>
+<li><span>从复位、应答和读写时序理解单总线，比较厂商教学驱动与 Linux 现有的 1-Wire 驱动</span></li>
+<li><span>按器件唯一序列号识别探头，检查校验结果并处理尚未完成的温度转换</span></li>
+<li><span>分别改变一只探头附近的温度，按序列号记录读数，避免重启后把两只探头认反</span></li>
+</ol>
+<p class="check"><b>动手检查</b>只有一只时检查读数和校验状态。有两只时换一次枚举顺序，确认应用仍能认出原来那只探头。</p>
+<p class="labinfo source"><b>教材</b>迅为《iTOP-3588 开发板驱动开发指南（重制版）》1.1 第 151–161 章。</p>
+<p class="labinfo progress"><b>进展</b>这是外接扩展实验。需核对可用引脚和上拉条件，不把 DS18B20 与底板 DHT11 当成同一种协议。</p>
+</div></details>
+<details data-route="b58" data-kind="配件选修"><summary><span class="label gear">配件选修</span><span class="ttl">USB 键盘插上以后，哪个驱动把按键送给播放器？</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<p class="labinfo gear"><b>器材</b>普通 USB 键盘。使用单独的测试键盘和测试窗口，不更换系统正在使用的键盘驱动。</p>
+<ol>
+<li><span>对照插拔前后的 USB 设备列表，沿键盘接口找到标准人机接口驱动 HID</span></li>
+<li><span>从 Linux 输入子系统读取测试按键的按下、重复和释放事件，按设备属性识别键盘</span></li>
+<li><span>用空格键暂停短片，处理拔出和重新插入的情况，比较厂商练习驱动与系统内置驱动的职责</span></li>
+</ol>
+<p class="check"><b>动手检查</b>一次短按只切换一次播放状态。重新插入后不依赖固定的事件编号。</p>
+<p class="labinfo source"><b>教材</b>迅为《驱动开发指南（重制版）》1.1 第 138–150、234–244 章，《快速测试手册》V2.2 §4.7。</p>
+<p class="labinfo progress"><b>进展</b>仓内有 USB 主机记录。键盘热插拔和播放器控制是拟做实验。</p>
+</div></details>
+<details data-route="b58" data-kind="配件选修"><summary><span class="label gear">配件选修</span><span class="ttl">GPS 串口模块能不能给一帧图像加上时间？</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<p class="labinfo gear"><b>器材</b>匹配接口电平的外接 GPS 模块和天线。可先用去掉位置数据的串口样本练习。</p>
+<ol>
+<li><span>沿串口驱动找到业务端口，把分多次到达的字节拼成完整的导航报文</span></li>
+<li><span>校验报文并区分时间有效、定位有效和还没有收到新数据三种情况</span></li>
+<li><span>对照系统时间和图像采集时间，给测试图标注最近一次有效的时间和数据年龄</span></li>
+</ol>
+<p class="check"><b>动手检查</b>回放一组截断、校验失败和超时样本，确认旧时间不会被显示为新数据。</p>
+<p class="labinfo source"><b>教材</b>迅为《驱动开发指南（重制版）》1.1 第 179–186 章。原版 V1.2 的 GPS 实验在第 191 章。</p>
+<p class="labinfo progress"><b>进展</b>厂商用外接模块教学，本仓待核对本板空闲串口和接线。示例只需时间字段。</p>
+</div></details>
+<details data-route="b58" data-kind="记录排查"><summary><span class="label log">记录排查</span><span class="ttl">GT911 触摸屏：画面横过来了，手指坐标为什么还竖着？</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<p class="labinfo gear"><b>器材</b>先读仓内坐标记录。实作需与记录相符的显示模组、桥接芯片和 GT911 触摸控制器。</p>
+<ol>
+<li><span>对照厂商 FT5x06 示例和仓内 GT911，查清触摸芯片、I²C 地址和中断来源</span></li>
+<li><span>比较触摸芯片原始坐标、内核输入事件和桌面坐标，找出究竟哪一层做了旋转</span></li>
+<li><span>在四角和中心显示十字标记，检查交换坐标轴与翻转方向是否重复应用</span></li>
+</ol>
+<p class="check"><b>动手检查</b>用一次滑动的起点和终点解释偏差，分开记录画面正常、输入事件正常和桌面点击正确。</p>
+<p class="labinfo source"><b>教材</b>迅为《驱动开发指南（重制版）》1.1 第 168–172、248–251 章。屏幕章节用来对照显示接口，不直接套用面板参数。</p>
+<p class="labinfo progress"><b>进展</b><a target="_blank" rel="noopener noreferrer" href="https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/7b84a663316654bd995b81d142baafabdbd71b9e/document/notes/55-2026-08-02-rk3588-gt911-landscape-axis-fix.md">仓内触摸记录</a> 有坐标调整依据，配套屏幕和桌面交互需要按当前构建再测。</p>
+</div></details>
+<details data-route="b58" data-kind="配件选修"><summary><span class="label gear">配件选修</span><span class="ttl">USB 摄像头和 MIPI 摄像头怎样交出第一帧？</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<p class="labinfo gear"><b>器材</b>两种任选。优先用符合 UVC 标准的 USB 摄像头，进阶可选匹配底板和排线的 OV5695 或 OV13850 模组。</p>
+<ol>
+<li><span>从 USB 设备发现跟到视频采集接口 V4L2，按支持的格式和分辨率挑一个视频节点</span></li>
+<li><span>对照 MIPI 摄像头的供电、时钟、传感器驱动和图像处理单元，定位哪一步还没送出帧</span></li>
+<li><span>采一帧自己的测试图，检查方向、颜色和每行跨度，替换图像分类课里的输入文件</span></li>
+</ol>
+<p class="check"><b>动手检查</b>保留格式协商结果和原始帧。用同一帧分别跑文件输入和采集输入，定位输出差异。</p>
+<p class="labinfo source"><b>教材</b>迅为《iTOP-3588 开发板快速测试手册》V2.2 §4.12.1、§4.12.2，《开发板摄像头使用手册》V1.3。</p>
+<p class="labinfo progress"><b>进展</b>厂商系统有例程。主线下 USB 采集和板载摄像头接口分别待验，图像分类主课保留文件输入。</p>
+</div></details>
+<details data-route="b58" data-kind="配件选修"><summary><span class="label gear">配件选修</span><span class="ttl">HDMI IN：让开发板采集电脑生成的测试画面</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<p class="labinfo gear"><b>器材</b>带 HDMI 输入端口的底板、视频线和能播放自制测试图的电脑。需要回显时另备显示器。</p>
+<ol>
+<li><span>区分 HDMI 输入与输出，找出接收控制器和显示控制器各自的驱动</span></li>
+<li><span>采集带编号的测试画面，检查输入时序、像素格式和视频帧时间戳</span></li>
+<li><span>改变输入分辨率，观察信号丢失和重新协商，恢复后把画面交给后续视频处理程序</span></li>
+</ol>
+<p class="check"><b>动手检查</b>核对切换前后的帧编号与尺寸，确认断开输入时应用能识别信号中断。</p>
+<p class="labinfo source"><b>教材</b>迅为《快速测试手册》V2.2 §4.13、§4.23，《硬件指导手册》V1.2 §3.3.11、§3.3.12。</p>
+<p class="labinfo progress"><b>进展</b>主线环境的 HDMI 接收端仍要适配，显示器能出图不能证明输入可用。</p>
+</div></details>
+<details data-route="b58"><summary><span class="label ">方向任选</span><span class="ttl">用神经网络加速器 NPU 做图像分类</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>在电脑上用训练好的小模型跑一张已知图片，认识输入尺寸、类别和分数</span></li>
+<li><span>把模型转换成 Rockchip 的 RKNN 格式，核对转换工具、板端运行库和驱动版本</span></li>
+<li><span>将同一张图交给 NPU 计算，取回结果，检查颜色顺序、缩放和数值范围</span></li>
+<li><span>在同一批样本上比较不同数值精度的结果，观察模型大小和推理耗时</span></li>
+<li><span>把图像预处理与推理接在一起，处理坏图、重复请求和程序退出</span></li>
+</ol>
+<p class="check"><b>动手检查</b>用带正确标签的图片检查分类结果，再比较电脑和板子的输出。另测处理一张图的总时间，区分图片处理耗时和模型计算耗时。</p>
+</div></details>
+<details data-route="b58"><summary><span class="label ">方向任选</span><span class="ttl">从视频文件到画面</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>分清压缩视频和解码后的像素，认识一帧图像的格式与时间戳</span></li>
+<li><span>先用软件解码一段短片，再在适配条件满足时用 Rockchip 的媒体库 MPP 硬件解码</span></li>
+<li><span>送一帧给 RGA 做缩放，检查输出文件，有显示器时再送往屏幕</span></li>
+<li><span>连续播放时处理快慢不一的上下游，查找积压、丢帧和画面延迟</span></li>
+<li><span>选修：有已验证的摄像头后，学习 Linux 视频采集接口 V4L2 和图像处理流程</span></li>
+</ol>
+<p class="check"><b>动手检查</b>用同一段短片核对输出帧数、时间顺序和颜色，验证输入结束后能释放资源并重新开始。</p>
+</div></details>
+<details data-route="b58"><summary><span class="label muted">进阶</span><span class="ttl">多个硬件单元怎样一起工作？</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>从一帧图的内存分配讲起，认识连续内存和设备地址转换</span></li>
+<li><span>用 dma-buf 共享图像缓冲区，标明谁在读写、何时完成、何时可以复用</span></li>
+<li><span>对比大小核调度、温度和工作频率，解释为什么跑久了速度会变化</span></li>
+<li><span>选修：从 Linux 显示驱动追到图形处理器 GPU 和桌面，区分开发板输出与模拟器画面</span></li>
+<li><span>选修：读自研 NPU 运行库的测试记录，为什么两份输出逐字节相同，也不能说明模型能正确分类？</span></li>
+</ol>
+<p class="check"><b>动手检查</b>沿一次请求或一帧视频标出内存复制和等待的位置，改变一项设置，用同一份输入复测。</p>
+</div></details>
+<details data-route="b58"><summary><span class="label core">项目任选</span><span class="ttl">图像分类服务或视频处理终端</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>图像分类服务：接收图片，缩放后提交推理，返回类别、分数和处理时间</span></li>
+<li><span>视频处理终端：解码一路视频，缩放后显示或保存，提供帧率、丢帧和错误统计</span></li>
+</ol>
+<p class="check"><b>动手检查</b>选择一项，记录持续运行时的延迟、温度和内存占用。给出异常输入，确认服务恢复后仍能处理下一份数据。</p>
+</div></details>
+</section>
+<section id="part10"><h2><span class="num">10</span>随用随查</h2>
+<details data-route="ref"><summary><span class="label muted">附录</span><span class="ttl">工具和故障索引</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<ol>
+<li><span>C 语言补课：指针指向谁，结构体怎样排布，回调函数由谁调用？</span></li>
+<li><span>开发环境：原生 Linux、WSL 2、USB 直通和串口权限分别怎么查？</span></li>
+<li><span>构建排查：找不到编译器、补丁应用失败、改动没生效，分别查哪里？</span></li>
+<li><span>启动排查：串口无输出、只有乱码、反复重启、找不到根文件系统，分别从哪一行开始？</span></li>
+<li><span>驱动排查：设备树里有设备，为什么没有驱动接手？为什么应用仍然读不到？</span></li>
+<li><span>板卡资料：每块板各自的接口图、工具链、镜像组合、恢复入口和参考日志</span></li>
+</ol>
+<p class="check"><b>使用方式</b>在对应实验旁给出入口。查到问题以后回到原来的实验，不需要从头读完这一组。</p>
+</div></details>
+<details data-route="ref"><summary><span class="label muted">附录</span><span class="ttl">现有材料与待验证内容</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="inside">
+<p class="reference" data-src="linux"><b>共同基础</b>：已有 <a target="_blank" rel="noopener noreferrer" href="https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/7b84a663316654bd995b81d142baafabdbd71b9e/document/tutorial/host/00_wsl2.md">WSL 2 环境课</a> 和 <a target="_blank" rel="noopener noreferrer" href="https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/7b84a663316654bd995b81d142baafabdbd71b9e/document/tutorial/host/01_usbipd.md">USB 直通课</a>。从首次登录到开机时长工具、串口采集和服务管理是本稿拟新增的连续练习。</p>
+<p class="reference" data-src="b35"><b>RK3506B</b>：可以沿用 <a target="_blank" rel="noopener noreferrer" href="https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/7b84a663316654bd995b81d142baafabdbd71b9e/document/tutorial/sd-boot/index.md">SD 卡启动</a>、<a target="_blank" rel="noopener noreferrer" href="https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/7b84a663316654bd995b81d142baafabdbd71b9e/document/tutorial/rootfs/03_ubifs_loader_weakwrite.md">闪存故障记录</a> 和 <a target="_blank" rel="noopener noreferrer" href="https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/7b84a663316654bd995b81d142baafabdbd71b9e/document/tutorial/openwrt/00_openwrt.md">OpenWrt 移植</a>。恢复练习和项目仍需按同一版本复做。</p>
+<p class="reference" data-src="b56"><b>RK3568 Linux</b>：可对照 <a target="_blank" rel="noopener noreferrer" href="https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/7b84a663316654bd995b81d142baafabdbd71b9e/document/logs/rk3568/202607261311.txt">启动记录</a> 和 <a target="_blank" rel="noopener noreferrer" href="https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/7b84a663316654bd995b81d142baafabdbd71b9e/document/tutorial/rk3568/02_peripherals.md">外设移植记录</a>。<a target="_blank" rel="noopener noreferrer" href="https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/7b84a663316654bd995b81d142baafabdbd71b9e/boards/rk3568-atk/patches/linux/series">公开补丁清单</a> 尚未包含当时的板级设备树改动，历史记录不能代替从公开源码复建。</p>
+<p class="reference" data-src="android"><b>RK3568 Android</b>：可先做模拟器课程。<a target="_blank" rel="noopener noreferrer" href="https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/7b84a663316654bd995b81d142baafabdbd71b9e/document/notes/37-2026-07-23-rk3568-android-sdk-build-flow.md">厂商开发包笔记</a> 不能证明有一套已验证可用的板端镜像。</p>
+<p class="reference" data-src="b58"><b>RK3588</b>：可选用 <a target="_blank" rel="noopener noreferrer" href="https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/7b84a663316654bd995b81d142baafabdbd71b9e/document/tutorial/rk3588/index.md">系统移植和媒体资料</a>。<a target="_blank" rel="noopener noreferrer" href="https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/7b84a663316654bd995b81d142baafabdbd71b9e/document/notes/rknn/017-2026-11-08-自研运行时测试体系登记.md">自研运行库重构后的记录</a> 仍缺新构建的板端复验。图片分类和视频解码项目需要分别验证，摄像头不作为入门条件。</p>
+<p class="reference" data-src="sim"><b>无板实验</b>：<a target="_blank" rel="noopener noreferrer" href="https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/7b84a663316654bd995b81d142baafabdbd71b9e/sim/README.md">现有模拟说明</a> 列出了 RK3568 和 RK3588 简化模型的启动方式。整套模拟需要先准备构建产物，第一课只要求会打开日志。</p>
+<p class="footnote">目录按读者的学习顺序组织。通用原理只讲一遍，涉及接线、镜像、烧录和恢复时只展示所选板卡的做法。各板的配置、工具链、固件和运行记录分别维护。 本页列出的原始材料链接需联网访问。</p>
+</div></details>
+</section>
+<footer><a href="#top">回到顶部 ↑</a>rk-forge　/　教程架构讨论稿，课程以实际发布为准。</footer></article></div></main>
+<script>
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s))
+const tips={
+ all:'选手里的板，看看自己可以怎样学。展开章名查看小节和实验，文末列出了现有材料和还需验证的内容。',
+ b35:'想动手可以从 DS1 心跳灯开始，再接单片机收数据。想做采集终端就补串口和服务，想做网关就接着学双网口和存储恢复。',
+ b56:'先看一颗灯和四个按键，再写练习模块，用 AP3216C 完成第一个传感器驱动，最后自己试试 SH3001。屏幕、硬盘和摄像头都可以跳过。',
+ b58:'可以从一张图片开始，图像分类和视频处理任选其一。想先玩外设的话，核对底板版本后看看温湿度实验。图像入门不要求买摄像头。',
+ android:'这条路线独立开课。在电脑上用模拟器做一个能显示设备状态的小应用。适配镜像确认后再装到开发板，不要求先学 Linux 驱动。',
+ sim:'从现有启动日志和电脑上的 Linux 开始，串口练习可用虚拟串口。准备好构建产物后，选择一个 QEMU 简化模型练习。真实存储和外设留到有板时再验证。'}
+let route='all'
+const groups=$$('section'), entries=$$('details'), buttons=$$('.profile')
+const lab=$('#lab'), kind=$('#kind')
+const labTips={all:'板载起步用板子自带的器件，配件选修需要另备器材，记录排查可先读已有日志。驱动基础用内存模拟开关。展开每章都能看到教材出处和仓内进展。',b35:'可以先用心跳灯练习控制输出。SPI0 的引出情况需要核对底板，声卡能注册也不代表耳机有声。',b56:'推荐从用户灯和 ADC 按键开始，再用 AP3216C 练习驱动，最后用 SH3001 做水平仪。历史记录中用到的板级改动还没全部进入公开补丁。',b58:'先核对迅为底板版本。DHT11 和电位器参考 V2.0 底板，DS18B20 是外接探头。摄像头和 HDMI 输入可独立选做。',sim:'只列可以从记录开始的排查课。现成日志可以用来判断问题出在哪一步，不能代替接线和硬件测量。'}
+function allows(r){return route==='all'||r===route||(r==='linux'&&route!=='android')||r==='ref'}
+function allowedEntry(d){return allows(d.dataset.route)||(route==='sim'&&lab.checked&&d.dataset.kind==='记录排查')}
+function norm(str){return str.normalize('NFKC').toLowerCase().replace(/\s/g,'')}
+function render(){
+ const answer=norm($('#find').value)
+ const labs=lab.checked
+ document.body.classList.toggle('labmode',labs)
+ $('#labbar').hidden=route==='android'
+ kind.hidden=!labs||route==='sim'
+ for(const opt of kind.options)opt.disabled=!!opt.value&&!entries.some(d=>allowedEntry(d)&&d.dataset.kind===opt.value)
+ if(kind.selectedOptions[0]?.disabled||!labs||route==='sim')kind.value=''
+ $('#labhelp').textContent=labs?'按硬件条件分类，主线系统能否运行请看每章的进展。':'可按器材选课，也可以搜索芯片型号、总线或厂商章节。'
+ $('#explain').textContent=labs?labTips[route]:tips[route]
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.for===route)))
+ $$('[data-src]').forEach(p=>p.hidden=!allows(p.dataset.src))
+ let count=0, n=0
+ for(const g of groups){
+  const name=norm(g.querySelector('h2').textContent)
+  for(const d of g.querySelectorAll('details')){
+   const full=Array.from(d.querySelectorAll('summary,li,p:not([hidden])')).map(el=>el.textContent).join(' ')
+   const visibleKind=!labs||!!d.dataset.kind&&(!kind.value||d.dataset.kind===kind.value)
+   d.hidden=!allowedEntry(d)||!visibleKind||!(name.includes(answer)||norm(full).includes(answer))
+   d.open=!d.hidden&&(answer!==''||count===0)
+   if(!d.hidden)count++
+  }
+  g.hidden=!g.querySelector('details:not([hidden])')
+  if(!g.hidden)n++
+  document.querySelector(`[data-nav="${g.id}"]`).hidden=g.hidden
+  document.querySelector(`option[value="${g.id}"]`).hidden=g.hidden
+ }
+ for(const label of $$('nav .group')){
+  let sib=label.nextElementSibling,visible=false
+  while(sib&&sib.tagName==='A'){if(!sib.hidden)visible=true
+   sib=sib.nextElementSibling}
+  label.hidden=!visible
+ }
+ $('#result').textContent=labs?`驱动与外设 · ${count} 章`:(answer?`找到 ${count} 项`:`${n} 篇 · ${count} 项目录，含选修与附录`)
+ $('.empty').hidden=count!==0
+ $('#mobile').value=''
+ highlight()
+}
+function highlight(){
+ const visible=groups.filter(s=>!s.hidden)
+ const current=visible.filter(s=>s.getBoundingClientRect().top<115).pop()||visible[0]
+ $$('nav a').forEach(a=>a.classList.toggle('active',a.dataset.nav===current?.id))
+}
+function pick(v){route=v
+ if(v==='android')lab.checked=false
+ $('#find').value=''
+ render()}
+buttons.forEach(b=>b.onclick=()=>pick(b.dataset.for))
+lab.onchange=render
+kind.onchange=render
+$('#reset').onclick=()=>{lab.checked=false
+ pick('all')}
+$('#find').oninput=render
+$('#expand').onclick=()=>entries.forEach(d=>d.open=!d.hidden)
+$('#fold').onclick=()=>entries.forEach(d=>d.open=false)
+$('#mobile').onchange=e=>{if(e.target.value)document.getElementById(e.target.value).scrollIntoView()
+ e.target.value=''}
+let saved=[]
+window.addEventListener('beforeprint',()=>{saved=entries.map(e=>e.open)
+ entries.forEach(e=>e.open=!e.hidden)})
+window.addEventListener('afterprint',()=>entries.forEach((e,i)=>e.open=saved[i]))
+$('#print').onclick=()=>window.print()
+window.addEventListener('scroll',highlight,{passive:true})
+render()
+document.body.classList.add('live')
+</script></body></html>
