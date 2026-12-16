@@ -17,13 +17,13 @@ estimated_effort: epic
 
 ## Current Assets
 
-- [引导与早期固件](../document/tutorial/boot/02_uboot_rkbin.md)、[内核与设备树](../document/tutorial/boot/03_kernel.md)、[用户系统启动过程](../document/tutorial/rootfs/02_init.md)有 RK3506B 实例。通用部分取自这些材料，具体分区和启动参数只在相应板型使用。
-- 构建入口对照 [forge 命令行实现](../src/forge/cli.py)。板卡配置分别看 [RK3506B](../boards/aes/board.yaml)、[RK3568](../boards/rk3568-atk/board.yaml) 和 [RK3588](../boards/rk3588-topeet/board.yaml)。
-- 另有 [RK3568 的启动过程](../document/tutorial/rk3568/01_boot.md)、[RK3588 的 Ubuntu 用户系统](../document/tutorial/rk3588/05_rootfs.md)、[网络启动](../document/tutorial/rk3588/06_network.md)和 [QEMU 的两种简化板型](../sim/README.md)。
+- [引导与早期固件](../tutorial/boot/02_uboot_rkbin.md)、[内核与设备树](../tutorial/boot/03_kernel.md)、[用户系统启动过程](../tutorial/rootfs/02_init.md)有 RK3506B 实例。通用部分取自这些材料，具体分区和启动参数只在相应板型使用。
+- 构建入口对照 [forge 命令行实现](../../src/forge/cli.py)。板卡配置分别看 [RK3506B](../../boards/aes/board.yaml)、[RK3568](../../boards/rk3568-atk/board.yaml) 和 [RK3588](../../boards/rk3588-topeet/board.yaml)。
+- 另有 [RK3568 的启动过程](../tutorial/rk3568/01_boot.md)、[RK3588 的 Ubuntu 用户系统](../tutorial/rk3588/05_rootfs.md)、[网络启动](../tutorial/rk3588/06_network.md)和 [QEMU 的两种简化板型](../../sim/README.md)。
 
 ## Gaps
 
-[快速开始](../QUICK_START.md)里的旧路径与当前目录有出入。构建成功以后，读者还需要知道哪份文件会写到哪里、启动失败如何退回旧系统，以及怎样证明这次启动用的是刚改的文件。
+[快速开始](../../QUICK_START.md)里的旧路径与当前目录有出入。构建成功以后，读者还需要知道哪份文件会写到哪里、启动失败如何退回旧系统，以及怎样证明这次启动用的是刚改的文件。
 
 ## Scope
 
@@ -110,7 +110,7 @@ estimated_effort: epic
 
 ## Dependencies
 
-复用[入门篇](002-first-linux-program.md)的启动记录和时间工具。RK3568 的板级设备树仍需进入[公开补丁序列](../boards/rk3568-atk/patches/linux/series)，补齐前可以分析旧记录。写入介质前，先在该板上验证备份和恢复步骤。QEMU 系统启动需要另行准备模拟器和相应的构建产物。
+复用[入门篇](002-first-linux-program.md)的启动记录和时间工具。RK3568 的板级设备树仍需进入[公开补丁序列](../../boards/rk3568-atk/patches/linux/series)，补齐前可以分析旧记录。写入介质前，先在该板上验证备份和恢复步骤。QEMU 系统启动需要另行准备模拟器和相应的构建产物。
 
 ## 书写顺序
 

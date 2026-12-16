@@ -17,9 +17,9 @@ estimated_effort: epic
 
 ## Current Assets
 
-- [Ubuntu 用户系统](../document/tutorial/rk3588/05_rootfs.md)和[网络启动](../document/tutorial/rk3588/06_network.md)供需要重建系统的读者查阅。[显示移植](../document/tutorial/rk3588/03_lcd.md)和[触摸坐标记录](../document/notes/55-2026-08-02-rk3588-gt911-landscape-axis-fix.md)可改编成排查题。
-- [NPU 运行库实验](../document/tutorial/rk3588/08_npu.md)保留过输出比较结果。[运行库重构记录](../document/notes/rknn/017-2026-11-08-自研运行时测试体系登记.md)注明新构建尚需重新在板上验证。
-- [多媒体单元测试](../document/notes/rknn/015-2026-11-04-多媒体初始化修正与八核实板验收.md)有图像处理和编解码单元的分组记录，可用于讲解硬件分工。完整应用和持续运行性能需要另测。
+- [Ubuntu 用户系统](../tutorial/rk3588/05_rootfs.md)和[网络启动](../tutorial/rk3588/06_network.md)供需要重建系统的读者查阅。[显示移植](../tutorial/rk3588/03_lcd.md)和[触摸坐标记录](../notes/55-2026-08-02-rk3588-gt911-landscape-axis-fix.md)可改编成排查题。
+- [NPU 运行库实验](../tutorial/rk3588/08_npu.md)保留过输出比较结果。[运行库重构记录](../notes/rknn/017-2026-11-08-自研运行时测试体系登记.md)注明新构建尚需重新在板上验证。
+- [多媒体单元测试](../notes/rknn/015-2026-11-04-多媒体初始化修正与八核实板验收.md)有图像处理和编解码单元的分组记录，可用于讲解硬件分工。完整应用和持续运行性能需要另测。
 
 ## Gaps
 
@@ -123,7 +123,7 @@ estimated_effort: epic
 
 **教材**：迅为《驱动开发指南（重制版）》1.1 第 168–172、248–251 章。屏幕章节用来对照显示接口，不直接套用面板参数。
 
-**进展**：[仓内触摸记录](../document/notes/55-2026-08-02-rk3588-gt911-landscape-axis-fix.md) 有坐标调整依据，配套屏幕和桌面交互需要按当前构建再测。
+**进展**：[仓内触摸记录](../notes/55-2026-08-02-rk3588-gt911-landscape-axis-fix.md) 有坐标调整依据，配套屏幕和桌面交互需要按当前构建再测。
 
 #### 配件选修 · USB 摄像头和 MIPI 摄像头怎样交出第一帧？
 

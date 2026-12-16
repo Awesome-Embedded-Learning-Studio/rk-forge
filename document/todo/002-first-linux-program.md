@@ -17,9 +17,9 @@ estimated_effort: epic
 
 ## Current Assets
 
-- [开发环境课纲](../document/tutorial/host/00_roadmap.md)已有工具链和二进制文件的练习设想。[WSL 2](../document/tutorial/host/00_wsl2.md) 和 [USB 直通](../document/tutorial/host/01_usbipd.md)可供 Windows 读者按需查阅。
-- 先用 RK3506B 的[重启后能读回文件的记录](../document/logs/boot-sdl-202606162254.txt)和[挂载根文件系统失败的记录](../document/logs/boot-sdl-2026-06162015.txt)出一道对照题。前一份里 `Starting kernel` 之后能回到命令提示符，后一份已经进入内核，却未能挂载根文件系统。
-- [RK3568 串口记录](../document/logs/rk3568/202607261311.txt)和 [RK3588 串口记录](../document/logs/rk3588/202608160026.txt)都能找到登录提示。后者记录的是较早的 Linux 7.1，不能当作后续内核版本的运行结果。
+- [开发环境课纲](../tutorial/host/00_roadmap.md)已有工具链和二进制文件的练习设想。[WSL 2](../tutorial/host/00_wsl2.md) 和 [USB 直通](../tutorial/host/01_usbipd.md)可供 Windows 读者按需查阅。
+- 先用 RK3506B 的[重启后能读回文件的记录](../logs/boot-sdl-202606162254.txt)和[挂载根文件系统失败的记录](../logs/boot-sdl-2026-06162015.txt)出一道对照题。前一份里 `Starting kernel` 之后能回到命令提示符，后一份已经进入内核，却未能挂载根文件系统。
+- [RK3568 串口记录](../logs/rk3568/202607261311.txt)和 [RK3588 串口记录](../logs/rk3588/202608160026.txt)都能找到登录提示。后者记录的是较早的 Linux 7.1，不能当作后续内核版本的运行结果。
 
 ## Gaps
 

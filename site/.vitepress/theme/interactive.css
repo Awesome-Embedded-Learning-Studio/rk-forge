@@ -28,6 +28,21 @@ html[data-font-size='xxlarge'] {
   zoom: 1.16;
 }
 
+/* 顶栏新增教材入口后，平板宽度沿用 VitePress 的折叠菜单。
+   小屏的字号按钮仍可从展开的菜单访问。 */
+@media (max-width: 439px) {
+  .VPNavBar .font-size-switcher { display: none; }
+}
+@media (min-width: 768px) and (max-width: 1099px) {
+  .VPNav .VPNavBarMenu, .VPNav .VPNavBarExtra { display: none; }
+  .VPNav .VPNavBarHamburger { display: flex; }
+  .VPNav .VPNavScreen { display: block; }
+}
+@media (min-width: 1100px) and (max-width: 1359px) {
+  .VPNavBar .DocSearch-Button-Placeholder, .VPNavBar .DocSearch-Button-Keys { display: none; }
+  .VPNavBar .VPNavBarMenuLink { padding: 0 8px; }
+}
+
 /* ── 可拖拽侧栏(ResizableSidebar)─────────────────────────
    左 handle 在组件模板内(fixed),右 handle 运行时注入 .aside(absolute)。
    宽度由 --vp-sidebar-width(VitePress 原生,全链路消费)与 --vp-aside-width(本站自定义)驱动。 */

@@ -17,7 +17,7 @@ estimated_effort: medium
 
 ## Current Assets
 
-[RK3506B 的串口记录](../document/tutorial/peripherals/04_i2c_uart_rmio.md)可以用来辨认业务串口。[用户系统启动课](../document/tutorial/rootfs/02_init.md)解释了系统如何启动程序。接口用法可对照正点原子《Linux C 应用编程参考手册》V1.0 和迅为《iTOP-3588 开发板系统编程手册》V1.1。
+[RK3506B 的串口记录](../tutorial/peripherals/04_i2c_uart_rmio.md)可以用来辨认业务串口。[用户系统启动课](../tutorial/rootfs/02_init.md)解释了系统如何启动程序。接口用法可对照正点原子《Linux C 应用编程参考手册》V1.0 和迅为《iTOP-3588 开发板系统编程手册》V1.1。
 
 ## Gaps
 

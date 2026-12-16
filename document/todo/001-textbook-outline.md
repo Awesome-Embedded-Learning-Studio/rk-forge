@@ -15,7 +15,7 @@ estimated_effort: epic
 
 只要在单片机上改过一段 C 程序，能看懂变量、条件和循环，就可以从这里学 Linux。读者先在手里的板子上运行一个报告开机时长的小工具。接下来可以学 Linux 应用，也可以去看系统怎么启动，或者挑一个感兴趣的外设。
 
-编写从[第一次上电与第一个 Linux 程序](002-first-linux-program.md)开始。各篇的章名、小节和实验要求只维护在对应的待办里。本页管全书顺序、现有教程的去向和读者从哪里进入。已经发布的内容仍从[现有教程](../document/tutorial/index.md)阅读。
+编写从[第一次上电与第一个 Linux 程序](002-first-linux-program.md)开始。[新教材目录](index.md)从[编写进度表](rk-forge-教程目录.md)读取篇目和小节完成情况。各篇待办记录实验复验和整篇验收。本页管全书顺序、现有教程的去向和读者从哪里进入。已经发布的内容仍从[现有教程](../tutorial/index.md)阅读。
 
 ## Outline
 
@@ -59,16 +59,16 @@ estimated_effort: epic
 
 | 已有内容 | 新教材怎么用 |
 | --- | --- |
-| [开发环境课纲](../document/tutorial/host/00_roadmap.md)、[WSL 2 环境](../document/tutorial/host/00_wsl2.md)、[USB 直通](../document/tutorial/host/01_usbipd.md) | 第二篇保留需要的环境操作。用到版本管理、编译规则和内核配置时再展开 |
-| [引导](../document/tutorial/boot/index.md)、[根文件系统](../document/tutorial/rootfs/index.md)、[构建工具](../document/tutorial/forge/index.md) | 第三、四篇提炼共用方法，闪存初始化等具体操作留在 RK3506B |
-| [RK3506B 外设](../document/tutorial/peripherals/index.md)、[SD 卡](../document/tutorial/sd-boot/index.md)、[OpenWrt](../document/tutorial/openwrt/00_openwrt.md) | 归入第六篇。先让读者验证一次重启后的配置，再解释存储故障和恢复 |
-| [RK3568 启动](../document/tutorial/rk3568/01_boot.md)、[板级外设](../document/tutorial/rk3568/02_peripherals.md) | 按现象整理为时钟、输入设备和故障排查实验。先补齐板级改动再发布相应的复建步骤 |
-| [RK3588 移植记录与教程](../document/tutorial/rk3588/index.md)、[QEMU 模拟说明](../sim/README.md) | 让读者先验证应用输入输出。运行库实现和图形模拟放进进阶阅读，分别注明实验环境 |
+| [开发环境课纲](../tutorial/host/00_roadmap.md)、[WSL 2 环境](../tutorial/host/00_wsl2.md)、[USB 直通](../tutorial/host/01_usbipd.md) | 第二篇保留需要的环境操作。用到版本管理、编译规则和内核配置时再展开 |
+| [引导](../tutorial/boot/index.md)、[根文件系统](../tutorial/rootfs/index.md)、[构建工具](../tutorial/forge/index.md) | 第三、四篇提炼共用方法，闪存初始化等具体操作留在 RK3506B |
+| [RK3506B 外设](../tutorial/peripherals/index.md)、[SD 卡](../tutorial/sd-boot/index.md)、[OpenWrt](../tutorial/openwrt/00_openwrt.md) | 归入第六篇。先让读者验证一次重启后的配置，再解释存储故障和恢复 |
+| [RK3568 启动](../tutorial/rk3568/01_boot.md)、[板级外设](../tutorial/rk3568/02_peripherals.md) | 按现象整理为时钟、输入设备和故障排查实验。先补齐板级改动再发布相应的复建步骤 |
+| [RK3588 移植记录与教程](../tutorial/rk3588/index.md)、[QEMU 模拟说明](../../sim/README.md) | 让读者先验证应用输入输出。运行库实现和图形模拟放进进阶阅读，分别注明实验环境 |
 
 ## Gaps
 
-- [旧教学路线](../document/planning/index.md)把 RK3506B 的部分课当作共同前置。手里只有一块 64 位板的读者还缺直接进入本板的起步课。
-- [快速开始](../QUICK_START.md)混用了旧脚本和当前构建工具的入口。需要按板重新核对命令、工具链、产物位置和恢复方式。
+- [旧教学路线](../planning/index.md)把 RK3506B 的部分课当作共同前置。手里只有一块 64 位板的读者还缺直接进入本板的起步课。
+- [快速开始](../../QUICK_START.md)混用了旧脚本和当前构建工具的入口。需要按板重新核对命令、工具链、产物位置和恢复方式。
 - 从第一个 C 程序到应用随镜像启动，还缺能沿用的示例源码、测试样本和同版运行记录。
 - 有些外设只有厂商步骤或历史记录。驱动注册、应用读到数据和掉电后仍能工作，需要分别验证。
 
@@ -108,7 +108,7 @@ estimated_effort: epic
 
 ### 现有材料与待验证内容
 
-从[现有教程](../document/tutorial/index.md)和各篇的 `Current Assets` 找原文。遇到版本差异时查 [RK3506B](../document/sdk-diff.md)、[RK3568](../document/sdk-diff-rk3568.md)、[RK3588](../document/sdk-diff-rk3588.md) 的厂商与主线对照，再回到那一次构建的配置和日志。索引里要能从每个故障返回原实验。
+从[现有教程](../tutorial/index.md)和各篇的 `Current Assets` 找原文。遇到版本差异时查 [RK3506B](../sdk-diff.md)、[RK3568](../sdk-diff-rk3568.md)、[RK3588](../sdk-diff-rk3588.md) 的厂商与主线对照，再回到那一次构建的配置和日志。索引里要能从每个故障返回原实验。
 
 ## Acceptance
 

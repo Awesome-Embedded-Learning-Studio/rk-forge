@@ -17,7 +17,7 @@ estimated_effort: medium
 
 ## Current Assets
 
-正点原子《ATK-DLRK3568 Android 应用开发》V1.0 第二章分别介绍模拟器和开发板运行。[仓内开发包笔记](../document/notes/37-2026-07-23-rk3568-android-sdk-build-flow.md)核对过 Android 13 的产品配置，当时没有构建系统。
+正点原子《ATK-DLRK3568 Android 应用开发》V1.0 第二章分别介绍模拟器和开发板运行。[仓内开发包笔记](../notes/37-2026-07-23-rk3568-android-sdk-build-flow.md)核对过 Android 13 的产品配置，当时没有构建系统。
 
 ## Gaps
 

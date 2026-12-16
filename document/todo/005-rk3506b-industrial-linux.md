@@ -17,9 +17,9 @@ estimated_effort: epic
 
 ## Current Assets
 
-- [现有路线](../document/planning/rk3506b/index.md)已记录选板条件。保留 [SD 卡手动引导](../document/tutorial/sd-boot/01_sd1_manual.md)、[自动启动](../document/tutorial/sd-boot/02_sd2_autoboot.md)和 [OpenWrt 移植](../document/tutorial/openwrt/00_openwrt.md)的板级细节。
-- [闪存写入故障](../document/tutorial/rootfs/03_ubifs_loader_weakwrite.md)和[两次重启后的读回记录](../document/logs/boot-sdl-202606162254.txt)适合对照。重启记录只能说明当时的测试结果，冷启动和断电后的数据保留要另测。
-- [外设原课](../document/tutorial/peripherals/index.md)和[主线适配对照](../document/sdk-diff.md)记录了网口、串口、存储、无线模块和数字音频的验证范围。
+- [现有路线](../planning/rk3506b/index.md)已记录选板条件。保留 [SD 卡手动引导](../tutorial/sd-boot/01_sd1_manual.md)、[自动启动](../tutorial/sd-boot/02_sd2_autoboot.md)和 [OpenWrt 移植](../tutorial/openwrt/00_openwrt.md)的板级细节。
+- [闪存写入故障](../tutorial/rootfs/03_ubifs_loader_weakwrite.md)和[两次重启后的读回记录](../logs/boot-sdl-202606162254.txt)适合对照。重启记录只能说明当时的测试结果，冷启动和断电后的数据保留要另测。
+- [外设原课](../tutorial/peripherals/index.md)和[主线适配对照](../sdk-diff.md)记录了网口、串口、存储、无线模块和数字音频的验证范围。
 
 ## Gaps
 
@@ -91,7 +91,7 @@ estimated_effort: epic
 
 **教材**：正点原子《ATK-DLRK3506 嵌入式 Linux 驱动开发指南》V1.2 §9.5、§9.8。
 
-**进展**：厂商写明引出 SPI0，[仓内实验](../document/tutorial/peripherals/01_eth_spi_mmc.md) 只到设备节点。当时的板卡记录与手册说法不同，需要核对底板版本及接插件。
+**进展**：厂商写明引出 SPI0，[仓内实验](../tutorial/peripherals/01_eth_spi_mmc.md) 只到设备节点。当时的板卡记录与手册说法不同，需要核对底板版本及接插件。
 
 #### 配件选修 · MIPI 屏的画面、背光和触摸为什么可以各坏一处？
 
@@ -105,7 +105,7 @@ estimated_effort: epic
 
 **教材**：正点原子《ATK-DLRK3506 嵌入式 Linux 驱动开发指南》V1.2 第 6、8、11 章，《快速体验》V1.2 §3.2。
 
-**进展**：[仓内 I²C 记录](../document/tutorial/peripherals/04_i2c_uart_rmio.md) 有总线注册和未接触摸芯片时的读失败。显示和触摸功能需配屏验证。
+**进展**：[仓内 I²C 记录](../tutorial/peripherals/04_i2c_uart_rmio.md) 有总线注册和未接触摸芯片时的读失败。显示和触摸功能需配屏验证。
 
 #### 配件选修 · ES8388 声卡：录下一句话，再从耳机里听回来
 
@@ -119,7 +119,7 @@ estimated_effort: epic
 
 **教材**：正点原子《ATK-DLRK3506 嵌入式 Linux 驱动开发指南》V1.2 第 13 章，《快速体验》V1.2 §3.5。
 
-**进展**：[仓内音频课](../document/tutorial/peripherals/05_audio.md) 已有数字播放记录，麦克风录音和耳机模拟输出还要实测。
+**进展**：[仓内音频课](../tutorial/peripherals/05_audio.md) 已有数字播放记录，麦克风录音和耳机模拟输出还要实测。
 
 #### 记录排查 · 同一颗 USB 无线模块，为什么 Wi-Fi 和蓝牙要分开查？
 
@@ -133,7 +133,7 @@ estimated_effort: epic
 
 **教材**：正点原子《ATK-DLRK3506 嵌入式 Linux 驱动开发指南》V1.2 第 14、15 章，《快速体验》V1.2 §3.3、§3.6、§3.7。
 
-**进展**：仓内有 [USB 主机](../document/tutorial/peripherals/02_usb.md) 和 [Wi-Fi 移植](../document/tutorial/peripherals/03_wifi.md) 记录，蓝牙待适配验证。
+**进展**：仓内有 [USB 主机](../tutorial/peripherals/02_usb.md) 和 [Wi-Fi 移植](../tutorial/peripherals/03_wifi.md) 记录，蓝牙待适配验证。
 
 #### 配件选修 · 交换两根网线，双网口网关还知道设备在哪边吗？
 
