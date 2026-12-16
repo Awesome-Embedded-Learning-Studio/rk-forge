@@ -8,6 +8,22 @@ import { codeFoldPlugin } from './code-fold-plugin'
 import { codeLabelPlugin } from './code-label-plugin'
 
 export function resolvePlugins(md: MarkdownIt, config: ProjectConfig): void {
+  // 待办页只展示仓库里勾选的进度，静态站上的点击不能修改 Markdown。
+  md.core.ruler.after('inline', 'todo-checkboxes', state => {
+    if (!state.env.relativePath?.startsWith('todo/')) return
+    state.tokens.forEach((token, i) => {
+      if (token.type !== 'inline' || state.tokens[i - 2]?.type !== 'list_item_open') return
+      const text = token.children?.[0]
+      if (!text || text.type !== 'text') return
+      const task = text.content.match(/^\[([ xX])\] /)
+      if (!task) return
+      const box = new state.Token('html_inline', '', 0)
+      box.content = `<input type="checkbox" disabled${task[1] === ' ' ? '' : ' checked'}> `
+      text.content = text.content.slice(task[0].length)
+      token.children!.unshift(box)
+    })
+  })
+
   // codeLabel 必须先于 languageAlias:它的 core ruler 要在语言被改写(dts→c 等)之前
   // 读到作者原始围栏标签,否则设备树/Kconfig 角标无从谈起。
   md.use(codeLabelPlugin)

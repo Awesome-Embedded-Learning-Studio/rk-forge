@@ -32,7 +32,7 @@ const VUE_COMPONENTS = new Set([
   'ChapterNav', 'ChapterLink', 'HomeTipBanner', 'Badge', 
   'PageHeader', 'StatusTag', 'StepFlow', 'StepItem', 'InfoCard',
   'RoadMap', 'RoadMapPhase',
-  'HomeArchDiagram',
+  'HomeArchDiagram', 'CourseCatalog',
 ])
 
 function looksLikeCppTemplate(inner: string): boolean {

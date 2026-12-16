@@ -19,6 +19,7 @@ export default defineProject({
       { text: '首页', link: '/' },
       { text: '教学路线', link: '/planning/' },
       { text: '教程', link: '/tutorial/' },
+      { text: '新教材', link: '/todo/' },
       { text: '踩坑日记', link: '/pitfalls/' },
       { text: '工程笔记', link: '/notes/' },
       { text: '差距对照', link: '/sdk-diff' },
@@ -37,6 +38,7 @@ export default defineProject({
     volumes: [
       { name: 'planning', srcDir: 'planning', urlPrefix: '/planning' },
       { name: 'tutorial', srcDir: 'tutorial', urlPrefix: '/tutorial' },
+      { name: 'todo', srcDir: 'todo', urlPrefix: '/todo' },
       { name: 'pitfalls', srcDir: 'pitfalls', urlPrefix: '/pitfalls' },
       // 121 篇日更笔记平铺会撑爆侧栏:按编号每 20 篇收一段,当前段自动展开
       { name: 'notes', srcDir: 'notes', urlPrefix: '/notes', chunkFlatFiles: 20, chunkLabel: '笔记' },
