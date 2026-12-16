@@ -84,7 +84,7 @@ i2c 那边用了 `rk3399-i2c` fallback，省了一大堆属性。`compatible = "
 
 ## 板验
 
-[boot-sdl-202606191851](../../logs/boot-sdl-202606191851.txt) 里这批咱们全验过了。咱们把三层验证都跑了。probe 层的验证：咱们在 `dmesg | grep` 里看到 `ff0c0000.serial: ttyS2 irq=35`（uart2），也看到了 `Goodix-TS 2-0014`（goodix 驱动加载）。i2c adapter 注册成功时是安静的（rk3x-i2c 不打 dmesg），但 sysfs 里有了设备就能证 probe。设备层咱们在 `/sys/bus/i2c/devices/` 列出了 `2-0014 i2c-0 i2c-1 i2c-2`，`/dev/i2c-0/1/2` 也都在了。功能层咱们用 `i2cdetect -y 0/1/2` 把三总线全扫完、无错。goodix 试读 config 寄存器 0x8140 得到的是 `-6 (ENXIO)`，这是触摸 IC 不在时该有的表现，并非软件的回归。等 LCD 到位了，0x14 的应答会变成 `UU`，那时咱们再回头收尾触摸。
+[boot-sdl-202606191851](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/boot-sdl-202606191851.txt) 里这批咱们全验过了。咱们把三层验证都跑了。probe 层的验证：咱们在 `dmesg | grep` 里看到 `ff0c0000.serial: ttyS2 irq=35`（uart2），也看到了 `Goodix-TS 2-0014`（goodix 驱动加载）。i2c adapter 注册成功时是安静的（rk3x-i2c 不打 dmesg），但 sysfs 里有了设备就能证 probe。设备层咱们在 `/sys/bus/i2c/devices/` 列出了 `2-0014 i2c-0 i2c-1 i2c-2`，`/dev/i2c-0/1/2` 也都在了。功能层咱们用 `i2cdetect -y 0/1/2` 把三总线全扫完、无错。goodix 试读 config 寄存器 0x8140 得到的是 `-6 (ENXIO)`，这是触摸 IC 不在时该有的表现，并非软件的回归。等 LCD 到位了，0x14 的应答会变成 `UU`，那时咱们再回头收尾触摸。
 
 ## 成功长这样
 

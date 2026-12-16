@@ -20,7 +20,7 @@ kernel:
 # §5.1: per-board upstream refs (shared pool buildroot/drivers/busybox in forge.yaml).
 sources:
   linux: {url: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git, ref: v7.3.1}
-  uboot: {url: https://gitlab.denx.de/u-boot/u-boot.git, ref: 5ca1a73c}
+  uboot: {url: https://gitlab.denx.de/u-boot/u-boot.git, ref: v2026.10}
 
 uboot:
   defconfig: evb-rk3588_defconfig

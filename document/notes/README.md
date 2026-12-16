@@ -1,13 +1,6 @@
-# document/notes — dated bringup log
+# 工程笔记
 
-This tier holds **honest, dated bringup notes** — what worked, what didn't, the exact
-UART output, the brick scares. It's the project's honesty substrate (on-brand:
-rk-forge's identity is "report the gap truthfully").
-
-> 在 [document/](../) 四层结构里,这里是 **raw 过程笔记**层(取证源)。踩坑日记在
-> [pitfalls/](../pitfalls/)(回溯提炼的完整叙事 + canonical 结论),被推翻的旧结论在
-> `archive/`,板上日志在 [logs/](../logs/)。本目录不删、不去重 —— 它是按天的
-> 流水,和 pitfalls 重叠是正常的,一个记现场、一个讲结论。
+这里按日期保存开发过程，包括没能解决问题的尝试。实验步骤见[板卡教程](../tutorial/index.md)。日志和旧故障专题的链接指向整理前的仓库版本。
 
 ## 命名约定
 
@@ -80,11 +73,7 @@ most useful part.
 
 > **RK3588 全程阅读顺序**(从 0 开始):[49](49-2026-07-27-rk3588-bootloop-mainline-spl.md) → [50](50-2026-07-27-rk3588-first-boot-baud-root-dt.md)(前传,bootloop/首启) → 43 → 44 → 45 → 46 → 47 → 48 → 51 → 52 → 53 → 54 → 55 → 56 → 57(autoboot/LCD/GPU/桌面/ttyFIQ0/DVFS/GT911/hard-lock/VOP handoff/触摸坐标/rootfs ownership/vendor CPUFreq 事务取证)。A/B 已把最新随机挂死收敛到 CPUFreq；最新候选 `063b2670…` 已通过 host 构建、patch replay 和镜像 round-trip，等待开启 CPUFreq 后的连续冷/热启动与桌面运行板验。
 
-另有 [nand-ecc-debug-handoff.md](nand-ecc-debug-handoff.md)(早期 NAND ECC 调试交接,部分结论已被后续 saga 取代,以 [pitfalls/04](../pitfalls/04-sfc-nand-saga.md) 为准)。
-
-## 与 pitfalls 的关系
-
-本目录是按天记的 raw 现场(含失败、噪音、半成品、当时的错判);[pitfalls/](../pitfalls/) 是事后回溯、把 12 条坑按故障域重新组织成的完整叙事 + canonical 结论。要快速理解"踩了哪些坑、怎么解的",直接读 pitfalls;要还原某一天的原始折腾,翻这里。saga 那段被推翻的旧结论(HANDOFF/POSTMORTEM/RW-WRITE-FIX)已移入 `archive/`。
+另有 [nand-ecc-debug-handoff.md](nand-ecc-debug-handoff.md)(早期 NAND ECC 调试交接,部分结论已被后续 saga 取代,以 [pitfalls/04](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/pitfalls/04-sfc-nand-saga.md) 为准)。
 
 ## 待补
 

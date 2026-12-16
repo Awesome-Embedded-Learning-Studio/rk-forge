@@ -34,9 +34,9 @@ Ethernet 这一段的主角是 gmac1。咱们头一次板验，gmac1 的 probe �
 
 PHY 用的是 YT8512，但 DT 里咱们不写 `ethernet-phy-ieee802.3-c22` 之外的私有 compatible，主线 generic C22 PHY 驱动就够了，咱们别背原厂的私有 PHY 驱动包袱。reset 走的是 GPIO0_PC4、active-low，三段时序 `(0, 20000, 100000)` 是 stmmac 的惯例（`deassert → 等 20ms → assert 100ms 稳住`）。
 
-翻案靠的是拿原厂镜像在同一块板上做对照。咱们烧了原厂的 SD 启动镜像抓 log（[boot-sdl-2026-06191732](../../logs/boot-sdl-2026-06191732.txt) + [vendor_sdk_ubifs](../../logs/vendor_sdk_ubifs.txt)），发现原厂**同时 probe 了 gmac0（ff4c8000）和 gmac1（ff4d0000）两个口**，PHY 用的都是 YT8512，而且原厂的 eth0 = gmac0 link up 了 100M。也就是说这块 ATK 板上装了**两个 RJ45**，而咱们之前只照着原厂 DT 里 gmac1 那段开了 gmac1，**用户的网线偏偏插在 gmac0 那个口上**，而 forge 只开了 gmac1，eth0（=gmac1）自然是 NO-CARRIER 了。
+翻案靠的是拿原厂镜像在同一块板上做对照。咱们烧了原厂的 SD 启动镜像抓 log（[vendor_sdk_ubifs](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/vendor_sdk_ubifs.txt)），发现原厂**同时 probe 了 gmac0（ff4c8000）和 gmac1（ff4d0000）两个口**，PHY 用的都是 YT8512，而且原厂的 eth0 = gmac0 link up 了 100M。也就是说这块 ATK 板上装了**两个 RJ45**，而咱们之前只照着原厂 DT 里 gmac1 那段开了 gmac1，**用户的网线偏偏插在 gmac0 那个口上**，而 forge 只开了 gmac1，eth0（=gmac1）自然是 NO-CARRIER 了。
 
-修复靠的是 [0006](../../../boards/aes/patches/linux/0006-ARM-dts-rockchip-rk3506b-aes-enable-2nd-Ethernet-gmac0.patch)，把 gmac0 完整地补上：SoC 节点（`ethernet@ff4c8000`、对称于 gmac1、interrupts GIC_SPI 66/69），补上 `mdio0` + `eth_rmii0` 的 pinctrl，再补板级的 `&gmac0`（reset 改 GPIO0_PA0），以及 `rmii_phy0` 和 `ethernet0` 的 alias。这里有个容易翻车的细节：gmac0 的 RMII 引脚在 **bank2**（func1），而 gmac1 的落在 **bank3**（func2），两组 pinctrl 的 bank/func 完全不一样，复制 gmac1 的写法改个数字，会写到错的 pad 上。咱们重烧 `update-a1-eth-dualgmac-mmc-spi.img`，结果都在 [boot-sdl-2026-06191755](../../logs/boot-sdl-2026-06191755.txt) 里：
+修复靠的是 [0006](../../../boards/aes/patches/linux/0006-ARM-dts-rockchip-rk3506b-aes-enable-2nd-Ethernet-gmac0.patch)，把 gmac0 完整地补上：SoC 节点（`ethernet@ff4c8000`、对称于 gmac1、interrupts GIC_SPI 66/69），补上 `mdio0` + `eth_rmii0` 的 pinctrl，再补板级的 `&gmac0`（reset 改 GPIO0_PA0），以及 `rmii_phy0` 和 `ethernet0` 的 alias。这里有个容易翻车的细节：gmac0 的 RMII 引脚在 **bank2**（func1），而 gmac1 的落在 **bank3**（func2），两组 pinctrl 的 bank/func 完全不一样，复制 gmac1 的写法改个数字，会写到错的 pad 上。咱们重烧 `update-a1-eth-dualgmac-mmc-spi.img`，结果都在 [boot-sdl-2026-06191755](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/boot-sdl-2026-06191755.txt) 里：
 
 ```
 rk_gmac-dwmac ff4c8000.ethernet eth0: PHY [stmmac-0:01] driver [Generic PHY]
@@ -106,7 +106,7 @@ Card stuck being busy! __mmc_poll_for_busy
 
 咱们绕了一大圈：起初怀疑的是物理接触，而这一怀疑是错的（头一次误判），又怀疑主线 dw_mmc 驱动从 6.1 到 7.1 的回归，逐项排查 DT、clk、pinctrl、ops 是不是全等价于原厂——咱们抽原厂 DTB，反编译后跟 forge 的 dtb 逐节 diff，把 mmc 的节点本体、sdmmc 的 pinctrl 引脚（bank3 PA0-PA5 func1 逐字相同）、`clk-rk3506.c` 里 `CCLK_SRC_SDMMC` 那段（`RK3506_CLKSEL_CON(49)` mux 13/2 divider 7/6）跟主线比，结果零差异——**最后真因落在了 SD 卡没插紧上**。
 
-咱们拿带 RINTSTS debug 打印的镜像（[boot-sdl-202606191808](../../logs/boot-sdl-202606191808.txt)，临时在 `dw_mmc.c` 的 `DW_MCI_CMD_ERROR_FLAGS` 分支加一行 `dev_info` 抓 `pending` 寄存器）到板上把卡插紧，卡就直接枚举出来了：
+咱们拿带 RINTSTS debug 打印的镜像（[boot-sdl-202606191808](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/boot-sdl-202606191808.txt)，临时在 `dw_mmc.c` 的 `DW_MCI_CMD_ERROR_FLAGS` 分支加一行 `dev_info` 抓 `pending` 寄存器）到板上把卡插紧，卡就直接枚举出来了：
 
 ```
 mmc0: new high speed SDXC card
@@ -116,7 +116,7 @@ mmcblk0: p1 p2 p3 p4 p5 p6 p7 p8
 
 那行 debug 打印抓到的 `pending=0x100` 是 RTO 位（Response Timeout），全落在 CMD5/CMD52——那是 mmc core 拿 SDIO 探测命令探一张 SD 内存卡的流程，而卡不认 SDIO 协议、超时，core 接着走的 SD 内存初始化（CMD0/8/55/41）成功了。**它其实是正常流程，咱们别当成错**。此前几回 `-110`（`Card stuck being busy`）就是卡的数据线接触不良，插紧了就好。
 
-这章最值钱的教训落在了前言那个方法论上：判断硬件好不好的办法，**就是别只看自己这棵树的 log，把原厂镜像跑在同板的同一个 SPI-NAND 上对照**。两个独立的软件栈（原厂 SPL/loader 加 mainline Linux）都读不出同一个东西，咱们才能断定它物理坏了。只一个读不出而另一个 OK，铁定是读不出的那一侧的软件问题。咱们一度把 MMC 的 `-110` 和 Ethernet 的 `carrier=0` 一起归给“物理问题”，是原厂的 [vendor_sdcard_log](../../logs/vendor_sdcard_log.txt) 把咱们一眼救了回来——原厂从 SD 启动，把同一张 64G 卡读得干干净净还从它启动了。硬件是好的，出事的是 forge 的软件。**两次错的共同点**，是咱们没在动手深挖驱动和 clk 的时候，把卡没插好、网线插错口这类最便宜的物理变量排掉，重插、换口、换卡各试了一次。正确的顺序是从最便宜的物理 triage 做起，再进软件层 diff——咱们当时把它倒过来做了，把一个 5 分钟就能验的接触问题，绕成了一场几小时的驱动考古。
+这章最值钱的教训落在了前言那个方法论上：判断硬件好不好的办法，**就是别只看自己这棵树的 log，把原厂镜像跑在同板的同一个 SPI-NAND 上对照**。两个独立的软件栈（原厂 SPL/loader 加 mainline Linux）都读不出同一个东西，咱们才能断定它物理坏了。只一个读不出而另一个 OK，铁定是读不出的那一侧的软件问题。咱们一度把 MMC 的 `-110` 和 Ethernet 的 `carrier=0` 一起归给“物理问题”，是原厂的 [vendor_sdcard_log](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/vendor_sdcard_log.txt) 把咱们一眼救了回来——原厂从 SD 启动，把同一张 64G 卡读得干干净净还从它启动了。硬件是好的，出事的是 forge 的软件。**两次错的共同点**，是咱们没在动手深挖驱动和 clk 的时候，把卡没插好、网线插错口这类最便宜的物理变量排掉，重插、换口、换卡各试了一次。正确的顺序是从最便宜的物理 triage 做起，再进软件层 diff——咱们当时把它倒过来做了，把一个 5 分钟就能验的接触问题，绕成了一场几小时的驱动考古。
 
 ## 成功长这样
 

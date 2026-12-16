@@ -142,4 +142,4 @@ TMPFS-DONE                                            ← 零 abort
 
 相关:[[sfc-dll-saga-and-writepath]](待更新:abort 段改判 reserved-memory)
 `handoff-rw-sfc-abort-open`（已作废,见记忆更正）、
-[pitfalls/05](../pitfalls/05-secure-mem-reservation-imprecise-abort.md)。
+[pitfalls/05](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/pitfalls/05-secure-mem-reservation-imprecise-abort.md)。

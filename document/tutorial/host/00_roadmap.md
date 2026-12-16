@@ -14,7 +14,7 @@ title: "host 卷总纲：Linux 工作台与构建"
 
 - **教什么**：Linux 命令行基本功（以 forge 的视角看工作台）、shell 读功与工程脚本纪律、Git（基本功 → submodule / git am / bisect）、Make 与 Kbuild、Kconfig、交叉工具链（三元组 / ABI / 选型）、ELF 与二进制工具箱；收官于 host/armhf/aarch64 三向构建。
 - **为什么是第一卷**：后续每一卷都站在这台工作台上；工具链选错（hard/soft float、前缀、版本）的代价在下游才爆发，所以它是地基的地基。最小验收「host/armhf/aarch64 三向构建并解释 ELF」由第 8 章兑现。
-- **rk-forge 风味**：不写通用 Linux 101。每个知识点都从仓库自己的现实出发——board.yaml 的 toolchain 块、patches/linux/series、kernel.config、`python3 -m forge doctor`、reference/ 里 vendor build.sh 的对照。厂商书的环境搭建章（VMware/SDK 菜单）按[素材取舍判据](../../planning/index.md)（🔴 低价值）不收，只作 vendor vs mainline 反面参照。
+- **rk-forge 风味**：不写通用 Linux 101。每个知识点都从仓库自己的现实出发——board.yaml 的 toolchain 块、patches/linux/series、kernel.config、`python3 -m forge doctor`、reference/ 里 vendor build.sh 的对照。厂商书的环境搭建章（VMware/SDK 菜单）按[素材取舍判据](../../todo/boards.md)（🔴 低价值）不收，只作 vendor vs mainline 反面参照。
 
 ### 边界（不收 / 移交）
 

@@ -19,11 +19,13 @@ estimated_effort: epic
 
 - [引导与早期固件](../tutorial/boot/02_uboot_rkbin.md)、[内核与设备树](../tutorial/boot/03_kernel.md)、[用户系统启动过程](../tutorial/rootfs/02_init.md)有 RK3506B 实例。通用部分取自这些材料，具体分区和启动参数只在相应板型使用。
 - 构建入口对照 [forge 命令行实现](../../src/forge/cli.py)。板卡配置分别看 [RK3506B](../../boards/aes/board.yaml)、[RK3568](../../boards/rk3568-atk/board.yaml) 和 [RK3588](../../boards/rk3588-topeet/board.yaml)。
-- 另有 [RK3568 的启动过程](../tutorial/rk3568/01_boot.md)、[RK3588 的 Ubuntu 用户系统](../tutorial/rk3588/05_rootfs.md)、[网络启动](../tutorial/rk3588/06_network.md)和 [QEMU 的两种简化板型](../../sim/README.md)。
+- 另有 [RK3568 的启动过程](../tutorial/rk3568/01_boot.md)、[RK3588 的 Ubuntu 用户系统](../tutorial/rk3588/05_rootfs.md)、[网络启动](../tutorial/rk3588/06_network.md)和 [QEMU 的两种简化板型](../../src/sim/README.md)。
 
 ## Gaps
 
-[快速开始](../../QUICK_START.md)里的旧路径与当前目录有出入。构建成功以后，读者还需要知道哪份文件会写到哪里、启动失败如何退回旧系统，以及怎样证明这次启动用的是刚改的文件。
+[RK3506B 构建指南](../tutorial/boot/build.md)列出了镜像文件的位置。还需说明各板写入镜像的目标位置、启动失败后的恢复方法，以及如何确认这次启动用的是刚改过的文件。
+
+2026-12-16，三板的 U-Boot 从 `5ca1a73c` 升到 `v2026.10`（`5508406582`），共用 [Eddie Kovsky 的 Provider 补丁](../../boards/common/patches/uboot/openssl-provider.patch)，取自 [PR 918](https://github.com/u-boot/u-boot/pull/918) 的代码提交。稳定版本身仍调用 OpenSSL 4 删除的 ENGINE 接口。三板从干净版本逐项应用补丁，RK3506B 共 6 项，RK3568 共 1 项，RK3588 共 11 项。装好 SWIG 和 setuptools 后使用 U-Boot 自带的 dtc 和 Python 绑定，RK3568、RK3588 完整构建通过，RK3506B 验证到 `u-boot.bin`。未实测开发板，未测试硬件密钥签名。历史日志保留原版号。
 
 ## Scope
 
@@ -97,7 +99,7 @@ estimated_effort: epic
 3. 或在 RK3588 简化模型中观察 Ubuntu 启动到登录，和开发板记录比较
 4. 在支持的模拟环境里换一个带标记的用户程序，重新启动后检查版本
 
-- [ ] 动手检查：只选一个模型，记录从哪一阶段开始模拟、用了哪些文件、哪些外设没有模拟。这里不验证闪存可靠性和硬件加速性能。
+- [x] 动手检查：2026-12-16 用 [RK3568 简化模型](../textbook/04-build-from-source/05-qemu-system-boot.md)从 U-Boot 执行 `bootm`，启动 Linux 7.1，核对 `v1` 和 `v2` 并正常关机。未验证闪存可靠性和硬件加速性能。
 
 #### 进阶 · 改过系统以后怎么查问题？
 
@@ -115,6 +117,8 @@ estimated_effort: epic
 ## 书写顺序
 
 1. 先标注启动记录，用一处已知设备把硬件描述、内核消息和用户接口连起来。
+   启动记录的标注已写成（2026-12-16）：[上电到登录，中间有哪些程序在运行？](../textbook/03-read-boot-log/01-power-on-to-login.md)，无板阅读练习，材料为 162143 号记录的成功开机和三份停在半路的记录。
+   设备那一线也已写成（同日）：[Linux 怎么知道板子上接了什么？](../textbook/03-read-boot-log/02-how-linux-knows-hardware.md)，调试串口从 U-Boot、内核日志到 /dev/ttyS0 对上，设备树节点取自 boards/aes/patches/linux 里的补丁。仓库里没有这块板完整的设备树源文件，正文如实说明。
 2. 选一块有可恢复实验介质的板，复建原版，再只改时间工具的版本标记。把前后差异写进教材。
 3. 给另外两板分别补齐产物表与恢复说明。模拟器另列起始阶段和未模拟的硬件。
 

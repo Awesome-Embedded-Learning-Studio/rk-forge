@@ -26,11 +26,11 @@ Ch2 讲的是 init 时序：从 `switch_root` 一路到 `login:`，rootfs 有了
 
 **Ch3 UBIFS 与 loader 弱写**——本系列最深的一章。咱们要让 rootfs 落进 SPI-NAND 做持久 RW，结果一写就崩。咱们从读路径的 DLL 没调谐，一路查到了 loader 写弱咱们自己的 rootfs，中间判过一次死、又被 A/B 实验翻了案，最后的解法出人意料：rootfs 的写入别再交给 loader，而是让 Linux 自己写进存储。
 
-还有一颗伪装弹得提前给咱们打个招呼：写到一半板子就 external abort 了，看着活脱脱就是 SFC 写路径的锅，真凶偏偏是 DT 没给 OP-TEE 留 reserved-memory，secure 物理页被分给了用户态进程，一访问就炸了。这颗雷在整场拉锯里藏了两轮都没被识破，咱们专门写在 [pitfalls/05](../../pitfalls/05-secure-mem-reservation-imprecise-abort.md)，Ch3 里咱们只点到、不展开。
+还有一颗伪装弹得提前给咱们打个招呼：写到一半板子就 external abort 了，看着活脱脱就是 SFC 写路径的锅，真凶偏偏是 DT 没给 OP-TEE 留 reserved-memory，secure 物理页被分给了用户态进程，一访问就炸了。这颗雷在整场拉锯里藏了两轮都没被识破，咱们专门写在 [pitfalls/05](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/pitfalls/05-secure-mem-reservation-imprecise-abort.md)，Ch3 里咱们只点到、不展开。
 
 ## 成功长这样
 
-这一程走到头了，板子上是这样的：rootfs 真正落进了 SPI-NAND，跨冷重启之后数据还是全的。下面这几行是从咱们 RW 达成的 milestone log（[boot-sdl-202606162254](../../logs/boot-sdl-202606162254.txt)）里截的：
+这一程走到头了，板子上是这样的：rootfs 真正落进了 SPI-NAND，跨冷重启之后数据还是全的。下面这几行是从咱们 RW 达成的 milestone log（[boot-sdl-202606162254](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/boot-sdl-202606162254.txt)）里截的：
 
 ```
 UBIFS (ubi0:0): recovery needed
@@ -40,7 +40,7 @@ UBIFS (ubi0:0): UBIFS: mounted UBI device 0, volume 0, name "rootfs"
 
 跨冷重启之后 UBIFS 的 replay 跑得通（`recovery needed → recovery completed → mounted`），意味着写下去的东西结构完整、扛得住断电。咱们拿 `/persist.log` 做了三轮 stress 验证——冷重启三次，日志里的三个时间戳 `c1-19.12`、`c2-300.87`、`c3-52.82` 一个字都没丢。这就是持久 RW 实打实的证据。
 
-等咱们走到 [login 提示符](../../logs/boot-sdl-2026-06211109.txt)，整条路才算有了真正的终点：
+等咱们走到 [login 提示符](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/boot-sdl-2026-06211109.txt)，整条路才算有了真正的终点：
 
 ```
 Welcome to rk-forge buildroot

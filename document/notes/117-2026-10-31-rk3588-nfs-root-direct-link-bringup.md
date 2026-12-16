@@ -98,7 +98,7 @@ boot.scr（pack-emmc 每次 pack 都从 `fit/boot-emmc.cmd` 重生，改源即�
   earlycon 兜底；FIQ debugger 的 NMI 安装失败值得单独开课题
 - `ip=dhcp` 路径（经路由器）未在本板复验——bootargs 注释里留了两种形态
 - 教学挂接：本课题即 3568 卷一第 4 章「NFS root 迭代引擎」的 3588 侧实操首验，
-  素材挂 `document/planning/rk3588/01-platform-boot.md` 时机待课程化
+  素材挂 `document/todo/rk3588/01-platform-boot.md` 时机待课程化
 
-取证：[logs/rk3588/nfs/1.txt](../logs/rk3588/nfs/1.txt)（DHCP 版卡死全程串口）、
+取证：[logs/rk3588/nfs/1.txt](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/rk3588/nfs/1.txt)（DHCP 版卡死全程串口）、
 U-Boot 排查输出（本文 §4 转录）。

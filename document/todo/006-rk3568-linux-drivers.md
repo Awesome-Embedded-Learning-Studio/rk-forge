@@ -17,8 +17,8 @@ estimated_effort: epic
 
 ## Current Assets
 
-- [启动记录](../logs/rk3568/202607261311.txt)里能查到实时时钟、触摸芯片、按键设备和网口，也能看到音频引脚申请失败。可从「没联网，时间从哪来」和「插了耳机为什么没有声卡」两题开始。
-- [外设移植记录](../tutorial/rk3568/02_peripherals.md)说明当时的板级改动。[驱动基础课纲](../planning/rk3568/02-driver-foundations.md)提供模块和平台驱动的编排依据。
+- [启动记录](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/rk3568/202607261311.txt)里能查到实时时钟、触摸芯片、按键设备和网口，也能看到音频引脚申请失败。可从「没联网，时间从哪来」和「插了耳机为什么没有声卡」两题开始。
+- [外设移植记录](../tutorial/rk3568/02_peripherals.md)说明当时的板级改动。[驱动基础课纲](rk3568/02-driver-foundations.md)提供模块和平台驱动的编排依据。
 - 正点原子《ATK-DLRK3568 嵌入式 Linux 驱动开发指南》V1.4 的第 28、36、37 章使用同一颗光传感器。下面让读者用相同输入比较三版实现，再自行处理另一颗六轴传感器。
 
 ## Gaps
@@ -60,7 +60,7 @@ estimated_effort: epic
 
 **教材**：正点原子《RK3568 驱动开发指南》V1.4 第 13、22、38 章，《硬件参考手册》V1.1 §3.22、§3.24，《Buildroot 系统快速体验手册》V1.3 §3.2、§3.13。
 
-**进展**：[启动记录](../logs/rk3568/202607261311.txt) 中有 adc-keys 注册信息。四键事件和旋钮采样仍要实测，不能从注册信息推断读数正确。
+**进展**：[启动记录](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/rk3568/202607261311.txt) 中有 adc-keys 注册信息。四键事件和旋钮采样仍要实测，不能从注册信息推断读数正确。
 
 #### 板载起步 · 没联网，开发板怎么知道现在几点？
 
@@ -193,7 +193,7 @@ estimated_effort: epic
 
 **教材**：正点原子《RK3568 驱动开发指南》V1.4 第 10、43、47 章，《硬件参考手册》V1.1 §3.14。
 
-**进展**：[启动日志](../logs/rk3568/202607261311.txt) 中有引脚冲突和声卡初始化失败，尚不能把耳机插拔与播放写成已经可用。
+**进展**：[启动日志](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/rk3568/202607261311.txt) 中有引脚冲突和声卡初始化失败，尚不能把耳机插拔与播放写成已经可用。
 
 #### 配件选修 · U 盘、SATA 和 M.2 硬盘在 Linux 里有什么不同？
 

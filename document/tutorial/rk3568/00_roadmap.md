@@ -1,26 +1,16 @@
-# Ch0 — RK3568：阶梯的中间级
+# RK3568 开发板与实验范围
 
-> 这一章咱们不敲命令。咱们把 RK3568 在 bring-up 阶梯（把一块新板从上电带到系统跑起来的过程，行话叫 bring-up）里的位置、这块板的硬件家底、本卷在主线与原厂 SDK 之间的方法论立场，连同全卷课程的真实状态一次交代清楚，让你拿着本页的导览决定从哪一章进、没有板的时候怎么读。
+本卷用正点原子的 ATK-DLRK3568 观察 64 位 ARM 系统的启动过程。没有开发板也可以对着第一章的串口记录，找出引导程序把控制权交给 Linux 的位置。
 
-## RK3568 在阶梯里的位置：中间级，只做增量
-
-RK3568 是一颗四核 Cortex-A55 的 AArch64 SoC，主打中端的档位。它在咱们的三级阶梯里占的是中间级：从 RK3506B 的 ARM32 与主线 bring-up 地基往上，咱们头一回进了 AArch64，头一回碰 ATF（ARM 官方的安全固件框架）和 PSCI（ARM 标准的电源管理接口），也头一回系统地学 Linux 的标准驱动框架，从设备模型的这些地基，一路学到 IRQ、DMA 和 I2C/SPI/UART 的总线框架。再往上的 RK3588 那一级，才轮到异构多核与 GPU、媒体、AI 这些产品级的课题。
+## 这块板需要哪些配置
 
 RK3568 的主线支持比 RK3506 的成熟得多：pinctrl、clk、GIC（通用中断控制器）、USB、PCIe、GMAC（千兆以太网控制器）在主线里都是现成的，GPU 走的 Panfrost 是主线的开源驱动，VPU 的 Hantro 加 rkvdec2 也在树里。所以这块板移植的性质是“该有的主线里都有，剩下的活是拔掉原厂 SDK、把板级 DT 写出来”。DT（设备树）就是内核描述板级硬件用的数据结构。它的启动链也比 RK3588 的短了一截：原厂的 `rk356x_spl` 没赶上那场基址迁移的事故（RK3588 卷开场那回，SPL 与 BL31 的基址错配引出来一个不报错的 bootloop），所以咱们借原厂 SPL 加主线 U-Boot 就能起来，主线 SPL 也就不必换了。链上每一级的完整叙事，是[第一章](01_boot)的正题。
 
-### 与上下两级：不重复，只增量
+### 哪些经验可以借用
 
-阶梯的纪律只有一条：每块板都得独立建立自己的证据链，固件、U-Boot、ATF、设备树、内核配置或镜像这一类的东西，咱们一样都不默认共享。同样都是 AArch64 的两块板，咱们也不能默认共用 RK3568 与 RK3588 之间的哪一样，平台边界的完整口径写在[教学路线](../../planning/rk3568/)里。
+即使 RK3568 和 RK3588 都能运行 64 位 ARM 程序，两块板的启动固件和设备树也不能直接互换。做本卷实验时请选 `rk3568-atk`，不要把其他板的镜像写进去。
 
-整条阶梯的分工，咱们用一张表对着看：
-
-| 板 | SoC 与架构 | 那一卷的主课 | 教程现状 |
-|---|---|---|---|
-| RK3506B | Cortex-A7×3，ARM32（armhf） | 主线 bring-up、SPI-NAND/UBIFS 可靠性、SD 启动、buildroot/OpenWrt、工业接口 | 🟢 完整课，五段全兑现 |
-| RK3568 | RK3568B2，Cortex-A55×4，AArch64 | AArch64/ATF 加标准驱动框架（本卷） | 🟡 MVP，01、02 两章已成 |
-| RK3588 | A76×4 加 A55×4，big.LITTLE | 异构、GPU/媒体/AI 产品级 | 🟡 十章已成，仿真研究线收官 |
-
-所以本卷不重讲 RK3506B 已建的东西，那些都收在下面这几条线的链接里，你缺哪块补哪块：
+下面的章节以 RK3506B 为例讲解通用概念，按需查阅即可：
 
 - [引导启动](../boot/)：主线 U-Boot 加板级设备树，从工具链到首启的通法。
 - [根文件系统](../rootfs/)：buildroot 最小 rootfs、init 时序，还有 UBIFS 与 loader 弱写的那场长排查。
@@ -43,8 +33,8 @@ RK3568 的增量是 AArch64 那一层：头一回有 ATF（BL31 那一级常驻�
 |---|---|---|
 | 板 | 正点原子 ATK-DLRK3568（Rockchip EVB1 DDR4 v1.0 参考设计），仓库代号 `rk3568-atk` | [board.yaml](../../../boards/rk3568-atk/board.yaml) 板头注释 |
 | SoC | RK3568B2，AArch64 | 板上串口自报（U-Boot banner 的 `SoC: RK3568B2`），[notes/42](../../notes/42-2026-07-26-rk3568-mainline-handoff-rtl8852bs-next.md) |
-| CPU | 四核 Cortex-A55 全部上线，`Brought up 1 node, 4 CPUs` | [13:11 串口](../../logs/rk3568/202607261311.txt) |
-| 内存 | 4 GiB LPDDR4X，DDR 固件 v1.25 训练到 1560 MHz | [09:11 串口](../../logs/rk3568/202607260911.txt) 的 DDR 段 |
+| CPU | 四核 Cortex-A55 全部上线，`Brought up 1 node, 4 CPUs` | [13:11 串口](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/rk3568/202607261311.txt) |
+| 内存 | 4 GiB LPDDR4X，DDR 固件 v1.25 训练到 1560 MHz | [09:11 串口](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/rk3568/202607260911.txt) 的 DDR 段 |
 | 存储 | eMMC 58.3 GiB（C9A611），HS200 模式，GPT 三分区 p1/p2/p3 | 13:11 串口，[notes/40](../../notes/40-2026-07-26-rk3568-first-boot-and-next-push.md) |
 | 供电 | RK809（PMIC，电源管理芯片），全板供电，音频 codec 也内置在里面 | [notes/41](../../notes/41-2026-07-26-rk3568-atk-mainline-dt-port-plan.md)、[notes/42](../../notes/42-2026-07-26-rk3568-mainline-handoff-rtl8852bs-next.md) |
 | 调试串口 | UART2（内核里是 ttyS2），全链统一 115200 | [notes/42](../../notes/42-2026-07-26-rk3568-mainline-handoff-rtl8852bs-next.md) 关键改动第七条 |
@@ -63,7 +53,7 @@ RK3568 的增量是 AArch64 那一层：头一回有 ATF（BL31 那一级常驻�
 | WiFi/BT | rtl8852bs，走 SDIO（mmc2 一路） | 🚧 驱动已接线进构建，板上验证待做 |
 | HDMI | 显示控制器的另一路输出 | ⚠️ 驱动 bound，未接屏 |
 
-板上还有一批接口咱们整卷没碰。USB3、PCIe、SATA 在 sdk-diff 的表里排着 roadmap，摄像头与 VPU 的素材也还没攒齐，这些规划里的东西不进上面的状态表，免得把规划读成了事实。HDMI 咱们单独留在表里，因为它的驱动 bound 了、只是没接屏，记下的算板上发生过的事实。
+USB3、PCIe、SATA、摄像头和视频编解码不在本卷的实验范围内。HDMI 驱动已经识别了设备，当时没有接屏，不能据此判断能否出图。
 
 LCD 的 panel IC 在两篇笔记里说法不一致，咱们照实摆。[notes/41](../../notes/41-2026-07-26-rk3568-atk-mainline-dt-port-plan.md) 的 workflow 分析从原厂 init sequence 的首命令认出 `B9 FF 83 99` 是 Himax 的 SETEXTC，把 IC 判成了 HX8394，而且主线 `panel-himax-hx8394.c` 已经在树里，移植的活只是补一块约 250 行的纯数据 descriptor，就是驱动里描述板级参数用的数据块。
 
@@ -81,7 +71,7 @@ LCD 的 panel IC 在两篇笔记里说法不一致，咱们照实摆。[notes/41
 
 教学上咱们不选它。它教的是“把 Rockchip 的私有工具链跑顺”，咱们要教的其实是每一级为什么这样工作，两边要的东西正好相反。出了问题，闭源的 blob 加巨型脚本会把现场埋掉，咱们逐级对着串口取证的教法在里面施展不开。它自己成了一门赛道，塞不进 forge 的 `setup→build→pack→assemble` 编排，notes/37 的原话叫两个平行宇宙。所以它在本卷的身份是原厂对立面的参照：你读完 01 章的主线启动链，回头再看 build.sh 的整条龙，你就能看清，打包工具替你做的事、你要亲手理解的事，差别在了哪里。
 
-主线这一边也不是纯白的。rkbin 的 DDR、SPL、BL31 三件闭源固件绕不开，这也是 Rockchip 三块板共同的硬边界。WiFi 的 rtl8852bs 走 SDIO，主线的 rtw89 不认 SDIO，只能用 Realtek 私有的那套驱动（原厂 SDK 里 851 个源文件），驱动咱们已经接进了构建，实况在全卷地图的 WiFi 行。NPU 的主线 Rocket 驱动只认 RK3588，RK3568 的 NPU 得走原厂 rknpu2 加闭源的运行时。每个子系统的差距，咱们看活文档 [sdk-diff-rk3568](../../sdk-diff-rk3568.md)，它的一行对一个子系统：原厂那侧有什么、主线这侧有没有、差的东西还挡不挡启动，跟着 bring-up 的推进持续更新。
+这次实验仍用到厂商的启动固件。无线网卡 rtl8852bs 通过 SDIO 连接，构建时采用 Realtek 驱动。能编译驱动和能连上无线网络需要分别验证。
 
 闭源件咱们单独过一遍，取用的文件名都来自 board.yaml 的 rkbin 段：
 
@@ -97,7 +87,7 @@ LCD 的 panel IC 在两篇笔记里说法不一致，咱们照实摆。[notes/41
 
 ## 全卷地图：课纲与真实状态
 
-完整的课纲在[教学路线](../../planning/rk3568/)里，拢共是七卷二十章的编排，还外加了三个候选的毕业项目（驱动验证平台、轻量工业 HMI、PCIe/USB 与网络的综合设备），从 AArch64 的基线一路排到驱动质量与交付。课程化走到了哪一步，咱们分三档看。已经写成 tutorial 章节的算已课程化，本卷眼下写成了两章（01 启动、02 板级 DT），都挂着板上的串口证据。有 notes 素材、还没落成章节的算有素材未课程化，方案与数据是真的，动手的那一轮多数还没发生。课纲排了、板上却没有实验数据的算不抢跑，咱们不凭规划写成事实。
+完整的课纲在[教学路线](../../todo/rk3568/)里，拢共是七卷二十章的编排，还外加了三个候选的毕业项目（驱动验证平台、轻量工业 HMI、PCIe/USB 与网络的综合设备），从 AArch64 的基线一路排到驱动质量与交付。课程化走到了哪一步，咱们分三档看。已经写成 tutorial 章节的算已课程化，本卷眼下写成了两章（01 启动、02 板级 DT），都挂着板上的串口证据。有 notes 素材、还没落成章节的算有素材未课程化，方案与数据是真的，动手的那一轮多数还没发生。课纲排了、板上却没有实验数据的算不抢跑，咱们不凭规划写成事实。
 
 七卷的课纲全景，咱们对着下面逐卷读，右边一列是各卷对上的教程章节：
 
@@ -117,16 +107,16 @@ LCD 的 panel IC 在两篇笔记里说法不一致，咱们照实摆。[notes/41
 | 线索 | 内容 | 状态 | 依据 |
 |---|---|---|---|
 | [01 引导启动](01_boot) | 主线 7.1 加 binman 自产 loader，板上首启到 login | 已课程化 | notes/36、notes/40，串口三份 |
-| [02 板级 DT 八子系统](02_peripherals) | PMIC、双 GMAC、audio、触摸、LCD、GPU、CAN、RTC | 已课程化，DT 等 P4（内部工单号，指板级 DT 与 BOOTCOMMAND 的 quilt 化） | notes/41、notes/42 |
+| [02 板级设备树与外设](02_peripherals) | 供电、双网口、音频、触摸、LCD、GPU、CAN、RTC | 部分改动尚未整理为补丁 | notes/41、notes/42 |
 | WiFi（rtl8852bs） | armbian 适配版驱动已接线进构建，板上验证待做 | 有素材未课程化 | [notes/42](../../notes/42-2026-07-26-rk3568-mainline-handoff-rtl8852bs-next.md) 的交接，series 的 0001/0002 与 forge 的驱动取用，SDIO 已枚举 |
 | buildroot Phase 2a 全栈 | Qt6、Mesa、GStreamer、Weston | 有素材未课程化 | [notes/38](../../notes/38-2026-07-24-rk3568-rootfs-mainline-equivalence.md)、[notes/39](../../notes/39-2026-07-24-qt6webengine-buildroot-port-feasibility.md) |
 | QEMU 仿真研究线 | rk3568-lite 机器模型，bootm 加 FIT 已走通 | 有素材未课程化 | [notes/59](../../notes/59-2026-08-24-rk3568-qemu-sim-m0-day0.md) 至 [notes/66](../../notes/66-2026-08-26-rk3568-bootm-fit-relay.md) |
 | 卷二：驱动地基 | 字符设备、设备模型、DT binding | 不抢跑 | 课纲已排，板上没有对应实验 |
 | 卷五的 USB 与 PCIe | DWC3、PCIe/NVMe 框架 | 不抢跑 | USB3 控制器已起（12:32 与 13:11 里 xhci 都报 SuperSpeed），无设备级验证，PCIe 未板验 |
 | 卷七：质量与交付 | ftrace/perf、可维护的交付 | 不抢跑 | 课纲已排 |
-| VPU、NPU、摄像头 | 原厂 rknpu2、rkaiq 一类用户态栈 | 不抢跑 | sdk-diff 的 roadmap 行 |
+| VPU、NPU、摄像头 | 原厂 rknpu2、rkaiq 等用户态组件 | 本卷未验证 | 需另做实验 |
 
-依据里最全的是 01 章的板上证据，咱们回 `document/logs/rk3568/` 翻三份串口，09:11 记的是 DDR 训练与 SPL，12:32 记的是直载 autoboot，13:11 走完了到 login 的全链。
+依据里最全的是 01 章的板上证据，咱们回 [历史串口记录](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/tree/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/rk3568) 翻三份串口，09:11 记的是 DDR 训练与 SPL，12:32 记的是直载 autoboot，13:11 走完了到 login 的全链。
 
 02 章的八子系统移植做完了，板验的记录咱们分开说。双 GMAC、触摸、LCD、GPU、CAN、RTC 六项的板验都过了。音频倒是一项负结果，hp-det 的 GPIO 抢了 i2s1 的 mclk，声卡的 probe 到今天没发生。PMIC 缺的是独立的板验行：notes/42 的板验表里没它，三份串口里主线 rk8xx 的探测也安静得一行都没有。它其实不算悬案，全板的电都是它供的，eMMC、LCD、GMAC 活得好好的，就算它活着的间接证据，只是按每行带依据的标准，这一项的依据确实间接。工程债的事另有一块，咱们单开一段讲。
 
@@ -140,7 +130,7 @@ QEMU 的仿真线值得单独说一句。QEMU 主线的五十多个 ARM 机器�
 
 最要紧的工程债压在 02 章的头上，咱们把它摆到明处。板级设备树（PMIC、双 GMAC、RK809 audio、Goodix 触摸、LCD、GPU、CAN、RTC 八个子系统）、panel descriptor、U-Boot defconfig 的改动，虽然都进了板上跑着的系统，但目前还是 `third_party/src/rk3568-atk/` 里的 working-tree delta，也就是 clone 下来看不到的未提交改动。正式的 quilt 化（quilt 是内核圈管补丁序列的老工具，补丁进没进 series 的在册清单，就是咱们区分正式与非正式改动的界线）至今没有做，`boards/rk3568-atk/patches/linux/series` 在册的只有 rtl8852bs WiFi 的 0001 接线一发，0002 的适配补丁在盘、由取用步骤施加，不走 series 在册的路子。等别人重新 clone 了一份下来，这些外设他是复现不了的。这是 RK3568 落后 RK3588 一个工程化阶段的地方，RK3588 的补丁早已完整在册。
 
-P4 收完的样子咱们也有参照。RK3588 卷在册的补丁有 linux 二十七发、U-Boot 十发，干的都是把板接到主线的活。咱们这一卷按 P4 收完，series 的形状也会长得一样：板级 DT 的一发、panel descriptor 的一发，再加 U-Boot defconfig 改动的一发。把这块债还上（内部叫 P4）是 RK3568 教程继续往下写的前置，sdk-diff 还补了一条执行顺序：panel descriptor 的精调还没在板上定稳，咱们就不抢着 patch 化了。
+要让其他人重现实验，还需整理板级设备树、屏幕参数和 U-Boot 默认配置的改动。屏幕的初始化延时需要先在板上确认。
 
 ## 与 RK3588 卷的互文：两块板怎么串着读
 
@@ -160,26 +150,19 @@ P4 收完的样子咱们也有参照。RK3588 卷在册的补丁有 linux 二十
 
 ## 怎么用这一卷：没有板、查证据、选入口
 
-没有板的读者也能读。01、02 两章的串口记录都是文本，咱们引的每一段样例（教程里的行话叫“成功长这样”）都能对着 `document/logs/rk3568/` 的原文核。再往前的预告是 QEMU 仿真线：它给了不开板也能把启动链跑起来的路，课程化的链接等它落成之后挂在这里。
+没有板也可以对照两章中的串口记录练习。想在电脑上启动 Linux，请读[用 QEMU 观察系统启动](../../textbook/04-build-from-source/05-qemu-system-boot.md)。
 
-手边有板的读者，烧写与救砖的工具操作按仓库的 [QUICK_START](../../../QUICK_START.md) 走，教程就不单独开工具课了，这是课纲定过的。教程要是对不上你的现场，咱们欢迎你去仓库的 issue 区报，串口原文贴上去就是最好的现场。
-
-咱们查证据链的时候，document 的四个目录各管一层：
-
-- `notes/` 是按天的流水笔记，取证源，不删也不去重。
-- `pitfalls/` 是回溯提炼的事故叙事，按故障域分篇，每篇带定论与串口原文。
-- `tutorial/` 是面向读者的成功路径，你在读的就是。
-- `logs/` 是串口与构建的原始输出，教程里的引文都从这截。
+手边有板的读者，请先核对[本板的启动配置](01_boot.md)。RK3506B 的镜像和写入步骤不适用于这块板。
 
 RK3568 线的入口都在下面，你按需要挑着用：
 
 - 启动与板级移植：[notes/36](../../notes/36-2026-07-22-rk3568-multiboard-and-mainline-build.md)（多板框架与 binman 接线）、[notes/40](../../notes/40-2026-07-26-rk3568-first-boot-and-next-push.md)（首启全记录）、[notes/41](../../notes/41-2026-07-26-rk3568-atk-mainline-dt-port-plan.md)（DT 移植方案）、[notes/42](../../notes/42-2026-07-26-rk3568-mainline-handoff-rtl8852bs-next.md)（交接状态表）。
 - 原厂对照与 rootfs：[notes/37](../../notes/37-2026-07-23-rk3568-android-sdk-build-flow.md)（Android SDK 解剖）、[notes/38](../../notes/38-2026-07-24-rk3568-rootfs-mainline-equivalence.md)（rootfs 等价对照）、[notes/39](../../notes/39-2026-07-24-qt6webengine-buildroot-port-feasibility.md)（Qt6WebEngine 可行性）。
 - 仿真线：notes/59 至 notes/66（rk3568-lite 从立项到 bootm 加 FIT 的收尾）。
-- 串口三份：[202607260911.txt](../../logs/rk3568/202607260911.txt)、[202607261232.txt](../../logs/rk3568/202607261232.txt)、[202607261311.txt](../../logs/rk3568/202607261311.txt)。
-- 板配置实物与活文档：[boards/rk3568-atk/](../../../boards/rk3568-atk/)（board.yaml、parameter、RKBOOT ini、ITS、boot 脚本、kernel.config、补丁 series），[sdk-diff-rk3568](../../sdk-diff-rk3568.md)。
+- 串口三份：[202607260911.txt](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/rk3568/202607260911.txt)、[202607261232.txt](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/rk3568/202607261232.txt)、[202607261311.txt](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/rk3568/202607261311.txt)。
+- [开发板配置与补丁](../../../boards/rk3568-atk/)。
 
-状态的口径全仓统一。四档（🟢 verified、🟡 partial、⚪ planned、🔴 blocked）管的是工程证据，完整定义见[三板教学路线](../../planning/)的首页。本章的三档（已课程化、有素材未课程化、不抢跑）管的是课程化进度，而跟四档对不齐：一卷可以挂着四档里的 🟡 partial，同时在本章的三档里还是有素材未课程化。卷级的工程状态以 planning 那一页为准，章级的进度以本章上面的进度表为准，正文里咱们就不重复报了。
+状态的口径全仓统一。四档（🟢 verified、🟡 partial、⚪ planned、🔴 blocked）管的是工程证据，完整定义见[板卡课纲](../../todo/boards.md)。本章的三档（已课程化、有素材未课程化、不抢跑）管的是课程化进度，而跟四档对不齐：一卷可以挂着四档里的 🟡 partial，同时在本章的三档里还是有素材未课程化。卷级的工程状态以板卡课纲为准，章级的进度以本章上面的进度表为准，正文里咱们就不重复报了。
 
 入口咱们按读者的来历分三类：
 

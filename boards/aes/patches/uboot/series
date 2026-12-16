@@ -1,6 +1,6 @@
 # patches/uboot/series — quilt-style ordered apply list.
 # One filename per line (relative to this dir). '#' = comment, blank lines OK.
-# Applied by scripts/apply-series.sh via `git am` (run from the uboot tree).
+# Applied by forge via `git am`.
 #
 # U-Boot RK3506 SoC support is ALREADY upstream (Jonas Karlman v2 merged into
 # 2026.07-rc4); this series holds ONLY the board/DT/defconfig + SFC delta.
@@ -27,3 +27,5 @@
 # out-of-tree O= so the NAND build artifacts are untouched); assemble --sd uses it.
 # NAND defconfig/uboot.img are UNCHANGED. Board-verified manual seq → autoboot.
 0005-uboot-sd-autoboot-mmc-defconfig.patch
+# Shared host tools fix for OpenSSL 4 (U-Boot PR 918).
+../../../common/patches/uboot/openssl-provider.patch

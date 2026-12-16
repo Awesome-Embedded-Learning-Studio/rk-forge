@@ -1,6 +1,6 @@
 # 43 RK3588 autoboot + baud + 直接 bootcmd (2026-07-31)
 
-RK3588 topeet 原本能 boot 到 systemd（见 [bootloop-analysis](../../document/logs/rk3588/bootloop-analysis.md)），但 autoboot 要手动 `source`、且 u-boot 阶段 baud 一度回归。本篇记 u-boot 侧三个 patch + 一个自挖的 baud 回归坑。
+RK3588 topeet 原本能 boot 到 systemd（见 [bootloop-analysis](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/rk3588/bootloop-analysis.md)），但 autoboot 要手动 `source`、且 u-boot 阶段 baud 一度回归。本篇记 u-boot 侧三个 patch + 一个自挖的 baud 回归坑。
 
 ## 背景
 

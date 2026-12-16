@@ -2,9 +2,9 @@
 title: 工程笔记
 ---
 
-<PageHeader icon="🗒️" title="工程笔记" description="raw、按天的 bring-up 流水——what worked, what didn't，原样保留" />
+# 工程笔记
 
-这一层是 rk-forge 的**诚实底层**：73 篇带日期的 bring-up 流水，原样保留——成功的、失败的、brick 时的慌乱、半成品、噪音，一个不删、不去重。它是踩坑日记（[pitfalls/](../pitfalls/)）和教程（[tutorial/](../tutorial/)）的取证源：后两者是提炼后的结论，这里是现场。
+这里按日期保留调试过程，包括后来修正的判断。跟做实验请看[板卡教程](../tutorial/)。旧笔记里的命令和文件位置以记录当天的版本为准。
 
 > 命名约定 `NN-YYYY-MM-DD-<slug>.md`：**序号** = 推荐阅读顺序（理解项目的递进阶段），**日期** = 工作日期，**slug** = 一句话描述。序号主导排序。
 

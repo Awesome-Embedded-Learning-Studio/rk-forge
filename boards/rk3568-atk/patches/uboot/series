@@ -1,0 +1,2 @@
+# Shared host tools fix for OpenSSL 4 (U-Boot PR 918).
+../../../common/patches/uboot/openssl-provider.patch

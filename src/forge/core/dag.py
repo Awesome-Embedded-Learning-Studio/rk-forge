@@ -18,13 +18,9 @@ import os
 import shutil
 from pathlib import Path
 
-from forge.build.initramfs import InitramfsBuilder
 from forge.build.linux import LinuxBuilder
-from forge.build.rootfs import RootfsBuilder
 from forge.build.uboot import UBootBuilder
-from forge.build.ubuntu_rootfs import UbuntuRootfsBuilder
 from forge.build.host import warn_windows_path
-from forge.build.openwrt import OpenWrtBuilder
 from forge.config.board import Board
 from forge.config.project import Project
 from forge.core.log import Log
@@ -38,8 +34,12 @@ from forge.pack.emmc import EmPacker
 from forge.pack.fit import FitPacker
 from forge.pack.loader import LoaderPacker
 from forge.pack.sd import SdPacker
-from forge.pack.ubifs import UbiFsPacker
-from forge.stage import StageRootfs
+from forge.rootfs.buildroot import RootfsBuilder
+from forge.rootfs.initramfs import InitramfsBuilder
+from forge.rootfs.openwrt import OpenWrtBuilder
+from forge.rootfs.stage import StageRootfs
+from forge.rootfs.ubifs import UbiFsPacker
+from forge.rootfs.ubuntu import UbuntuRootfsBuilder
 
 
 class Orchestrator:
@@ -222,10 +222,10 @@ class Orchestrator:
 
         # stage-rootfs inputs are profile-specific.
         stage_inputs = {
-            "openwrt": [str(self.out_dir / ".openwrt-built"), "src/forge/stage.py"],
+            "openwrt": [str(self.out_dir / ".openwrt-built"), "src/forge/rootfs/stage.py"],
             "ubuntu": [str(self.out_dir / "ubuntu-rootfs.tar"),
-                       str(self.out_dir / ".ubuntu-rootfs-built"), "src/forge/stage.py"],
-            "buildroot": [str(self.buildroot / "output" / "images" / "rootfs.tar"), "src/forge/stage.py"],
+                       str(self.out_dir / ".ubuntu-rootfs-built"), "src/forge/rootfs/stage.py"],
+            "buildroot": [str(self.buildroot / "output" / "images" / "rootfs.tar"), "src/forge/rootfs/stage.py"],
         }[self.rootfs_profile]
         # user/ drop-ins (wifi creds, pubkeys, DNS) bake into the staged tree —
         # they MUST be in the stage-rootfs fingerprint, else a mid-session edit
@@ -263,15 +263,16 @@ class Orchestrator:
         b = self.board
         self._run("pack-ubifs", [
             str(self.out_dir / "rootfs"), str(self.buildroot / "output" / "images" / "rootfs.tar"),
-            "src/forge/pack/ubifs.py", f"boards/{b.id}/board.yaml",
+            "src/forge/rootfs/ubifs.py", f"boards/{b.id}/board.yaml",
         ], lambda: UbiFsPacker(b, proc=self.proc, log=self.log).pack(
             rootfs_tree=self.out_dir / "rootfs",
             ubifs_out=self.out_dir / "rootfs.ubifs", ubi_out=self.out_dir / "rootfs.ubi.img"))
+        initramfs = InitramfsBuilder(b, self.project, self.proc, self.log)
         self._run("build-initramfs", [
-            str(self.bringup / "initramfs" / "init"), str(self.bringup / "rootfs" / "ubiprog.c"),
+            str(initramfs.init_src), str(initramfs.ubiprog_src),
             "forge.yaml", str(self.out_dir / "rootfs.ubi.img"),
-            "src/forge/build/initramfs.py",
-        ], lambda: InitramfsBuilder(b, self.project, self.proc, self.log).build(out_dir=self.out_dir))
+            "src/forge/rootfs/initramfs.py",
+        ], lambda: initramfs.build(out_dir=self.out_dir))
         self._run("pack-fit", [
             str(self.bringup / "fit" / f"{b.soc}-mainline.its"),
             str(self.bringup / "fit" / f"{b.soc}-kernel.its"),

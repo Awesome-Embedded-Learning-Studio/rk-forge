@@ -22,7 +22,7 @@ kernel:
 # are in forge.yaml). forge.fetch resolves these by name.
 sources:
   linux:   {url: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git, ref: v7.1}
-  uboot:   {url: https://gitlab.denx.de/u-boot/u-boot.git, ref: 5ca1a73c}
+  uboot:   {url: https://gitlab.denx.de/u-boot/u-boot.git, ref: v2026.10}
   openwrt: {url: https://github.com/czz8888/rk-3506-openwrt-7.1, ref: 31d15c0}   # openwrt profile only
 
 uboot:

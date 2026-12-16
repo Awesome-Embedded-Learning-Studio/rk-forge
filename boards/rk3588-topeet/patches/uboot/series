@@ -1,7 +1,7 @@
 # patches/rk3588-topeet/uboot/series — board patches for rk3588-topeet U-Boot
-# (mainline u-boot 2026.07-rc4 base, pin 5ca1a73c7d3, evb-rk3588_defconfig).
+# (mainline U-Boot v2026.10, evb-rk3588_defconfig).
 # One patch filename per line (quilt style); '#' = comment, blank lines OK.
-# Applied by scripts/apply-series.sh --component uboot (git am, bisectable).
+# Applied by forge via `git am`.
 #
 # 0001 — autoboot fix. The stock evb-rk3588 boot_targets (from rockchip-common.h's
 # BOOT_TARGETS macro = "mmc1 mmc0 nvme scsi usb pxe dhcp spi") stalls autoboot on
@@ -70,3 +70,5 @@
 # nothing); also key bos_desc()'s SS cap set on LINK speed —
 # gadget_is_superspeed() reflects driver capability, not the HS link.
 0010-composite-rockusb-usb2-bos.patch
+# Shared host tools fix for OpenSSL 4 (U-Boot PR 918).
+../../../common/patches/uboot/openssl-provider.patch

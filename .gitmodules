@@ -15,7 +15,7 @@
 
 # NOTE: reference/vendor-sdk/ is intentionally NOT a submodule. It's a local
 # clone of a vendor SDK (e.g. 正点原子/ALIENTEK) used ONLY as a reference for
-# sdk-diff + board-DT/config extraction (an active extraction pool, not a build
+# board-DT/config extraction (an active extraction pool, not a build
 # input). Moved from third_party/ on 2026-06-20. See reference/README.md.
 [submodule "third_party/buildmeter"]
 	path = third_party/buildmeter

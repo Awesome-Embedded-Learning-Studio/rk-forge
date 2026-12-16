@@ -129,7 +129,7 @@ cat /sys/kernel/debug/device_component/* 2>/dev/null | grep fb000000
 
 ### 2.3 真机常量与尚缺采样项
 
-**[确证]** [2026-08-15 真机日志](../logs/rk3588/202608152149.txt) 给出：
+**[确证]** [2026-08-15 真机日志](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/rk3588/202608152149.txt) 给出：
 
 | 字段 | 值 | 证据/解释 |
 |---|---:|---|

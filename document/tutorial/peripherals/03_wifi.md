@@ -1,6 +1,6 @@
 # Ch3 — WiFi（RTL8733BU）：把 out-of-tree 驱动搬进 7.1
 
-> 咱们在 Ch2 把 USB 点亮后，板载的那颗 RTL8733BU（USB `0bda:b733`、焊在 OTG1 上、挂在 CH334R hub 后面），这时就在总线上冒头了（`usb 2-1.3`、Ch2 结尾的那行）。但枚举出来的它离能联网还差着整个驱动，主线内核里压根没有 RTL8733BU 的驱动，这章咱们要做的就是把它从无到有搬进来，最后落成 patch 化的生产级可复现链路。完整的执行过程见 [notes/30](../../notes/30-2026-06-20-wifi-rtl8733bu-port-complete.md)，研究和 roadmap 的记录见 [notes/29](../../notes/29-2026-06-20-wifi-rtl8733bu-driver-port-roadmap.md)，雷的全集叙事见 [pitfalls/07](../../pitfalls/07-wifi-out-of-tree-port.md)。
+> 咱们在 Ch2 把 USB 点亮后，板载的那颗 RTL8733BU（USB `0bda:b733`、焊在 OTG1 上、挂在 CH334R hub 后面），这时就在总线上冒头了（`usb 2-1.3`、Ch2 结尾的那行）。但枚举出来的它离能联网还差着整个驱动，主线内核里压根没有 RTL8733BU 的驱动，这章咱们要做的就是把它从无到有搬进来，最后落成 patch 化的生产级可复现链路。完整的执行过程见 [notes/30](../../notes/30-2026-06-20-wifi-rtl8733bu-port-complete.md)，研究和 roadmap 的记录见 [notes/29](../../notes/29-2026-06-20-wifi-rtl8733bu-driver-port-roadmap.md)，雷的全集叙事见 [pitfalls/07](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/pitfalls/07-wifi-out-of-tree-port.md)。
 
 ## 前言：为什么这颗 WiFi 这么麻烦
 
@@ -51,7 +51,7 @@ struct 里的那 9 处赋值改成指向 wrapper（`.add_key = cfg80211_rtw_add_
 
 ⚠️ 一个常被忘的步骤：`boot.img` 必须**用新 zImage 重打**。CFG80211 从 `m` 翻成 `=y` 进了 vmlinux，旧 boot.img 里那个 zImage 没有内建 cfg80211 的符号，模块加载时符号对不上、直接就挂了。咱们把 `pack-fit.sh` 重打完再用 `assemble-update.sh` 出 `update.img`。
 
-rootfs 的集成当年落在 `stage-rootfs.sh` 手里，它是 bash 时代的一员，cce9f63 那次重写把它随整批脚本一起送走了，如今的对应活住在 [src/forge 的 staging 模块](../../../src/forge/stage.py)：`8733bu.ko` 注进 `lib/modules/`，固件 `rtl8733bu_fw` + `rtl8733bu_config` 进 `lib/firmware/`（它们原来在 ATK 的 vendor-sdk overlay 里，forge 这边现在已经脱钩到本地 `firmware/rtl8733bu/`，跟 ATK 的 vendor-sdk 解了绑），咱们再放一个 [`S99wifi`](../../../boards/aes/buildroot-external/overlay/etc/init.d/S99wifi) 开机脚本，它在 busybox init 的 rcS 末尾跑 `insmod /lib/modules/8733bu.ko`，非致命的设定、失败也不挡启动。buildroot 的 defconfig 补上 `wpa_supplicant`（带 NL80211）、`iw`、`wireless_tools`，libnl 会自动跟上的。
+Buildroot 在[构建结束时](../../../rootfs/aes/buildroot-external/board/rk3506_aes/post-build.sh)把 `8733bu.ko` 复制到目标系统的 `/lib/modules/`。启动时，[S99wifi](../../../rootfs/aes/buildroot-external/overlay/etc/init.d/S99wifi) 负责加载模块。驱动编译成功并不代表系统能联网，配置里还需要 `wpa_supplicant`、`iw` 等用户程序。
 
 buildroot 这步咱们碰上了 WSL 的一个老毛病：`make` 直接 `Your PATH contains spaces, TABs, and/or newline … Error 1`（`support/dependencies/dependencies.mk` 的 PATH 检查），原因是 WSL 默认 PATH 里漏进了 `/mnt/c/Program Files/...` 这类带空格的项，而 buildroot 是不接受它的。咱们剥掉含 `/mnt` 或空格的 PATH 项再 make：
 
@@ -63,7 +63,7 @@ PATH=$(echo "$PATH" | tr ':' '\n' | grep -vE '^/mnt| ' | paste -sd:) make
 
 ## Phase 5：板上验证
 
-咱们烧 [`update-wifi-rtl8733bu.img`](../../logs/boot-sdl-202606201050.txt)（md5 `513800ae`、PROVISION-UBIPROG），全链路咱们在 [boot-sdl-202606201050](../../logs/boot-sdl-202606201050.txt) 里逐行过：
+咱们烧 [`update-wifi-rtl8733bu.img`](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/boot-sdl-202606201050.txt)（md5 `513800ae`、PROVISION-UBIPROG），全链路咱们在 [boot-sdl-202606201050](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/boot-sdl-202606201050.txt) 里逐行过：
 
 ```
 S99wifi: loading RTL8733BU driver…

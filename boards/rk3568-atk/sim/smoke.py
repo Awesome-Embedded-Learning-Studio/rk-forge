@@ -15,14 +15,14 @@ import sys
 from pathlib import Path
 
 SIM = Path(__file__).resolve().parent
-sys.path.insert(0, str(SIM.parents[2] / "sim"))
+sys.path.insert(0, str(SIM.parents[2] / "src" / "sim"))
 import engine
 
 ROOT = engine.ROOT
 BOARD = "rk3568-lite"
 IMAGE = ROOT / "third_party/src/rk3568-atk/linux/arch/arm64/boot/Image"
 LINUX_INC = ROOT / "third_party/src/rk3568-atk/linux/include"
-INITRD = ROOT / "sim/initramfs-busybox.cpio.gz"
+INITRD = ROOT / "src/sim/initramfs-busybox.cpio.gz"
 ROOTFS = ROOT / "out/rk3568-atk/rootfs.ext4"
 UBOOT = ROOT / "third_party/src/rk3568-atk/uboot/u-boot.bin"
 FIT = ROOT / "out/rk3568-atk/boot.img"

@@ -54,7 +54,7 @@ endef
 TARGET_DEVICES += aes_nand
 ```
 
-注册了这个 Device 之后，`make defconfig` 才会让咱们在 [`aes-nand.config`](../../../boards/aes/openwrt/aes-nand.config) 里选的 `CONFIG_TARGET_rockchip_rk3506_DEVICE_aes_nand=y` 生效。这块 patch 还有一个写补丁时犯过的错值得提一句：手写 unified diff 的时候，那个 `@@ -55,4 +55,17 @@` 的 hunk header 行数得算对，git-am 是按行数读的，算错了一行，它就把 `TARGET_DEVICES += aes_nand` 那行默默截掉了，device 也进不了 `.targetinfo`，defconfig 选了等于没选。这样的 silent fail 毫无提示，咱们当年 debug 了半天。后来老实地用 `git format-patch` 让 git 自己算行数，就再没出过事了。
+注册了这个 Device 之后，`make defconfig` 才会让咱们在 [`aes-nand.config`](../../../rootfs/aes/openwrt/aes-nand.config) 里选的 `CONFIG_TARGET_rockchip_rk3506_DEVICE_aes_nand=y` 生效。这块 patch 还有一个写补丁时犯过的错值得提一句：手写 unified diff 的时候，那个 `@@ -55,4 +55,17 @@` 的 hunk header 行数得算对，git-am 是按行数读的，算错了一行，它就把 `TARGET_DEVICES += aes_nand` 那行默默截掉了，device 也进不了 `.targetinfo`，defconfig 选了等于没选。这样的 silent fail 毫无提示，咱们当年 debug 了半天。后来老实地用 `git format-patch` 让 git 自己算行数，就再没出过事了。
 
 第二块 [`0002`](../../../boards/aes/patches/openwrt/0002-openwrt-rk3506-config-essentials.patch) 补的是 config。czz8888 那棵树原本是给 HZHY MiniEVM 配的，咱们 aes 板在 rk-forge 主线 U-Boot 下还需要几个开关，这块 patch 补的就是这些漏掉的开关。咱们逐个说为什么。
 
@@ -62,7 +62,7 @@ TARGET_DEVICES += aes_nand
 
 然后是一组启动必需的开关：`RD_GZIP` 让内核能解压首启用的 gzip initramfs，`MTD_OF_PARTS` 把设备树里的固定分区实化成 `/dev/mtd0..6`，`DEVTMPFS` 加上 `DEVTMPFS_MOUNT` 的组合让内核自动 populate `/dev`。后面的两个尤其要紧，因为首启置备的 ubiprog 要 `open("/dev/mtd5")`，没有 devtmpfs 它连设备节点都开不了。`ATAGS` 加 `ARM_ATAG_DTB_COMPAT` 则是因为 rk-forge 的主线 U-Boot 用 ATAGS 传 bootargs（parameter 里 `ATAG: 0x00200800`），咱们得让内核兼容着把这些 ATAGS 转发进设备树。
 
-压轴的开关是 `THUMB2_KERNEL`，它是这块补丁里唯一**故意不改**、留在 `y` 的，也是咱们真错过一回才定下的。OpenWrt 的 kmod 包全是 thumb2 编出来的，如果手贱把运行内核的 THUMB2 关成 ARM，vermagic 立刻就对不上了、kmodloader 拒绝加载，板子上就会出现一批加载失败的模块。这个错误在板上日志里抓到了真实现场，[openwrt_done.txt](../../logs/openwrt_done.txt) 这轮 NAND 启动的日志里，kmodloader 报了满屏的 vermagic 错位：
+压轴的开关是 `THUMB2_KERNEL`，它是这块补丁里唯一**故意不改**、留在 `y` 的，也是咱们真错过一回才定下的。OpenWrt 的 kmod 包全是 thumb2 编出来的，如果手贱把运行内核的 THUMB2 关成 ARM，vermagic 立刻就对不上了、kmodloader 拒绝加载，板子上就会出现一批加载失败的模块。这个错误在板上日志里抓到了真实现场，[openwrt_done.txt](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/openwrt_done.txt) 这轮 NAND 启动的日志里，kmodloader 报了满屏的 vermagic 错位：
 
 ```
 crc32c_cryptoapi: version magic '7.1 SMP preempt mod_unload ARMv7 thumb2 p2v8 '
@@ -70,7 +70,7 @@ crc32c_cryptoapi: version magic '7.1 SMP preempt mod_unload ARMv7 thumb2 p2v8 '
 kmodloader: 8 modules could not be probed
 ```
 
-咱们注意看这两行 vermagic 的差别，模块那边多了个 `thumb2`，而运行内核这边没有。这意味着那一轮镜像的运行内核被编成了 ARM 模式，而 opkg 仓库里的 kmod 还是 thumb2，crc32c、ehci、scsi、usb-storage 就全跪了。系统倒是照样能起来（核心功能不依赖这些 kmod），但 kmod 体系已经形同虚设了。咱们对照着看 [openwrt_sd.txt](../../logs/openwrt_sd.txt) 那轮 SD 启动，kmodloader 老老实实地 `done loading kernel modules`，咱们一个 failed 都没等到，那才是 THUMB2 留 `y` 之后该有的样子。所以咱们在补丁头里把话写死了：**THUMB2 必须留 `y`**，咱们别因为它“看起来和 RK3506 无关”就想当然地关掉省事，一关就是 vermagic 的错配。
+咱们注意看这两行 vermagic 的差别，模块那边多了个 `thumb2`，而运行内核这边没有。这意味着那一轮镜像的运行内核被编成了 ARM 模式，而 opkg 仓库里的 kmod 还是 thumb2，crc32c、ehci、scsi、usb-storage 就全跪了。系统倒是照样能起来（核心功能不依赖这些 kmod），但 kmod 体系已经形同虚设了。咱们对照着看 [openwrt_sd.txt](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/openwrt_sd.txt) 那轮 SD 启动，kmodloader 老老实实地 `done loading kernel modules`，咱们一个 failed 都没等到，那才是 THUMB2 留 `y` 之后该有的样子。所以咱们在补丁头里把话写死了：**THUMB2 必须留 `y`**，咱们别因为它“看起来和 RK3506 无关”就想当然地关掉省事，一关就是 vermagic 的错配。
 
 ## 构建：OpenWrt 自建 musl 工具链，分阶段 build
 
@@ -98,7 +98,7 @@ kmodloader: 8 modules could not be probed
 
 咱们这一路的思路是这样的。read-modify-write 不管怎么优化，它的本质还是“从 NAND 读出 loader 写的（可能已经弱的）数据再写回去”，它信任的是 NAND 上的存量。但 OpenWrt 的 rootfs 小（musl，9 MB 的量级），小到可以整个 gzip 之后塞进首启的 initramfs，再跟着 kernel 一起进了 boot.img。这样首启的时候，ubiprog 手里就攥着一份**从 host 打包出来的、确定的** rootfs image（在 RAM 里），它就不需要再信任 NAND 上读出来的任何东西了，把整个 mtd5 里的东西擦干净，从 RAM 里的确定 image 一笔一笔写下去。
 
-[`board/aes/rootfs/ubiprog.c`](../../../boards/aes/rootfs/ubiprog.c) 里的两个模式是靠参数分流的：咱们传一个 image 文件路径就是 from-source，不传的话就是 legacy read-modify-write。from-source 的循环逻辑清晰得像它干的事一样，头一步做的是擦整个分区，image 覆盖到的 PEB 从 RAM 文件读出来写下去，image 之外的尾巴全擦成 `0xFF`：
+[`rootfs/aes/ubiprog.c`](../../../rootfs/aes/ubiprog.c) 里的两个模式是靠参数分流的：咱们传一个 image 文件路径就是 from-source，不传的话就是 legacy read-modify-write。from-source 的循环逻辑清晰得像它干的事一样，头一步做的是擦整个分区，image 覆盖到的 PEB 从 RAM 文件读出来写下去，image 之外的尾巴全擦成 `0xFF`：
 
 ```c
 if (image_file) {
@@ -131,7 +131,7 @@ OpenWrt 这边把 `rootfs.ubi.img` gzip 之后塞进了 cpio（9.5 MB 压到 3.3
 
 ## 板验：NAND from-source + SD ext4，两条都通
 
-说了这么多设计，咱们把镜像烧到板子上看真东西。走 NAND 的时候，烧进去首启的那一次，[`/init`](../../../boards/aes/initramfs/init) 发现没有置备的 marker，就调 ubiprog 用 from-source 的方式重写 mtd5。现场就落在 [openwrt_done.txt](../../logs/openwrt_done.txt) 的日志里：
+说了这么多设计，咱们把镜像烧到板子上看真东西。走 NAND 的时候，烧进去首启的那一次，[`/init`](../../../rootfs/aes/initramfs/init) 发现没有置备的 marker，就调 ubiprog 用 from-source 的方式重写 mtd5。现场就落在 [openwrt_done.txt](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/openwrt_done.txt) 的日志里：
 
 ```
 [init] FIRST BOOT: ubiprog from-source rewriting /dev/mtd5 (9961472 B)…
@@ -167,7 +167,7 @@ root@OpenWrt:~#
 
 到这里 OpenWrt userspace 就起来了，busybox 换成了它自己的 musl 版（`v1.36.1 ... built-in shell (ash)`），buildroot 的那个没有跟过来。NAND 路那轮日志里的那批 vermagic 错位（前面 config 小节里贴过），就是 THUMB2 配错那一轮的现场，它是 openwrt profile 调通过程里咱们真实犯过的错，而不是合成出来的演示。
 
-SD 这一路更值得咱们夸一句，它几乎没写新的代码。`forge assemble --rootfs=openwrt --variant sd` 直接复用 buildroot 那边已经验过的 SD 打包，把 OpenWrt 的 TARGET_DIR 喂给 `mke2fs -d` 出一份 ext4 rootfs，boot-sd.img 当 kernel、组一个 RKFW 的 update-sd.img（本板 ROM 只认 RK-tool 的卡、不认裸 dd）。kernel 拿着 `root=/dev/mmcblk0p3` 的参数挂上 ext4，procd 起来就是 OpenWrt 的 shell，咱们去看 [openwrt_sd.txt](../../logs/openwrt_sd.txt) 的日志：
+SD 这一路更值得咱们夸一句，它几乎没写新的代码。`forge assemble --rootfs=openwrt --variant sd` 直接复用 buildroot 那边已经验过的 SD 打包，把 OpenWrt 的 TARGET_DIR 喂给 `mke2fs -d` 出一份 ext4 rootfs，boot-sd.img 当 kernel、组一个 RKFW 的 update-sd.img（本板 ROM 只认 RK-tool 的卡、不认裸 dd）。kernel 拿着 `root=/dev/mmcblk0p3` 的参数挂上 ext4，procd 起来就是 OpenWrt 的 shell，咱们去看 [openwrt_sd.txt](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/openwrt_sd.txt) 的日志：
 
 ```
 mmcblk0: mmc0:b36a SDABC 58.2 GiB
@@ -185,7 +185,7 @@ SD 这一路的 kmodloader 全程 `done loading`，咱们没等到一个 could n
 
 ## 加包、改 rootfs，还有 WiFi 得说实话
 
-板子跑起来了，OpenWrt 的意义才算发挥出来，说的就是现场加包的能力。加包的入口是 [`board/aes/openwrt/aes-nand.config`](../../../boards/aes/openwrt/aes-nand.config)，它是给 OpenWrt `make defconfig` 用的 seed。咱们想加 LuCI，加一行 `CONFIG_PACKAGE_luci=y` 就够了，想加别的包同理，包名在 OpenWrt 的树里用 `make menuconfig` 查。改完了跑 `forge build --rootfs=openwrt --reconfigure`（那个 `--reconfigure` 会把 OpenWrt 的 `.config` 从 seed 重新展开，别忘了加，否则它还用老的），咱们再跑 `forge pack` + `forge assemble`，链路自己就往下走了。
+板子跑起来了，OpenWrt 的意义才算发挥出来，说的就是现场加包的能力。加包的入口是 [`rootfs/aes/openwrt/aes-nand.config`](../../../rootfs/aes/openwrt/aes-nand.config)，它是给 OpenWrt `make defconfig` 用的 seed。咱们想加 LuCI，加一行 `CONFIG_PACKAGE_luci=y` 就够了，想加别的包同理，包名在 OpenWrt 的树里用 `make menuconfig` 查。改完了跑 `forge build --rootfs=openwrt --reconfigure`（那个 `--reconfigure` 会把 OpenWrt 的 `.config` 从 seed 重新展开，别忘了加，否则它还用老的），咱们再跑 `forge pack` + `forge assemble`，链路自己就往下走了。
 
 这里有个 WiFi 的事得如实交代，咱们不能藏着。现在这版 seed 里 `DEVICE_PACKAGES` 只选了 `kmod-usb2 kmod-usb-storage`，**没选 RTL8733BU 的 kmod**，所以在 openwrt profile 上，WiFi 栈目前只走到了 cfg80211 子系统的这一层，芯片驱动级的支持还没进来。板上日志里能看到的 WiFi 相关输出只有这么一行：
 

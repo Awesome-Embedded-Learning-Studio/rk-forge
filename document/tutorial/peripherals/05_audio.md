@@ -80,7 +80,7 @@ SAI1 的 pinctrl 跟 i2c0 在 bank0 的 PB5/6/7 上物理冲突，因为 SAI 的
 
 ## 成功长这样
 
-数字链路点亮了、声卡也注册了。下面这些行是咱们从全链 [boot-sdl-2026-06211109](../../logs/boot-sdl-2026-06211109.txt) 里截的：
+数字链路点亮了、声卡也注册了。下面这些行是咱们从全链 [boot-sdl-2026-06211109](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/boot-sdl-2026-06211109.txt) 里截的：
 
 ```
 es8328 0-0011: supply DVDD not found, using dummy regulator     ← codec 上线

@@ -18,8 +18,8 @@ estimated_effort: epic
 ## Current Assets
 
 - [开发环境课纲](../tutorial/host/00_roadmap.md)已有工具链和二进制文件的练习设想。[WSL 2](../tutorial/host/00_wsl2.md) 和 [USB 直通](../tutorial/host/01_usbipd.md)可供 Windows 读者按需查阅。
-- 先用 RK3506B 的[重启后能读回文件的记录](../logs/boot-sdl-202606162254.txt)和[挂载根文件系统失败的记录](../logs/boot-sdl-2026-06162015.txt)出一道对照题。前一份里 `Starting kernel` 之后能回到命令提示符，后一份已经进入内核，却未能挂载根文件系统。
-- [RK3568 串口记录](../logs/rk3568/202607261311.txt)和 [RK3588 串口记录](../logs/rk3588/202608160026.txt)都能找到登录提示。后者记录的是较早的 Linux 7.1，不能当作后续内核版本的运行结果。
+- 无板对照题的材料是 RK3506B 的两份记录。[162143 号记录](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/boot-sdl-202606162143-update-nand-powergood-wpen-fix.txt)（846 行）装着两次开机，操作员敲的三条 U-Boot 命令一字不差，前一次到 `VFS: Mounted root`，后一次在第 634 行以 `error -74 (ECC error)` 分岔、第 830 行 panic。[162254 号记录](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/boot-sdl-202606162254.txt)（840 行）两次开机都回到提示符，`/persist.log` 里留下 c1、c2、c3 三行开机秒数，用作重启后能读回文件的下文。[06162015 号记录](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/boot-sdl-2026-06162015.txt)（3544 行）结构相同，但前一次开机也成功，篇幅长，留给第六篇的存储故障课。
+- [RK3568 串口记录](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/rk3568/202607261311.txt)和 [RK3588 串口记录](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/rk3588/202608160026.txt)都能找到登录提示。后者记录的是较早的 Linux 7.1，不能当作后续内核版本的运行结果。
 
 ## Gaps
 
@@ -76,7 +76,7 @@ estimated_effort: epic
 
 ### 第一个 Linux 程序
 
-#### 入门 · 登录以后，先在板上做点什么？
+#### 入门 · 登录以后，在电脑上做点什么？
 
 1. 读懂命令提示符，试试查看当前目录和命令帮助
 2. 新建一份文本，换个目录找回来，认识相对路径和绝对路径
@@ -111,7 +111,8 @@ estimated_effort: epic
 
 ## 书写顺序
 
-1. 从两份 RK3506B 日志各摘一段，保留原文链接、起止行和版本。把「最后看到什么」和「还不能判断什么」写成题目与答案。
+1. 已完成（2026-12-16）。正文见[暂时无板 · 用已有日志跟一次开机](../textbook/01-first-power-on/04-no-board-log-walkthrough.md)，两份日志的起止行、版本，以及能说明与不能说明的清单都在文中。配套程序放在 [examples/uptime](../textbook/examples/uptime/README.md)，固定输入测试通过，ARM32、ARM64 均已完成 [QEMU 用户态实验](../textbook/02-first-linux-program/03-cross-compile-and-qemu.md)，不计入开发板实测。
+   电脑上的两章也已写成（同日）：[登录以后，在电脑上做点什么](../textbook/02-first-linux-program/01-after-login.md)和[在电脑上编译第一份 C 程序](../textbook/02-first-linux-program/02-compile-on-pc.md)。两章的每条命令都在本机复做，输出原样。Git 一节因远端尚无示例目录，用本地克隆模拟发布后的状态，复做记录里写明。
 2. 在电脑上写时间换算函数，再读 `/proc/uptime` 的第一列。先用固定输入检验换算，再和本次开机的系统读数核对。
 3. 先把配套程序在一块板上跑完，再逐板补齐串口参数、传输方法和输出。按实际目标补 ARM32 与 AArch64 的产物辨认练习。
 

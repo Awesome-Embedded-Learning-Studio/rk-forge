@@ -67,7 +67,7 @@ config 这边有个能闪一板的东西。`PHY_ROCKCHIP_INNO_USB2=y` 和 `USB_D
 
 ## 雷之二：USB2PHY 父节点 disabled，DWC2 永远拿不到 phy
 
-驱动、DT、config 三件齐了，咱们头一回把镜像放到板上（[boot-sdl-202606200858](../../logs/boot-sdl-202606200858.txt)），USB 却是死的。DWC2 报 `error getting phy`、deferred probe 挂着——这些其实都不奇怪，奇怪的是 dmesg 里**根本没有 `rockchip-usb2phy ff2b0000` 的 probe 行**。这意味着 PHY 这个 provider 其实压根没起来，DWC2 的 defer 是对的。
+驱动、DT、config 三件齐了，咱们头一回把镜像放到板上（[boot-sdl-202606200858](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/boot-sdl-202606200858.txt)），USB 却是死的。DWC2 报 `error getting phy`、deferred probe 挂着——这些其实都不奇怪，奇怪的是 dmesg 里**根本没有 `rockchip-usb2phy ff2b0000` 的 probe 行**。这意味着 PHY 这个 provider 其实压根没起来，DWC2 的 defer 是对的。
 
 ```
 [   12.010085] platform ff740000.usb: deferred probe pending: dwc2: error getting phy
@@ -90,7 +90,7 @@ config 这边有个能闪一板的东西。`PHY_ROCKCHIP_INNO_USB2=y` 和 `USB_D
 
 ## 成功长这样
 
-咱们把父节点 enable 后重烧，[boot-sdl-202606200858](../../logs/boot-sdl-202606200858.txt) 里 USB 这次全通了，两个 DWC2 都注册成了 host、一个 USB hub 加 U 盘枚举成功、挂成了 `/dev/sda`：
+咱们把父节点 enable 后重烧，[boot-sdl-202606200858](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/boot-sdl-202606200858.txt) 里 USB 这次全通了，两个 DWC2 都注册成了 host、一个 USB hub 加 U 盘枚举成功、挂成了 `/dev/sda`：
 
 ```
 dwc2 ff740000.usb: DWC OTG Controller / new USB bus registered, bus number 1

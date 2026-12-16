@@ -2,8 +2,8 @@ import { defineProject } from './site/.vitepress/config/schema'
 
 export default defineProject({
   name: 'rk-forge',
-  title: { 'zh-CN': 'RK-Forge 的教程文档' },
-  description: { 'zh-CN': 'RK-Forge，面向 Rockchip RK3506B / RK3568 / RK3588 的主线优先嵌入式 Linux 教程文档网站' },
+  title: { 'zh-CN': 'rk-forge · 嵌入式 Linux' },
+  description: { 'zh-CN': '从单片机 C 程序入门嵌入式 Linux，在电脑上练习应用编程和系统启动，再按 RK3506B、RK3568 或 RK3588 选课。' },
   base: '/rk-forge/',
   copyright: 'Copyright © 2026 Charliechen - 保留所有权利',
 
@@ -17,17 +17,14 @@ export default defineProject({
   nav: {
     'zh-CN': [
       { text: '首页', link: '/' },
-      { text: '教学路线', link: '/planning/' },
-      { text: '教程', link: '/tutorial/' },
-      { text: '新教材', link: '/todo/' },
-      { text: '踩坑日记', link: '/pitfalls/' },
-      { text: '工程笔记', link: '/notes/' },
-      { text: '差距对照', link: '/sdk-diff' },
+      { text: '入门教材', link: '/textbook/' },
+      { text: '板卡教程', link: '/tutorial/' },
+      { text: '教材编写计划', link: '/todo/' },
       {
-        text: '项目',
+        text: '参考资料',
         items: [
-          { text: '蓝图与定位', link: '/blueprint' },
-          { text: '架构与构建', link: '/architecture' },
+          { text: '工程笔记', link: '/notes/' },
+          { text: '固件与许可说明', link: '/notice/' },
         ],
       },
       { text: 'GitHub', link: 'https://github.com/Awesome-Embedded-Learning-Studio/rk-forge' },
@@ -36,33 +33,12 @@ export default defineProject({
 
   sidebar: {
     volumes: [
-      { name: 'planning', srcDir: 'planning', urlPrefix: '/planning' },
-      { name: 'tutorial', srcDir: 'tutorial', urlPrefix: '/tutorial' },
       { name: 'todo', srcDir: 'todo', urlPrefix: '/todo' },
-      { name: 'pitfalls', srcDir: 'pitfalls', urlPrefix: '/pitfalls' },
+      { name: 'tutorial', srcDir: 'tutorial', urlPrefix: '/tutorial' },
+      { name: 'textbook', srcDir: 'textbook', urlPrefix: '/textbook' },
       // 121 篇日更笔记平铺会撑爆侧栏:按编号每 20 篇收一段,当前段自动展开
       { name: 'notes', srcDir: 'notes', urlPrefix: '/notes', chunkFlatFiles: 20, chunkLabel: '笔记' },
     ],
-    extra: {
-      '/blueprint': [
-        {
-          text: '项目',
-          items: [
-            { text: '蓝图与定位', link: '/blueprint' },
-            { text: '架构与构建', link: '/architecture' },
-          ],
-        },
-      ],
-      '/architecture': [
-        {
-          text: '项目',
-          items: [
-            { text: '蓝图与定位', link: '/blueprint' },
-            { text: '架构与构建', link: '/architecture' },
-          ],
-        },
-      ],
-    },
   },
 
   github: {
@@ -87,6 +63,6 @@ export default defineProject({
   favicon: '/rk-forge/Awesome-Embedded.ico',
 
   homeBanner: {
-    'zh-CN': '第一次来？从 <a href="/rk-forge/planning/">三板教学路线</a> 开始。它会告诉你 RK3506B、RK3568、RK3588 各自走到哪里，以及下一步该做什么。',
+    'zh-CN': '已经会在 Linux 下编译 C 程序？可以直接读 <a href="/rk-forge/textbook/05-linux-applications/">Linux 应用编程</a>，或选 <a href="/rk-forge/tutorial/">手里那块板的教程</a>。',
   },
 })

@@ -1,8 +1,8 @@
 # Ch2 — 板级 DT 八子系统：从“能启动”到“能用”
 
-> 上一章收尾的时候，链已经通了，主线 7.1 一路跑到了 `login:`。可镜像的家底还是 EVB1 的：`rk3568.dtsi` 里 SoC 级的控制器（GMAC、I2C、SPI、VOP、DSI、USB）主线里全有现成的，EVB1 参考设计之外的板级东西，像双网口的 PHY 时序、10.1 寸的屏、触摸、CAN、RTC、RK809 的供电与 io-domain，对它来说全是没见过的东西。这一章咱们写一块 ATK 专用的板级设备树（DT 就是内核描述板级硬件用的数据结构），起的名字是 `rk3568-atk-evb1-ddr4-v10.dts`，不再复用 evb1-v10 的老家底，把八个子系统一次都移植了过去，然后咱们逐项对着串口取板验。方案的出处是 [notes/41](../../notes/41-2026-07-26-rk3568-atk-mainline-dt-port-plan.md)（DT 移植方案），板验的实况出自 [notes/42](../../notes/42-2026-07-26-rk3568-mainline-handoff-rtl8852bs-next.md)（交接状态表），原始的串口都在 `document/logs/rk3568/`。
+> 上一章收尾的时候，链已经通了，主线 7.1 一路跑到了 `login:`。可镜像的家底还是 EVB1 的：`rk3568.dtsi` 里 SoC 级的控制器（GMAC、I2C、SPI、VOP、DSI、USB）主线里全有现成的，EVB1 参考设计之外的板级东西，像双网口的 PHY 时序、10.1 寸的屏、触摸、CAN、RTC、RK809 的供电与 io-domain，对它来说全是没见过的东西。这一章咱们写一块 ATK 专用的板级设备树（DT 就是内核描述板级硬件用的数据结构），起的名字是 `rk3568-atk-evb1-ddr4-v10.dts`，不再复用 evb1-v10 的老家底，把八个子系统一次都移植了过去，然后咱们逐项对着串口取板验。方案的出处是 [notes/41](../../notes/41-2026-07-26-rk3568-atk-mainline-dt-port-plan.md)（DT 移植方案），板验的实况出自 [notes/42](../../notes/42-2026-07-26-rk3568-mainline-handoff-rtl8852bs-next.md)（交接状态表），原始的串口都在 [历史串口记录](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/tree/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/rk3568)。
 
-> 工程债的口径咱们放在开头交代：这一章对应的板级 DT 与 panel descriptor（panel 驱动里描述板级参数的纯数据块），目前是 `third_party/src/rk3568-atk/linux/` 工作树里的未提交改动，它的行话名是 working-tree delta，clone 下来是看不到的，正式的 quilt 化还没做。咱们把后果也说直接一点：本章教的是移植方法加板上的证据，第二个人按仓库的流程 clone 下来，这些外设他是复现不了的。这笔债的收法，文末的 P4 一节专门讲，读者把它当成“咱们当时是怎么移植的”的现场记录来读就行。
+> 本章记录当时怎样移植和验证外设。板级设备树和屏幕参数有部分修改只保存在本地，复现前请看[需要核对的改动](#复现实验前需要核对的改动)。
 
 ## 分诊：方案表与实况表对着读
 
@@ -206,7 +206,7 @@ LCD 是八个子系统里唯一要动内核源码的。主线 drm_panel 的骨�
 
 咱们看的是 [notes/41](../../notes/41-2026-07-26-rk3568-atk-mainline-dt-port-plan.md) 一侧的推理：workflow 从原厂 init 序列的首命令认起，序列的起点是 `B9 FF 83 99`，这是 Himax 的 SETEXTC（扩展命令解锁），于是把 IC 判成了 HX8394。主线的 `panel-himax-hx8394.c` 恰好就在树里，方案就是给它加上约 250 行的 descriptor，of_match 的新项起名叫 `atk,rk3568-evb1-hx8394-10p1`。可 [notes/42](../../notes/42-2026-07-26-rk3568-mainline-handoff-rtl8852bs-next.md) 的交接状态表写的是 ILI9881C driver 加 ATK DT 点亮，工作树里实际加 descriptor 的文件是 `panel-ilitek-ili9881c.c`，[kernel.config](../../../boards/rk3568-atk/kernel.config) 的实物也是 `CONFIG_DRM_PANEL_ILITEK_ILI9881C=y`。屏也一样亮了。
 
-咱们再补一层解读，注意它出自咱们的推理、不是笔记里的记录：descriptor 的活，本质是把原厂的 init 序列按字节推进 DSI，骨架里 sleep out、display on 的通用尾巴家家都有。同一份原厂的序列，套在哪家驱动骨架的身上都能推，所以拿 ILI9881C 骨架点亮的这件事，也反推不出屏的 IC 就是 ILI9881C。两说的证据强度其实并不对称：HX8394 有从命令字节出发的推理，ILI9881C 有点亮的现场，咱们把两说摆平，不替读者拍板。00 章的正文里记过一句“采纳了 notes/41 的判断”，那个采纳指的是工作假设，咱们真要定谳，证据只能在板上读：办法是走 DSI 读一次芯片的 ID，或者对 ATK 的原理图。这件事列进了待办，咱们把它记成写显示深水章之前必须做的事。身份一旦定了，连带的两件事也跟着悬：descriptor 的精调没有基线，P4 的 patch 化也在等它（见文末）。
+屏幕能亮，说明这组初始化命令可以驱动这块屏。不同驱动也能发出相同的命令，所以仅凭这个现象无法确认控制器就是 ILI9881C。要区分 HX8394 和 ILI9881C，还得通过 DSI 读取芯片 ID，或者核对开发板原理图。
 
 ### 方案 critique 留下的三处待办
 
@@ -216,25 +216,17 @@ notes/41 的 critique 有两条 major、一批 minor，咱们挑与 DT 直接相
 
 咱们看的另一条 major 是 IOVCC 的电压。草案把 vcc/iovcc 都指了 3.3V，可 IOVCC 在物理上常是 1.8V 的档位，hx8394 的驱动用 `devm_regulator_get` 拿电，拿电的请求是非可选的，缺了就 -EPROBE_DEFER。烧板之前咱们要对着 ATK 的原理图核三样，面板 VDD/IOVCC 实际的 LDO、控制的 GPIO、电压的档位。不过这件事到交接时也没核。io 电压配错的这类毛病不炸在启动日志里，炸在外设的稳定性上，值得咱们单独立一项盯着。
 
-精调的收尾也没做完。descriptor 的两处尾巴（每条的延时、尾命令的重复）咱们在 descriptor 一节已经点过名，等屏黑或花屏了再调。sdk-diff 的执行顺序因此写明：descriptor 的板级精调还没定稳，咱们不抢着 patch 化。这也是 P4 一节的前置条件。
+屏幕初始化的延时和末尾命令还要在板上确认。遇到黑屏或花屏时，需要记录屏幕控制器的型号和实际用的参数。
 
-## 工程债 P4：三发补丁的欠单
+## 复现实验前需要核对的改动
 
-眼下的现状是三件套都困在了工作树里。咱们说的三件套是：板级 DT（`arch/arm64/boot/dts/rockchip/rk3568-atk-evb1-ddr4-v10.dts` 连同 Makefile 的 dtb 行）、panel descriptor（`panel-ilitek-ili9881c.c` 的 `atk_10p1_desc`）、U-Boot defconfig 的 BOOTCOMMAND 与 BAUDRATE 改动，全部是 `third_party/src/rk3568-atk/` 里 clone 下来就看不到的未提交改动。
+这次实验有些修改只保存在开发者本地。复现之前，请核对[内核补丁清单](../../../boards/rk3568-atk/patches/linux/series)，确认是否包含 `rk3568-atk-evb1-ddr4-v10.dts` 和对应的 Makefile 改动，以及 `panel-ilitek-ili9881c.c` 里的 `atk_10p1_desc`。如果缺了这些内容，编译成功也不能保证屏幕和触摸控制器能用。
 
-series 一侧的实况，咱们看 [patches/linux/series](../../../boards/rk3568-atk/patches/linux/series) 的在册清单：只有 rtl8852bs WiFi 的 0001 一发（Kconfig 与 Makefile 的两行注册），0002 的适配补丁在盘、由拉驱动的 fetch 脚本另行施加，板级 DT 与 descriptor 的哪一发都不在。series 文件的头注释把这件事写得明明白白，头注释的原话大意是：ATK 板级 DT 与 ILI9881C panel 的改动，眼下以 working-tree delta 的形式存在，还没有 quilt 化进 series 的在册清单。后果也够直白的。第二个人照着 `forge setup` 的流程 clone 下来，这板上的八个子系统，他是复现不出来的，上一章的 autoboot 也得他自己补 defconfig。板上跑着的系统，与仓库里能复现的系统，中间差的正是这三件。
-
-P4 收完的形状，咱们在 00 章里定过它的样子：板级 DT 的一发、panel descriptor 的一发、U-Boot defconfig 的一发，三发都进 series 的在册清单，参照的是 RK3588 卷的样子，那一卷的 linux 二十七发、U-Boot 十发全都在册。
-
-sdk-diff 给 P4 写的做法咱们照录：拉树用 `forge setup --board=rk3568-atk`，要拉一份干净的、带 `.git` 的 v7.1 源树，然后把三处的改动各自做成 quilt 补丁，再进 series 的在册清单。RK3588 卷的 series 就是现成的参照，它的 series 文件里每一发都带着决策注释，咱们照那个样子写就行。
-
-顺序上咱们听 sdk-diff 的：它把 patch 化排在待办的第一位，同时写了它的前置：panel descriptor 的精调得在板上定稳。所以 P4 的实际入口是回到板上，把屏 IC 的 ID 读了、把 init delay 的精调做了、把音频的 GPIO 冲突一并修掉，然后按三发的形状一次 quilt 化。rtl8852bs 的板验与 USB3/PCIe 这些 roadmap 项，sdk-diff 把它们排在了 patch 化的后面，顺序它说了算。
-
-咱们把这件事的分量也说清楚：教程的门槛是第二个人能 clone 复现，RK3588 卷的补丁齐全，本卷的三发还欠着。这也是 00 章把本卷标成 MVP 的原因，MVP 的边界就压在它的身上。
+自动启动还取决于 U-Boot 的默认启动命令和串口波特率。对照第一章的记录时，请一并检查 `BOOTCOMMAND` 和 `BAUDRATE`。
 
 ## 成功长这样
 
-一轮大重 build（kernel 的 dtbs 与 Image、u-boot、重 pack）之后，13:11 的 log 从第 2.1 秒到第 5.2 秒把八个子系统的命运过了一遍。咱们摘主线索，行号是 [202607261311.txt](../../logs/rk3568/202607261311.txt) 的行号：
+一轮大重 build（kernel 的 dtbs 与 Image、u-boot、重 pack）之后，13:11 的 log 从第 2.1 秒到第 5.2 秒把八个子系统的命运过了一遍。咱们摘主线索，行号是 [202607261311.txt](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/rk3568/202607261311.txt) 的行号：
 
 ```
 [    2.101471] rockchip_canfd fe580000.can can0: Rockchip-CANFD rk3568v2 rev2.2 (errata 0x1fff) found
@@ -257,7 +249,7 @@ sdk-diff 给 P4 写的做法咱们照录：拉树用 `forge setup --board=rk3568
 [    5.207122] rk_gmac-dwmac fe2a0000.ethernet eth1: configuring for phy/rgmii link mode
 ```
 
-咱们再给一段读 log 的提醒。第 5 秒前后的 eth 行混在 userspace 脚本的输出里，ALSA 的清单（第 467 至 468 行）落在 EXT4 挂载（第 470 行）的前头，而 init 要到第 475 行才登场，排序的依据只有时间戳。看声卡名单的另一个入口是板上的 `/proc/asound/cards`，它交出的内容与 log 里的清单是同一份。表里的行号咱们都核过原文，读者拿着行号去翻 [202607261311.txt](../../logs/rk3568/202607261311.txt) 的原文，完整的上下文就在那里。login 的原文与 deferred 的尾巴，01 章的收尾一节已经引过（log 第 508 至 523 行），咱们这里不重复贴，只把与外设有关的三条对上号。sdio-pwrseq 与 fe000000.mmc 的 defer，是 WiFi 那一路还没收的尾。hdmi-sound 的 parse error 归音频。pcie 与 sata 的挂起归 roadmap。
+咱们再给一段读 log 的提醒。第 5 秒前后的 eth 行混在 userspace 脚本的输出里，ALSA 的清单（第 467 至 468 行）落在 EXT4 挂载（第 470 行）的前头，而 init 要到第 475 行才登场，排序的依据只有时间戳。看声卡名单的另一个入口是板上的 `/proc/asound/cards`，它交出的内容与 log 里的清单是同一份。表里的行号咱们都核过原文，读者拿着行号去翻 [202607261311.txt](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/rk3568/202607261311.txt) 的原文，完整的上下文就在那里。login 的原文与 deferred 的尾巴，01 章的收尾一节已经引过（log 第 508 至 523 行），咱们这里不重复贴，只把与外设有关的三条对上号。sdio-pwrseq 与 fe000000.mmc 的 defer，是 WiFi 那一路还没收的尾。hdmi-sound 的 parse error 归音频。pcie 与 sata 的挂起归 roadmap。
 
 八个子系统的板验状态，连同编外的 HDMI，咱们连着证据行收进一张表：
 
@@ -273,15 +265,14 @@ sdk-diff 给 P4 写的做法咱们照录：拉树用 `forge setup --board=rk3568
 | 音频 | ⚠️ 没 probe | 第 439 至 443 行，GPIO 冲突（专节） |
 | HDMI | ⚠️ bound 未接屏 | 第 449 至 451 行 |
 
-到了这一步，板子从能启动进到了能用。没收尾的咱们照实列：音频的 GPIO 冲突、WiFi 的板验（驱动已接线进构建）、LCD 的 chip ID 定谳与精调、P4 的三发补丁，再往外的 USB3、PCIe、VPU、NPU，在 sdk-diff 的 roadmap 里排着队。这些活归 P4 与后续的轮次，全卷的地图在[路线图](00_roadmap)。
+本次实验还没有解决音频引脚冲突，也没有完成无线联网测试。其他接口的验证范围见[本卷导览](00_roadmap)。
 
 ## 档案与证据
 
 出处大多收进下面的清单，正文里咱们只留必要的现场标注，读者要对照原始证据的时候看这里：
 
 - 过程记录：[notes/40](../../notes/40-2026-07-26-rk3568-first-boot-and-next-push.md)（首启全记录与剩余问题表，工程债的来路）、[notes/41](../../notes/41-2026-07-26-rk3568-atk-mainline-dt-port-plan.md)（DT 移植方案与 workflow 分诊，本章主源）、[notes/42](../../notes/42-2026-07-26-rk3568-mainline-handoff-rtl8852bs-next.md)（交接状态表与关键改动，本章另一主源）。
-- 活文档：[sdk-diff-rk3568](../../sdk-diff-rk3568.md)（逐子系统的差距与下一步的执行顺序，working-tree delta 的诚实声明也在它开头）。
-- 串口三份：[202607260911.txt](../../logs/rk3568/202607260911.txt)（DDR 训练与 SPL/BL31，01 章主用）、[202607261232.txt](../../logs/rk3568/202607261232.txt)（kernel #7，音频冲突的第一次在案，第 438 至 441 行）、[202607261311.txt](../../logs/rk3568/202607261311.txt)（kernel #8，全链到 login，本章主战场，第 303 至 523 行）。
+- 串口三份：[202607260911.txt](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/rk3568/202607260911.txt)（DDR 训练与 SPL/BL31，01 章主用）、[202607261232.txt](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/rk3568/202607261232.txt)（kernel #7，音频冲突的第一次在案，第 438 至 441 行）、[202607261311.txt](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/rk3568/202607261311.txt)（kernel #8，全链到 login，本章主战场，第 303 至 523 行）。
 - 板配置实物：[kernel.config](../../../boards/rk3568-atk/kernel.config)（fragment 全文，框架总开关的四条注释都在里面）、[patches/linux/series](../../../boards/rk3568-atk/patches/linux/series)（在册状态与 working-tree delta 的头注释）、[board.yaml](../../../boards/rk3568-atk/board.yaml)。
 - 版本指纹：Linux 主线 v7.1（板上构建号 #8，2026-07-26 13:05:43）、U-Boot 2026.07-rc4-00043-g5ca1a73c7d30-dirty（pin `5ca1a73c`，dirty 的尾巴正是 defconfig 那笔未 quilt 化的改动，01 章翻车五讲过）、rootfs buildroot 2026.08-git、eMMC C9A611 58.3 GiB（HS200）。
 - 跨卷参照：[RK3588 内核章](../rk3588/02_kernel.md)（原厂 dts 三堆分拣的移植方法论，比本章的接线活更深一层）、[RK3588 LCD 章](../rk3588/03_lcd.md)（同一套 DRM 框架的深水区）、[RK3588 GPU 章](../rk3588/04_gpu.md)（Panthor 与 Panfrost 的对照）。

@@ -40,7 +40,7 @@ Display（DRM 800×1280 DSI）的主线驱动也在，但咱们手头没 LCD，�
 
 ## 成功长这样
 
-外设点亮的尽头，咱们会在板子上看到这样一整页 dmesg，下面这些行从全链 [boot-sdl-2026-06211109](../../logs/boot-sdl-2026-06211109.txt) 里截的，每行对应一个点亮的外设：
+外设点亮的尽头，咱们会在板子上看到这样一整页 dmesg，下面这些行从全链 [boot-sdl-2026-06211109](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/boot-sdl-2026-06211109.txt) 里截的，每行对应一个点亮的外设：
 
 ```
 rk_gmac-dwmac ff4c8000.ethernet: init for RMII                         ← Ethernet

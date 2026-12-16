@@ -31,7 +31,7 @@ GPU=Panfrost（替 libmali）、VPU=Hantro+rkvdec2（含 HEVC，替 mpp）、RGA
 3. eMMC assemble：`assemble --emmc`（GPT + ext4，**不用** aes 的 NAND/ubiprog）+ `parameter-emmc-atk.txt` + `package-file-emmc.txt`。
 4. `forge.sh --board=rk3568-atk all` → update.img（host 可验）；上板启动硬件 gated。
 
-MVP 之后才叠：驱动 defconfig fragments、NPU 移植、buildroot 全包、`document/sdk-diff-rk3568.md`、openwrt profile。
+MVP 之后才叠：驱动 defconfig fragments、NPU 移植、buildroot 全包、openwrt profile。
 
 ## 一个判断
 

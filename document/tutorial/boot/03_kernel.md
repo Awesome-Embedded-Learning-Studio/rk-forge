@@ -22,7 +22,7 @@ DT 补好了，内核也起来了，SPI-NAND 读出来的数据却是坏的：bi
 
 bringup 那会儿最快见效的解法是一行 DT：咱们把 `spi-max-frequency` 从 80MHz 降到 50MHz，50MHz 下的采样窗口大到不调谐也稳，读就干净了。但这不过是一时权宜的过渡，真正的终局在后面。
 
-> 终局的目标是把读速拿回 80MHz。后来咱们从原厂驱动把 DLL 调谐移植进了主线 sfc 驱动（[patches/linux/0002](../../../boards/aes/patches/linux/0002-spi-rockchip-sfc-DLL-tuning-RK3506-power-good-gate-W.patch) + DT 侧 [0003](../../../boards/aes/patches/linux/0003-ARM-dts-rockchip-rk3506b-aes-bump-SFC-read-to-80MHz.patch)），在板上扫出巨大的采样窗口、锁到 cell 130 附近，实测的窗口是 `[90,170]`，80MHz 下读稳了，读速比 50MHz 快了一半，跟原厂 EVB 对上了，rk3506-evb2-v10 出厂就是 80MHz 的档位。完整的排查记录见 [pitfalls/04](../../pitfalls/04-sfc-nand-saga.md)。所以现在的定型链是 80MHz 加 DLL 调谐，50MHz 降频只是 bringup 阶段还没移植 DLL 时的过渡。
+> 终局的目标是把读速拿回 80MHz。后来咱们从原厂驱动把 DLL 调谐移植进了主线 sfc 驱动（[patches/linux/0002](../../../boards/aes/patches/linux/0002-spi-rockchip-sfc-DLL-tuning-RK3506-power-good-gate-W.patch) + DT 侧 [0003](../../../boards/aes/patches/linux/0003-ARM-dts-rockchip-rk3506b-aes-bump-SFC-read-to-80MHz.patch)），在板上扫出巨大的采样窗口、锁到 cell 130 附近，实测的窗口是 `[90,170]`，80MHz 下读稳了，读速比 50MHz 快了一半，跟原厂 EVB 对上了，rk3506-evb2-v10 出厂就是 80MHz 的档位。完整的排查记录见 [pitfalls/04](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/pitfalls/04-sfc-nand-saga.md)。所以现在的定型链是 80MHz 加 DLL 调谐，50MHz 降频只是 bringup 阶段还没移植 DLL 时的过渡。
 >
 > 这里还顺带交代一个阴的细节：100MHz 咱们也试过，其实不行。80MHz 的实际时钟是 PLL 抽出来的 75MHz tap，DLL 的窗口才有得扫。100MHz 那一档的 PLL 抽出来是 98MHz，DLL 扫出的窗口是 `[0,0]`、一个 cell 都不给。所以 80MHz 不是随便挑的，这颗 DLL 在这颗 SoC 上能稳的最高档就是它。
 
@@ -48,7 +48,7 @@ bringup 那会儿最快见效的解法是一行 DT：咱们把 `spi-max-frequenc
 
 ## 成功长这样
 
-咱们爬完几次翻车，内核终于在板上起来了。下面这段是从内核 bringup 的定型 log 里截的，出处是 [boot-sdl-stage-end-of-kernel-uboot-202606151100](../../logs/boot-sdl-stage-end-of-kernel-uboot-202606151100.txt) 的原始记录，咱们一个字没合成：
+咱们爬完几次翻车，内核终于在板上起来了。下面这段是从内核 bringup 的定型 log 里截的，出处是 [boot-sdl-stage-end-of-kernel-uboot-202606151100](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/boot-sdl-stage-end-of-kernel-uboot-202606151100.txt) 的原始记录，咱们一个字没合成：
 
 ```
 Starting kernel ...

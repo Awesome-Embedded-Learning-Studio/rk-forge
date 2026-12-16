@@ -225,7 +225,7 @@ rkbin 其实是 Rockchip 官方放在 git 上的预编译固件仓（`third_part
 - **NPU 一章**：原厂 GPL 驱动移植进主线，加一个 MIT 许可的自研运行时换掉闭源用户态，九个模型跟原厂库逐字节对拍，多媒体核（RGA3、JPEG、H.264）也一并点亮。
 - **GPU 用户态一章**：QEMU 模拟机里的采样合成研究线，从桌面满负载黑屏打到真壁纸像素级上屏，全卷的方法论在这里收拢。
 
-每章的里程碑都有对应的工程日志和原始串口 log，咱们挂在 `document/notes/` 与 `document/logs/rk3588/` 下。教程里出现的每一段“成功长这样”，咱们都从这些 log 里截、一个字都不合成。
+每章的里程碑都有对应的工程日志和原始串口 log，咱们挂在 `document/notes/` 与 [历史串口记录](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/tree/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/rk3588) 下。教程里出现的每一段“成功长这样”，咱们都从这些 log 里截、一个字都不合成。
 
 ## 成功长这样
 

@@ -2,7 +2,7 @@
 # PR1: 1:1 faithful translation of config/boards/rk3568-atk.env + PR2 explicit-ization
 # (spl_source / rootfs_mib / arch_override now declared, not bash-defaulted). RK3568 =
 # A55×4, aarch64, mainline-first. NPU is the one vendor exception (mainline "Rocket" is
-# RK3588-only; RK3568 needs vendor rknpu2 + librknnrt) — see document/sdk-diff-rk3568.md.
+# RK3588-only, RK3568 needs vendor rknpu2 + librknnrt).
 
 identity:
   board: rk3568-atk
@@ -21,7 +21,7 @@ kernel:
 # §5.1: per-board upstream refs (shared pool buildroot/drivers/busybox in forge.yaml).
 sources:
   linux: {url: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git, ref: v7.1}
-  uboot: {url: https://gitlab.denx.de/u-boot/u-boot.git, ref: 5ca1a73c}
+  uboot: {url: https://gitlab.denx.de/u-boot/u-boot.git, ref: v2026.10}
 
 uboot:
   defconfig: evb-rk3568_defconfig

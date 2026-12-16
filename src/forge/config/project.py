@@ -47,6 +47,10 @@ class Project:
             ubuntu_account=dict(raw.get("ubuntu", {}).get("account", {})),
         )
 
+    def rootfs_dir(self, board_id: str) -> Path:
+        """Tracked root filesystem inputs, separate from generated out/<board>/rootfs."""
+        return self.root / "rootfs" / board_id
+
     @property
     def user(self):
         """Per-developer drop-in config (``user/``) — :mod:`forge.config.user`.

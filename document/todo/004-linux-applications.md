@@ -69,6 +69,8 @@ estimated_effort: medium
 2. 用同一组带序号的数据分别跑文件、虚拟串口和单片机发送端。收发双方都提供源码或等价的可重放样本。
 3. 加入状态查询、缓存和退出处理，再选一种实际启动方式验证服务。用小容量实验目录模拟空间不足，避免写满系统分区。
 
+2026-12-16 无板复做：[时间工具](../textbook/examples/uptool/README.md)的 16 个用例、[虚拟串口](../textbook/examples/serial/README.md)的 6 个用例通过。[采集服务](../textbook/examples/statusd/README.md)在本地查询到 20 条待补记录，恢复连接后收到序号 31 至 50。单文件限额实验记录到一次写失败。另在 [RK3568 模型](../textbook/04-build-from-source/05-qemu-system-boot.md)验证开机启动和一次异常重启。没有运行实物串口或 systemd 用户服务。
+
 ## Acceptance
 
 - [ ] 示例可以在电脑和所选开发板构建。相同样本输入产生一致的解析结果，空文件、坏数据和读失败各有可辨认的提示。

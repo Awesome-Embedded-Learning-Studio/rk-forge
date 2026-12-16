@@ -19,11 +19,11 @@ gitignored; the patch series + board tree are what's actually version-controlled
 
 Upstream buildroot clone (gitignored). forge's board customization (defconfig +
 overlay + post-build) lives in the BR2_EXTERNAL tree at
-`board/aes/buildroot-external/`. See its README for the checkout + build invocation.
+`rootfs/aes/buildroot-external/`. See its README for the checkout + build invocation.
 
 ## rkbin/ — closed Rockchip blobs (submodule)
 
-github.com/rockchip-linux/rkbin — DDR/TPL/SPL/tee blobs (see ../document/blobs.md). The
+github.com/rockchip-linux/rkbin — DDR/TPL/SPL/tee blobs (see ../document/notice/blobs.md). The
 only real submodule here; pinned at a known-good commit.
 
 > The vendor SDK reference clone used to live here (`third_party/vendor-sdk/`).

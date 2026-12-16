@@ -21,12 +21,8 @@ if __package__ in (None, ""):
 
 import argparse
 
-from forge.build.initramfs import InitramfsBuilder
 from forge.build.linux import LinuxBuilder
-from forge.build.openwrt import OpenWrtBuilder
-from forge.build.rootfs import RootfsBuilder
 from forge.build.uboot import UBootBuilder
-from forge.build.ubuntu_rootfs import UbuntuRootfsBuilder
 from forge.config.board import Board
 from forge.config.project import Project
 from forge.core.log import Log
@@ -37,13 +33,17 @@ from forge.doctor import Doctor
 from forge.fetch.deps import DepsFetcher
 from forge.fetch.driver import DriverDrop
 from forge.flash import Flasher
-from forge.stage import StageRootfs
 from forge.pack.assemble import Updater, _VARIANTS
 from forge.pack.emmc import EmPacker
 from forge.pack.fit import FitPacker
 from forge.pack.loader import LoaderPacker
 from forge.pack.sd import SdPacker
-from forge.pack.ubifs import UbiFsPacker
+from forge.rootfs.buildroot import RootfsBuilder
+from forge.rootfs.initramfs import InitramfsBuilder
+from forge.rootfs.openwrt import OpenWrtBuilder
+from forge.rootfs.stage import StageRootfs
+from forge.rootfs.ubifs import UbiFsPacker
+from forge.rootfs.ubuntu import UbuntuRootfsBuilder
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -377,7 +377,7 @@ class ForgeCLI:
         # (pypandoc-binary + weasyprint) that must NOT be imported into the forge
         # package. It runs in an ephemeral uv env, exactly as build-pdf.sh did.
         root = args.root or self.root
-        builder = root / "document" / "pdf" / "build_pdf.py"
+        builder = root / "scripts" / "pdf" / "build_pdf.py"
         if not builder.is_file():
             self.log.die(f"PDF builder missing: {builder}")
         Proc(log=self.log).run(

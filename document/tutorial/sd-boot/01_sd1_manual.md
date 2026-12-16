@@ -10,7 +10,7 @@ Ch0 交代过这板一个别扭的事实：RK3506B 的 BootROM **只认 Rockchip
 
 ## 启动协议：从两条独立证据对出来的
 
-SD 的启动链看上去和 NAND 的差不多，idblock、SPL、U-Boot、kernel、rootfs 的接力顺序都一样，但 kernel FIT 放在 SD 卡的哪个 sector、U-Boot 怎么读到它，这事咱们不能瞎猜。咱们是从两处独立证据对出来的：一处是原厂 SD 启动 log（[vendor_sdcard_log](../../logs/vendor_sdcard_log.txt)）里 SPL 打印的 `Trying fit image at 0x2000 sector`，它从 SD 的 sector 0x2000 读 uboot FIT，也就是 4 MiB 偏移的地方。另一处是主线 U-Boot defconfig 里硬编码的那行 `CONFIG_SYS_MMCSD_RAW_MODE_U_BOOT_SECTOR=0x2000`。两处相互对上了，protocol 才算落定：BootROM 读 sector 0x40 的 idblock（DDR init + SPL），SPL 从 sector 0x2000 的位置读 uboot FIT，U-Boot 再用 `mmc read` 把 kernel FIT 裸读进了内存，读的正是 sector 0x4000 上的 boot-sd.img。
+SD 的启动链看上去和 NAND 的差不多，idblock、SPL、U-Boot、kernel、rootfs 的接力顺序都一样，但 kernel FIT 放在 SD 卡的哪个 sector、U-Boot 怎么读到它，这事咱们不能瞎猜。咱们是从两处独立证据对出来的：一处是原厂 SD 启动 log（[vendor_sdcard_log](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/vendor_sdcard_log.txt)）里 SPL 打印的 `Trying fit image at 0x2000 sector`，它从 SD 的 sector 0x2000 读 uboot FIT，也就是 4 MiB 偏移的地方。另一处是主线 U-Boot defconfig 里硬编码的那行 `CONFIG_SYS_MMCSD_RAW_MODE_U_BOOT_SECTOR=0x2000`。两处相互对上了，protocol 才算落定：BootROM 读 sector 0x40 的 idblock（DDR init + SPL），SPL 从 sector 0x2000 的位置读 uboot FIT，U-Boot 再用 `mmc read` 把 kernel FIT 裸读进了内存，读的正是 sector 0x4000 上的 boot-sd.img。
 
 这里有个设计上的取舍咱们要交代清楚。evb-rk3506 的 defconfig 极简，它留下的是 `CONFIG_CMD_MMC` + `CONFIG_CMD_GPT` + `CONFIG_CMD_BOOTM`，但是**没有 ext4/FAT/load 这一套通用命令**，因为 NAND 走的 `mtd read` 是裸读、根本不需要文件系统。所以 kernel FIT 也是裸存于固定 sector 的，U-Boot 用 `mmc read` 裸读（和 NAND 的 `mtd read` 同一种哲学），而 ext4 rootfs 是 GPT 分区、由 **kernel** 自己挂（`root=/dev/mmcblk0p3`），U-Boot 全程也就不需要 ext4 的驱动。这套设计让咱们 SD-1 连一行 U-Boot 代码都不用动。
 
@@ -70,7 +70,7 @@ mmc 修好了，咱们手敲引导能起 kernel 了，但 kernel 给的 panic �
 
 ## 成功长这样
 
-咱们手敲这三行，kernel 就起来了，挂上了 SD 的 ext4 rootfs，落到了 shell。[boot-sdl-202606211028](../../logs/boot-sdl-202606211028.txt) 就是这一轮的串口 log：
+咱们手敲这三行，kernel 就起来了，挂上了 SD 的 ext4 rootfs，落到了 shell。[boot-sdl-202606211028](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/boot-sdl-202606211028.txt) 就是这一轮的串口 log：
 
 ```
 EXT4-fs (mmcblk0p3): mounted filesystem ... r/w

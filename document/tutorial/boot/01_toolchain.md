@@ -68,7 +68,7 @@ ${CROSS_COMPILE}readelf -h <某个.elf>
 
 ## 几个回头查起来方便的雷
 
-soft-float 对 hard-float 的选择最致命。RK3506 的核是 Cortex-A7、带硬浮点，工具链的后缀必须是 `gnueabihf`，装成 `gnueabi`（无 `hf`）的那套就是埋雷，编译倒是能过、内核也能起，然后在某个浮点路径上甩你一条非法指令。再就是前缀里的那个 `none`：apt 的 `gcc-arm-linux-gnueabihf` 前缀是 `arm-linux-gnueabihf-`，forge 配置锁的是 `arm-none-linux-gnueabihf-`，俩其实不是一回事，咱们别混着用。host 依赖的这一块，原厂 BSP 在 Ubuntu 24.04 上要装四十来个包（见 [host-deps-ubuntu24](../../logs/host-deps-ubuntu24.txt) 的实测对照），主线这边 doctor 只查了十几样，轻了一个量级。但主线要编的还有 binman / pylibfdt，得额外装的还有 `swig`、`python3-dev`、`python3-pyelftools`，这几个其实 doctor 也会查。WSL2 的读者最后还要记一条，PATH 含空格的毛病会卡 buildroot，咱们调 `forge_clean_path` 就行。USB 的烧录要 `usbipd-win`，SD 卡的烧录不用它。
+soft-float 对 hard-float 的选择最致命。RK3506 的核是 Cortex-A7、带硬浮点，工具链的后缀必须是 `gnueabihf`，装成 `gnueabi`（无 `hf`）的那套就是埋雷，编译倒是能过、内核也能起，然后在某个浮点路径上甩你一条非法指令。再就是前缀里的那个 `none`：apt 的 `gcc-arm-linux-gnueabihf` 前缀是 `arm-linux-gnueabihf-`，forge 配置锁的是 `arm-none-linux-gnueabihf-`，俩其实不是一回事，咱们别混着用。host 依赖的这一块，原厂 BSP 在 Ubuntu 24.04 上要装四十来个包（见 [host-deps-ubuntu24](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/host-deps-ubuntu24.txt) 的实测对照），主线这边 doctor 只查了十几样，轻了一个量级。但主线要编的还有 binman / pylibfdt，得额外装的还有 `swig`、`python3-dev`、`python3-pyelftools`，这几个其实 doctor 也会查。WSL2 的读者最后还要记一条，PATH 含空格的毛病会卡 buildroot，咱们调 `forge_clean_path` 就行。USB 的烧录要 `usbipd-win`，SD 卡的烧录不用它。
 
 ## 成功长这样
 

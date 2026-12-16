@@ -31,7 +31,7 @@ u-boot.itb
 
 # buildroot: upstream clone (local plain clone, fully ignored). forge's board
 # customization (defconfig + any package/overlay) lives OUTSIDE this tree, version-
-# controlled via BR2_EXTERNAL at board/aes/buildroot-external/ (see its
+# controlled via BR2_EXTERNAL at rootfs/aes/buildroot-external/ (see its
 # README for the checkout + build invocation). Same pattern as src.
 /third_party/buildroot/
 
@@ -43,7 +43,7 @@ u-boot.itb
 # --- reference ---
 # Active reference / extraction pool — NOT a build dependency, NOT a submodule.
 # vendor-sdk = local clone of the ATK-DLRK3506 BSP (linux 6.1.118), kept as a
-# knowledge source for sdk-diff + board-DT/config extraction. LOCAL clone, not
+# knowledge source for board-DT/config extraction. LOCAL clone, not
 # redistributable → fully ignored. Moved here from third_party/ on 2026-06-20 to
 # reflect that it is reference material, not a build input. See reference/README.md.
 /reference/
@@ -66,18 +66,19 @@ u-boot.itb
 .cache/
 compile_commands.json
 
-# --- board/<board>/ build outputs (reproducible via scripts/pack-*.sh + assemble-update.sh) ---
+# --- Board-local build outputs ---
 # The .its under fit/ are SOURCE (tracked); everything else under fit/ + all of out/
 # are regenerated artifacts. tee.bin is a staged rkbin blob copy (pack-fit.sh re-stages it).
 # Generic over ALL boards (aes/RK3506, rk3568-atk/RK3568, ...) — out/ holds the packed
 # update.img / rootfs.ext4 / boot.img (hundreds of MiB), never tracked.
-/board/*/out/
-/board/*/out-*/
-/board/aes/fit/*.itb
-/board/aes/fit/*.bin
-/board/aes/fit/zImage
-/board/aes/fit/*.dtb
-/board/aes/fit/initramfs.cpio.gz
+/boards/*/out/
+/boards/*/out-*/
+/boards/aes/fit/*.itb
+/boards/aes/fit/*.bin
+/boards/aes/fit/zImage
+/boards/aes/fit/*.dtb
+/boards/aes/fit/initramfs.cpio.gz
+/boards/*/sim/*.dtb
 
 # keep placeholder files tracked
 !**/.gitkeep
@@ -104,3 +105,13 @@ __pycache__/
 /user/*
 !/user/*.example
 !/user/README.md
+
+# --- 教材配套程序的编译产物(document/textbook/examples/*/Makefile 产出) ---
+document/textbook/examples/*/uptime
+document/textbook/examples/*/uptime-*
+document/textbook/examples/*/uptool
+document/textbook/examples/*/serial_rx
+document/textbook/examples/*/serial_tx
+document/textbook/examples/*/collector
+document/textbook/examples/*/monitor
+document/textbook/examples/*/*.o

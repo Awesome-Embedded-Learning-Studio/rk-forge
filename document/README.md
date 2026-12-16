@@ -1,27 +1,15 @@
-# document/ — rk-forge 文档体系
+# rk-forge 学习目录
 
-rk-forge 的文档分两半:**规划**([planning/](planning/),课纲)和**执行**(下面四层,教材 + 取证)。原始过程素材(raw 笔记 + 板上日志)全部保留作取证参考,和提炼后的结论分开摆;被推翻的旧结论则降级到 archive,免得误导后来人。
+第一次接触 Linux？打开[两次开机的串口记录](textbook/01-first-power-on/04-no-board-log-walkthrough.md)，找到两次启动开始出现差异的位置。接下来按[入门教材](textbook/index.md)在电脑上做实验。
 
-> 想看"整门课长什么样、三块板怎么排、哪块板已经能教",从 [planning/](planning/) 进——它是教学路线(课纲)→ tutorial(教材)→ pitfalls/notes/logs(取证) 这条接力链的起点。三条路线按板分册(`planning/rk3506b/`、`rk3568/`、`rk3588/`),每册按卷组织。
+## 按需要找资料
 
-## 执行层:四层结构
+- 想自己写程序，从[读取开机时长](textbook/02-first-linux-program/index.md)开始，再练习[串口接收和采集服务](textbook/05-linux-applications/index.md)。
+- 想了解启动过程，跟着[启动记录](textbook/03-read-boot-log/index.md)读到登录提示，再[用 QEMU 启动系统](textbook/04-build-from-source/05-qemu-system-boot.md)。
+- 有开发板就选对应的实验：[RK3506B](tutorial/boot/index.md)、[RK3568](tutorial/rk3568/index.md) 或 [RK3588](tutorial/rk3588/index.md)。[板卡教程目录](tutorial/index.md)还收录了开发环境和系统构建的章节。
+- 实验结果和书里不同，可以查[工程笔记](notes/index.md)。教材引用的早期串口记录链接到当时的仓库版本，便于逐行核对。
+- 准备构建 RK3506B 系统时，请看[构建指南](tutorial/boot/build.md)和[固件说明](notice/blobs.md)。
 
-| 层 | 目录 | 角色 |
-|---|---|---|
-| 教程 | [tutorial/](tutorial/) | 面向外部读者:结论性 how-to(成功路径)。每章"成功长这样"配真实 UART 抓取。 |
-| 踩坑日记 | [pitfalls/](pitfalls/) | 按**故障域分篇**(7 篇),还原真实时间线 + 弯路 + 被推翻的结论 + 每步板上 log 佐证。 |
-| 过程笔记 | [notes/](notes/) | raw dated bringup 日记(117 篇编号流水 00–116 加专题,含失败、噪音、半成品),honesty substrate,是踩坑日记的取证源。 |
-| 归档 | `archive/` | 被证伪/取代的旧结论文档,带 superseded banner + canonical 指针,保留"走过的错路"但不误导。 |
-| 参考 | [sdk-diff.md](sdk-diff.md) / [sdk-diff-rk3568.md](sdk-diff-rk3568.md) / [sdk-diff-rk3588.md](sdk-diff-rk3588.md) | vendor SDK vs 主线移植的逐外设差距对照(活文档,RK3506B 基线 + 两板分册)。 |
+## 参与编写
 
-## 板上日志(取证素材)
-
-[logs/](logs/) 是 107 份真实板上 UART 抓取 + 构建日志,是笔记和踩坑日记"绝不合成"承诺的底气。每个里程碑 log 对应佐证哪个坑,[logs/README.md](logs/README.md) 里有索引。
-
-## 原则
-
-原始素材(`notes/` + `logs/`)是取证链,不删。被推翻的旧结论进 `archive/` + superseded 标记,不当 first-class 参考。`notes/`(按天流水)和 `pitfalls/`(回溯叙事)内容必然有重叠,但分工不同——一个记现场、一个讲结论——不去重。
-
-## 阅读入口
-
-想看三门课的总纲和路线,从 [planning/](planning/) 进;想理解项目为什么这么做,从 [tutorial/boot/00_roadmap.md](tutorial/boot/00_roadmap.md) 进;想看踩过的坑,进 [pitfalls/](pitfalls/)(按故障域 7 篇);想看原始时间线,进 [notes/](notes/)(编号 dated 流水)。
+[教材编写计划](todo/index.md)列出待写章节和实验要求。可以从[板卡课纲](todo/boards.md)查每块板的选题和进展。提交改动前请看[贡献指南](../.github/CONTRIBUTING.md)。
