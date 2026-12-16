@@ -1,6 +1,6 @@
 # 接力 Prompt:取代 SDK 的 NAND 打包流程 + 接入清爽 buildroot
 
-> **给下一个 AI**。先读 [07](07-2026-06-15-milestone-mainline-linux-boots.md) + [sdk-diff](../sdk-diff.md) 接现状,再读本篇接任务。
+> 前一阶段的启动记录见[主线 Linux 首次启动](07-2026-06-15-milestone-mainline-linux-boots.md)。
 > 本篇是"下一程"的方向交接,不是已完成记录。
 
 ## 你接手的项目现状(一句话)
@@ -36,14 +36,13 @@
 1. **用主线 mkimage/dtc 打 FIT**,不再借 vendor 2017 mkimage(主线 U-Boot 自带 tools/mkimage,验证字节兼容 vendor SPL 读取即可;若 vendor SPL 对 FIT 结构有特殊要求,记下来)。
 2. **Linux 侧组装完整可烧 NAND 镜像**:要么产 RK `update.img`(开源 rkdeveloptool/afptool),要么直接用 `rkdeveloptool`(Linux)写板,摆脱 Windows RKDevTool + 手动 cp。
 3. **脚本化、可复现**:纳入 `scripts/`(forge 已有 bash-first 约定,见 `config/toolchain.conf`、`scripts/apply-series.sh`),产物落 `board/aes/out/`。
-4. **loader 近期仍借 vendor**(方案 A 自己的 SPL/DDR 是远期,见 sdk-diff "RK-SDK residue")——但**从 forge 脚本组装**(调 boot_merger 或预提取),不让人工干预。
+4. **loader 近期仍借 vendor**(方案 A 自己的 SPL/DDR 是远期)——但**从 forge 脚本组装**(调 boot_merger 或预提取),不让人工干预。
 
 ## 之后:接入清爽 buildroot(产真 rootfs)
 
 vendor 的 buildroot 臃肿且绑死其 SDK。目标:拉一个**最小 buildroot**(或更轻的 rootfs 生成法),产一个小 rootfs(busybox + 必要 init),打包成 **UBI/squashfs** 写 rootfs 分区 → 从 initramfs-shell 升级到**持久 rootfs**。
 - 先决:NAND 打包流程已 owned(否则 rootfs 烧不进去)。
-- 内核侧要补 SPI-NAND 进 DT(`rockchip,sfc` + `spi-nand` + MTD/UBI,主线驱动都在,见 sdk-diff)。
-- 参照:`document/sdk-diff.md` 的"下一步优先级"。
+- 内核侧要补 SPI-NAND 进 DT(`rockchip,sfc` + `spi-nand` + MTD/UBI,主线驱动都在)。
 
 ## 约束(别破)
 
@@ -51,7 +50,7 @@ vendor 的 buildroot 臃肿且绑死其 SDK。目标:拉一个**最小 buildroot
 - **可复现**:patches + 脚本,不依赖手动 cp / Windows / 某次手敲。
 - **不破坏已验证 boot 链**:每步改动后,仍能从干净源码一路 bootm 到 shell(回归基线 = note 07 的复现配方)。
 - **板名 aes 非 atk**(商标)。
-- **诚实**:blob 先用、文档化、目标消除(sdk-diff 已记 residue)。
+- 记录当前使用的闭源固件及其作用。
 
 ## 建议第一步
 
@@ -62,7 +61,7 @@ vendor 的 buildroot 臃肿且绑死其 SDK。目标:拉一个**最小 buildroot
 
 ## 关键文件 / 知识指针
 
-- 现状交接:[07](07-2026-06-15-milestone-mainline-linux-boots.md)、[sdk-diff](../sdk-diff.md)
+- 现状交接:[07](07-2026-06-15-milestone-mainline-linux-boots.md)
 - 打包配方:`board/aes/fit/{rk3506-mainline.its, rk3506-kernel.its}`、`board/aes/parameter-nand-aes.txt`、`board/aes/initramfs/README.md`
 - vendor 流程:[01](01-2026-06-14-vendor-uboot-build-flow.md)、[04](04-2026-06-14-mainline-uboot-via-vendor-spl.md)、`third_party/vendor-sdk/build.sh` + `mk-*.sh`、`tools/{mkimage,boot_merger}`
 - rkbin blob:`third_party/explore/rkbin/bin/rk35/`(DDR/TEE)

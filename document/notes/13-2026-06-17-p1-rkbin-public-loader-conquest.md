@@ -68,7 +68,7 @@ submodule 的(packer 版本无关)。**build 验证**:默认全公开 loader 一
 - **rkbin 这刀的 build 路径已零 vendor-sdk**(grep 确认:pack-loader/pack-fit 里除 P4 vendor mkimage 外无 vendor-sdk rkbin 引用)。
 - **P1 另两刀 deferred**(用户指示):toolchain 后续拉**更高版本编译器**再做(现在 vendor gcc 10.3 能编出能跑的,白下 10.3 没意义);busybox 随 toolchain 一起换 upstream。
 - **残留 vendor-sdk build 依赖**(预期,各属后续阶段):P4 vendor mkimage(pack-fit.sh:35)、
-  P2 afptool/rkImageMaker(assemble-update.sh:38)、deferred toolchain(mk-rootfs.sh:81 + toolchain.conf + initramfs/README.md)、纯参考 sdk-diff。
+  P2 afptool/rkImageMaker(assemble-update.sh:38)、deferred toolchain(mk-rootfs.sh:81 + toolchain.conf + initramfs/README.md)。
 
 ## 相关
 

@@ -97,7 +97,7 @@ mtdparts=:
 
 3. **vendor boot.img 多一个 `resource` 节点**(RK 多文件镜像,logo/开机图),我们的 kernel.its 没有,仍能 boot → **非必需**,后续要开机图再补。
 
-4. **loader 是纯 rkbin blob 拼装**(`RK3506BMINIALL.ini` 证实):boot_merger 只是把 DDR+usbplug+SPL 三块 blob 按 IDB 格式包起来。**forge 复现 loader = 调 boot_merger + 同 ini + 同 blob**,零人工、零改 blob。短期不可消除(DDR 自研是远期,见 sdk-diff residue)。
+4. **loader 是纯 rkbin blob 拼装**(`RK3506BMINIALL.ini` 证实):boot_merger 只是把 DDR+usbplug+SPL 三块 blob 按 IDB 格式包起来。**forge 复现 loader = 调 boot_merger + 同 ini + 同 blob**,零人工、零改 blob。短期不可消除(DDR 自研是远期)。
 
 ---
 

@@ -46,15 +46,15 @@ banner 都出来了它还崩，这样的毛病最磨人。咱们顺着 `misc_ini
 
 ## rkbin 的三条隐性约定：入门税
 
-咱们把上面这些翻车连同打包烧录时踩的那些归拢起来，其实就是闭源 rkbin SPL 给咱们立下的三条约定，完整的记录详见 [pitfalls/01](../../pitfalls/01-rkbin-spl-contracts.md)，这里只浓缩地讲一遍。
+咱们把上面这些翻车连同打包烧录时踩的那些归拢起来，其实就是闭源 rkbin SPL 给咱们立下的三条约定，完整的记录详见 [pitfalls/01](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/pitfalls/01-rkbin-spl-contracts.md)，这里只浓缩地讲一遍。
 
 **第一条约定管的是 chip tag**。打包出来的 `update.img` 头里有一个 chip tag，烧录前工具会拿它跟 loader 里写死的 `CHIP_NAME` 比对，对不上的话当场拒烧。麻烦在于 RK3506B 这颗 loader 的真实名字其实是 `RK350F`、真的不是 RK3506，咱们要是手滑硬编一个 `-RK3506`，tag 就对不上了，工具当场翻脸不认人（[`RKBOOT-RK3506B-aes.ini`](../../../boards/aes/RKBOOT-RK3506B-aes.ini) 第 13 行的 `NAME=RK350F`）。正解的做法是**永远从 loader 动态读这个 tag**：`RK$(dd if=loader bs=1 count=4 skip=21 | rev)`，咱们别图省事硬编。
 
-**第二条约定管的是 OP-TEE 的 hash**。被 SPL 的 verified boot 拿 sha256 锁住的，只有 optee 节点的那颗 tee.bin，uboot 与 fdt 是不在校验范围的。方案 B 阶段咱们借的是原厂 SPL，它锁的 hash 对应 tee v2.10（`93603ca22c...`）。咱们要是把 tee 换成公开仓里的 v2.40，hash 算出来的就变成了 `616f8152...`，SPL 当场报出的就是 `optee Bad hash`，[boot-sdl-202606152121](../../logs/boot-sdl-202606152121.txt) 的记录里，整个翻车现场都在里面了。所以当时 tee 必须锁定在 v2.10。
+**第二条约定管的是 OP-TEE 的 hash**。被 SPL 的 verified boot 拿 sha256 锁住的，只有 optee 节点的那颗 tee.bin，uboot 与 fdt 是不在校验范围的。方案 B 阶段咱们借的是原厂 SPL，它锁的 hash 对应 tee v2.10（`93603ca22c...`）。咱们要是把 tee 换成公开仓里的 v2.40，hash 算出来的就变成了 `616f8152...`，SPL 当场报出的就是 `optee Bad hash`，[boot-sdl-202606152121](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/boot-sdl-202606152121.txt) 的记录里，整个翻车现场都在里面了。所以当时 tee 必须锁定在 v2.10。
 
 > 这里咱们得诚实交代一句后续：后来咱们把整条 loader 都换成了公开 rkbin，也就是 SPL v1.12 加 tee v2.40 的组合，换出来的全公开链自洽、板上能跑。所以“必须 v2.10”是方案 B 借原厂 SPL 阶段的约定，而不是普适的真理。但那是打包纯化阶段的事了，方案 B 当时锁的就是 v2.10。
 
-**第三条约定管的是 FIT 的字节布局**。就算咱们 tee 用对了 v2.10，只要这个 FIT 是用主线 `mkimage -E` 打的，optee 报的照样是 Bad hash，只不过这一次的 hash 变成了 `7b78fe4e...`，现场就是 [boot-sdl-202606152144](../../logs/boot-sdl-202606152144.txt) 的记录。原因其实很阴：主线 mkimage 和原厂 mkimage 的参数都叫 `-E`（external data），但两者的外部数据**字节布局不一样**，原厂 SPL 按它自己的那套布局硬读 optee 节点，读错位了，sha256 算的是错位的字节，当然不等于期望值。所以 uboot FIT 必须用原厂那颗 2017.09 的 mkimage 打。这是 rkbin SPL 收的一笔“隐性税”。
+**第三条约定管的是 FIT 的字节布局**。就算咱们 tee 用对了 v2.10，只要这个 FIT 是用主线 `mkimage -E` 打的，optee 报的照样是 Bad hash，只不过这一次的 hash 变成了 `7b78fe4e...`，现场就是 [boot-sdl-202606152144](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/boot-sdl-202606152144.txt) 的记录。原因其实很阴：主线 mkimage 和原厂 mkimage 的参数都叫 `-E`（external data），但两者的外部数据**字节布局不一样**，原厂 SPL 按它自己的那套布局硬读 optee 节点，读错位了，sha256 算的是错位的字节，当然不等于期望值。所以 uboot FIT 必须用原厂那颗 2017.09 的 mkimage 打。这是 rkbin SPL 收的一笔“隐性税”。
 
 > 这里咱们同样诚实补一句。后来咱们用纯 Python 写了 [fit-pack.py](../../../src/forge/tools/fit_pack.py)，把原厂 mkimage 那套 SPL 兼容的字节布局复刻了出来，才算彻底摆脱了原厂的 mkimage。但方案 B 那会儿老老实实用原厂 mkimage 是最快的路。
 
@@ -68,7 +68,7 @@ banner 都出来了它还崩，这样的毛病最磨人。咱们顺着 `misc_ini
 
 ## 成功长这样
 
-咱们交完三笔入门税、爬完四次翻车，板子上终于跑出了想要的那一行。下面这段是从方案 B 的里程碑 log（[boot-sdl-202606142052](../../logs/boot-sdl-202606142052.txt)）里截的，咱们一个字没合成：
+咱们交完三笔入门税、爬完四次翻车，板子上终于跑出了想要的那一行。下面这段是从方案 B 的里程碑 log（[boot-sdl-202606142052](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/boot-sdl-202606142052.txt)）里截的，咱们一个字没合成：
 
 ```
 U-Boot 2026.07-rc4-g5ca1a73c7d30 (Jun 14 2026 - 20:47:09 +0800)

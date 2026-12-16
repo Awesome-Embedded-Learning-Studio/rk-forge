@@ -72,8 +72,7 @@ cp board/aes/fit/rk3506-mainline.itb /mnt/d/DownloadFromInternet/rk3506-uboot-ma
 ## 当前边界 / 下一步
 
 - **panic `Unable to mount root fs`** = 没给 `root=`(预期)。要 shell:做最小 initramfs(busybox + /init)塞 kernel FIT 当 ramdisk 节点。板子暂无 mmc(SD)/net(eth),只能从 NAND 起或 initramfs。
-- **还没进内核 DT/config 的外设**(诚实差距,= sdk-diff 的料):mmc、spi-nand、ethernet、usb。内核侧只有 CPU 核心子系统(CPU/timer/pinctrl/gpio/uart/psci/smp/iommu/clk)起来。
-- **里程碑另一半**(PLAN §5 退出标准第二项):写诚实的 sdk-diff 差距报告(主线 vs 我们 / 还差什么 / 能否 boot)。
+- **还没进内核 DT/config 的外设**:mmc、spi-nand、ethernet、usb。内核侧只有 CPU 核心子系统(CPU/timer/pinctrl/gpio/uart/psci/smp/iommu/clk)起来。
 - 可选打磨:从 vendor 移植 `rockchip_sfc_delay_lines_tuning` 到主线 rockchip_sfc.c 拿回全速(50MHz 够 bringup)。
 
 ## 关键文件

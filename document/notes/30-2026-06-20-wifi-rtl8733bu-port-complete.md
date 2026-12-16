@@ -2,7 +2,7 @@
 
 > 接 [notes/29](29-2026-06-20-wifi-rtl8733bu-driver-port-roadmap.md)(研究 + 5 阶段 roadmap)。
 > 本篇记**执行全过程 + 板上结果 + 复现**。roadmap 是"打算怎么干",本篇是"实际怎么干成的、
-> 踩了什么"。坑的完整叙事另见 [pitfalls/07](../pitfalls/07-wifi-out-of-tree-port.md)。
+> 踩了什么"。坑的完整叙事另见 [pitfalls/07](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/pitfalls/07-wifi-out-of-tree-port.md)。
 
 ## TL;DR
 板载 **RTL8733BU**(USB `0bda:b733`,焊死,OTG1 经 CH334R hub)主线无驱动 → 移植
@@ -130,11 +130,11 @@ cp board/aes/out/update.img /mnt/d/DownloadFromInternet/update-wifi-rtl8733bu.im
 ```
 
 ## 改动清单(未 commit)
-- **rk-forge 仓(tracked)**:[kernel.config](../../board/rk3506-evb/kernel.config) +
-  [kernel-trim.config](../../board/rk3506-evb/kernel-trim.config) +
-  [buildroot defconfig](../../board/aes/buildroot-external/configs/rk3506_aes_defconfig) +
-  [stage-rootfs.sh](../../scripts/stage-rootfs.sh) + 新建
-  [S99wifi](../../board/aes/buildroot-external/overlay/etc/init.d/S99wifi)。
+- **rk-forge 仓(tracked)**:[kernel.config](../../boards/aes/kernel.config) +
+  [kernel-trim.config](../../boards/aes/kernel-trim.config) +
+  [buildroot defconfig](../../rootfs/aes/buildroot-external/configs/rk3506_aes_defconfig) +
+  [Buildroot 构建后脚本](../../rootfs/aes/buildroot-external/board/rk3506_aes/post-build.sh) + 新建
+  [S99wifi](../../rootfs/aes/buildroot-external/overlay/etc/init.d/S99wifi)。
 - **explore/linux 内嵌 git**:`realtek/{Kconfig,Makefile}` 接线(2 行);`rtl8733bu/` 是
   **untracked vendor drop**(Kbuild Makefile + Kconfig 修复 + ioctl_cfg80211.c wdev wrapper 在里面)。
 - 还原了被 `make O=.` 污染成 7 行 wrapper 的内核顶层 `Makefile`(`git checkout -- Makefile`)。

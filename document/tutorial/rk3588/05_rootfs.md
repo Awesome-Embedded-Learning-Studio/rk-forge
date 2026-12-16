@@ -10,7 +10,7 @@ rk-forge 里铺了两条根文件系统路线，它们各教各的东西，下�
 
 RK3588 这块板瞄准的是 GNOME 桌面加一票主线外设，这个体量再拿 buildroot 手凑就不现实了。GNOME 这一套其实是几百个互相咬合的包，mesa 的用户态、D-Bus、AccountsService、network-manager 这些都得伺候到，任何一个版本的包咬合不上，咱们就得花半天排查。所以改走 Ubuntu 的 apt 生态，这些咬合关系让发行版替咱们维护，咱们的精力可以全花在板级和打包上。两边是分工：buildroot 那边的路线教的是搭根文件系统的骨架，这一章教的是把一块现代发行版的根文件系统造出来，还得把它正确地塞进 Rockchip 的烧写格式。
 
-其实两条路线共用同一套 stage/pack 框架，`src/forge/stage.py` 里开出了 `buildroot`、`openwrt`、`ubuntu` 三个 profile。板级的 `board.yaml` 里还留着一行 `rk3588_topeet_defconfig`，注释说它是留给未来的 buildroot profile，在 `--rootfs=ubuntu` 下是用不到它的。但是门没关死，本章只是不走它而已。咱们收成一张对照表：
+其实两条路线共用同一套 stage/pack 框架，`src/forge/rootfs/stage.py` 里开出了 `buildroot`、`openwrt`、`ubuntu` 三个 profile。板级的 `board.yaml` 里还留着一行 `rk3588_topeet_defconfig`，注释说它是留给未来的 buildroot profile，在 `--rootfs=ubuntu` 下是用不到它的。但是门没关死，本章只是不走它而已。咱们收成一张对照表：
 
 | | RK3506B 板：buildroot | 本板：Ubuntu |
 |---|---|---|
@@ -71,7 +71,7 @@ qemu 的翻译有多慢，装过 ubuntu-desktop 的咱们都知道。这里有�
 - `sources.list` 写 `trusted=yes`。qemu 下 keyboxd（gpg key 守护进程）的 IPC 举止异常，合法密钥也验签失败。构建期的源是清华镜像加 ports.ubuntu.com 兜底，都是可信镜像，构建时跳过 GPG 验签，省掉一类纯属仿真副作用的失败。
 - 删掉 `/etc/apt/apt.conf.d/70debconf`（关掉 preconfigure）。qemu 下 apt-extracttemplates 要提前把每个包的 debconf 配置脚本跑一遍，几十分钟的纯开销，而全程 `DEBIAN_FRONTEND=noninteractive`，这些脚本跑了也白跑。删掉之后包在解包阶段直接配置。
 
-apt 源本身配的是清华 tuna 镜像主源、`ports.ubuntu.com` 官方源兜底，两边各配的是 `main/restricted/universe/multiverse` 四个组件和 `-updates/-security` 两个跟进源，咱们把完整的 sources.list 放在构建器 `ubuntu_rootfs.py` 里。
+apt 源本身配的是清华 tuna 镜像主源、`ports.ubuntu.com` 官方源兜底，两边各配的是 `main/restricted/universe/multiverse` 四个组件和 `-updates/-security` 两个跟进源，咱们把完整的 sources.list 放在构建器 [ubuntu.py](../../../src/forge/rootfs/ubuntu.py) 里。
 
 装什么包不在脚本里硬编码，说了算的是板目录下的 `ubuntu/packages.list` 清单。这个文件是块活的教学材料，下面讲 GNOME 的时候咱们还会回来细读。
 

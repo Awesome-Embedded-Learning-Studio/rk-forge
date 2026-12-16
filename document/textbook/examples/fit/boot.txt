@@ -1,0 +1,516 @@
+FIT description: Kernel Image image with one or more FDT blobs
+Created:         Wed Dec 16 17:17:26 2026
+ Image 0 (kernel-1)
+  Description:
+  Created:      Wed Dec 16 17:17:26 2026
+  Type:         Kernel Image
+  Compression:  uncompressed
+  Data Size:    4638728 Bytes = 4530.01 KiB = 4.42 MiB
+  Architecture: AArch64
+  OS:           Linux
+  Load Address: 0x02000000
+  Entry Point:  0x02000000
+  Hash algo:    crc32
+  Hash value:   c8b0f0c5
+ Image 1 (fdt-1)
+  Description:  lite
+  Created:      Wed Dec 16 17:17:26 2026
+  Type:         Flat Device Tree
+  Compression:  uncompressed
+  Data Size:    2599 Bytes = 2.54 KiB = 0.00 MiB
+  Architecture: AArch64
+  Hash algo:    crc32
+  Hash value:   09be6f8c
+ Image 2 (ramdisk-1)
+  Description:  unavailable
+  Created:      Wed Dec 16 17:17:26 2026
+  Type:         RAMDisk Image
+  Compression:  uncompressed
+  Data Size:    899981 Bytes = 878.89 KiB = 0.86 MiB
+  Architecture: AArch64
+  OS:           Linux
+  Load Address: unavailable
+  Entry Point:  unavailable
+  Hash algo:    crc32
+  Hash value:   72c9c318
+ Default Configuration: 'conf-1'
+ Configuration 0 (conf-1)
+  Description:  lite
+  Kernel:       kernel-1
+  Init Ramdisk: ramdisk-1
+  FDT:          fdt-1
+  Loadables:    kernel-1
+
+
+U-Boot 2026.10-00001-ge1aec85128cf (Dec 16 2026 - 17:05:44 +0800)
+
+Model: Rockchip RK3568 EVB1 DDR4 V10 Board
+SoC:   RK0000
+DRAM:  1 GiB (total 1022 MiB)
+rk3568_clk_set_rate gpll=0
+Core:  606 devices, 27 uclasses, devicetree: separate
+MMC:   rk3568_clk_set_rate gpll=0
+rk3568_clk_set_rate gpll=0
+rk3568_clk_set_rate gpll=0
+mmc@fe310000 - probe failed: -2
+mmc@fe2b0000: 1rk3568_clk_set_rate gpll=0
+
+Loading Environment from nowhere...Loading Environment from nowhere... OK
+In:    serial@fe660000
+Out:   serial@fe660000
+Err:   serial@fe660000
+Model: Rockchip RK3568 EVB1 DDR4 V10 Board
+SoC:   RK0000
+rk3568_pmuclk_set_rate ppll=0
+rk3568_clk_set_rate gpll=0
+rockchip_dnl_key_pressed: adc_channel_single_shot fail!
+Net:   rk3568_clk_set_rate gpll=0
+rk3568_clk_set_rate gpll=0
+No ethernet found.
+
+Hit any key to stop autoboot: 2Hit any key to stop autoboot: 0
+=> version
+U-Boot 2026.10-00001-ge1aec85128cf (Dec 16 2026 - 17:05:44 +0800)
+
+aarch64-linux-gnu-gcc (GCC) 16.2.0
+GNU ld (GNU Binutils) 2.47
+=> setenv bootargs console=ttyS2,115200 earlycon rdinit=/init panic=-1
+=> bootm 0x20000000
+## Loading kernel (any) from FIT Image at 20000000 ...
+   Using 'conf-1' configuration
+   Verifying Hash Integrity ... OK
+   Trying 'kernel-1' kernel subimage
+     Description:
+     Type:         Kernel Image
+     Compression:  uncompressed
+     Data Start:   0x2000017c
+     Data Size:    4638728 Bytes = 4.4 MiB
+     Architecture: AArch64
+     OS:           Linux
+     Load Address: 0x02000000
+     Entry Point:  0x02000000
+     Hash algo:    crc32
+     Hash value:   c8b0f0c5
+   Verifying Hash Integrity ... crc32+ OK
+## Loading ramdisk (any) from FIT Image at 20000000 ...
+   Using 'conf-1' configuration
+   Verifying Hash Integrity ... OK
+   Trying 'ramdisk-1' ramdisk subimage
+     Description:  unavailable
+     Type:         RAMDisk Image
+     Compression:  uncompressed
+     Data Start:   0x2046d4dc
+     Data Size:    899981 Bytes = 878.9 KiB
+     Architecture: AArch64
+     OS:           Linux
+     Load Address: unavailable
+     Entry Point:  unavailable
+     Hash algo:    crc32
+     Hash value:   72c9c318
+   Verifying Hash Integrity ... crc32+ OK
+## Loading fdt (any) from FIT Image at 20000000 ...
+   Using 'conf-1' configuration
+   Verifying Hash Integrity ... OK
+   Trying 'fdt-1' fdt subimage
+     Description:  lite
+     Type:         Flat Device Tree
+     Compression:  uncompressed
+     Data Start:   0x2046c9e8
+     Data Size:    2599 Bytes = 2.5 KiB
+     Architecture: AArch64
+     Hash algo:    crc32
+     Hash value:   09be6f8c
+   Verifying Hash Integrity ... crc32+ OK
+   Booting using the fdt blob at 0x2046c9e8
+Working FDT set to 2046c9e8
+## Loading loadables (any) from FIT Image at 20000000 ...
+   Trying 'kernel-1' loadables subimage
+     Description:
+     Type:         Kernel Image
+     Compression:  uncompressed
+     Data Start:   0x2000017c
+     Data Size:    4638728 Bytes = 4.4 MiB
+     Architecture: AArch64
+     OS:           Linux
+     Load Address: 0x02000000
+     Entry Point:  0x02000000
+     Hash algo:    crc32
+     Hash value:   c8b0f0c5
+   Verifying Hash Integrity ... crc32+ OK
+   Loading loadables from 0x2000017c to 0x02000000
+   Loading Kernel Image to 2000000
+   Loading Ramdisk to 3ce22000, end 3cefdb8d ... OK
+   Loading Device Tree to 000000003ce1e000, end 000000003ce21a26 ... OK
+Working FDT set to 3ce1e000
+
+Starting kernel ...
+
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x412fd050]
+[    0.000000] Linux version 7.1.0 (charliechen@GUANHAOCHE-NB9R) (aarch64-linux-gnu-gcc (GCC) 16.2.0, GNU ld (GNU Binutils) 2.47) #1 SMP PREEMPT Wed Dec 16 17:03:20 CST 2026
+[    0.000000] Machine model: rockchip,rk3568-lite
+[    0.000000] earlycon: uart0 at MMIO32 0x00000000fe660000 (options '115200n8')
+[    0.000000] printk: legacy bootconsole [uart0] enabled
+[    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000000000200000-0x000000003fffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000000200000-0x000000003fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000000200000-0x000000003fffffff]
+[    0.000000] On node 0, zone Normal: 512 pages in unavailable ranges
+[    0.000000] percpu: Embedded 13 pages/cpu s24480 r0 d28768 u53248
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: detected: GICv3 CPU interface
+[    0.000000] CPU features: detected: Virtualization Host Extensions
+[    0.000000] CPU features: kernel page table isolation disabled by kernel configuration
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: console=ttyS2,115200 earlycon rdinit=/init panic=-1
+[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.000000] Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 0MB
+[    0.000000] software IO TLB: area num 4.
+[    0.000000] software IO TLB: mapped [mem 0x000000003eb00000-0x000000003ec00000] (1MB)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 261632
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-1, MinObjects=0, CPUs=4, Nodes=1
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=4.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GICv3: GIC: Using split EOI/Deactivate mode
+[    0.000000] GICv3: 256 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv3: GICv3 features: 16 PPIs
+[    0.000000] GICv3: GICD_CTLR.DS=1, SCR_EL3.FIQ=0
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x00000000fd460000
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] arch_timer: cp15 timer running at 24.00MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[    0.000051] sched_clock: 56 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+[    0.002755] Console: colour dummy device 80x25
+[    0.009320] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=96000)
+[    0.010411] pid_max: default: 32768 minimum: 301
+[    0.012789] Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.012980] Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.024048] VFS: Finished mounting rootfs on nullfs
+[    0.037488] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.052295] rcu: Hierarchical SRCU implementation.
+[    0.052509] rcu: 	Max phase no-delay instances is 1000.
+[    0.058960] smp: Bringing up secondary CPUs ...
+[    0.062982] Detected VIPT I-cache on CPU1
+[    0.063832] GICv3: CPU1: found redistributor 100 region 0:0x00000000fd480000
+[    0.064089] CPU1: Booted secondary processor 0x0000000100 [0x412fd050]
+[    0.068245] Detected VIPT I-cache on CPU2
+[    0.068408] GICv3: CPU2: found redistributor 200 region 0:0x00000000fd4a0000
+[    0.068544] CPU2: Booted secondary processor 0x0000000200 [0x412fd050]
+[    0.070526] Detected VIPT I-cache on CPU3
+[    0.070693] GICv3: CPU3: found redistributor 300 region 0:0x00000000fd4c0000
+[    0.070809] CPU3: Booted secondary processor 0x0000000300 [0x412fd050]
+[    0.071441] smp: Brought up 1 node, 4 CPUs
+[    0.072689] SMP: Total of 4 processors activated.
+[    0.072825] CPU: All CPU(s) started at EL2
+[    0.072967] CPU features: detected: 32-bit EL0 Support
+[    0.073105] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.073257] CPU features: detected: CRC32 instructions
+[    0.073395] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.073532] CPU features: detected: LSE atomic instructions
+[    0.073644] CPU features: detected: Privileged Access Never
+[    0.073757] CPU features: detected: XNX
+[    0.073887] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.080066] alternatives: applying system-wide alternatives
+[    0.089231] CPU features: detected: ICV_DIR_EL1 trapping
+[    0.123489] Memory: 1017416K/1046528K available (2112K kernel code, 754K rwdata, 716K rodata, 832K init, 363K bss, 27188K reserved, 0K cma-reserved)
+[    0.138273] devtmpfs: initialized
+[    0.153162] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.154222] posixtimers hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.154786] futex hash table entries: 1024 (65536 bytes on 1 NUMA nodes, total 64 KiB, linear).
+[    0.160465] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+[    0.164863] ASID allocator initialised with 65536 entries
+[    0.181878] clocksource: Switched to clocksource arch_sys_counter
+[    0.237283] Unpacking initramfs...
+[    0.250754] workingset: timestamp_bits=62 (anon: 58) max_order=18 bucket_order=0 (anon: 0)
+[    0.287497] Freeing initrd memory: 876K
+[    0.506741] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[    0.526365] printk: legacy console [ttyS2] disabled
+[    0.532274] fe660000.serial: ttyS2 at MMIO 0xfe660000 (irq = 14, base_baud = 1500000) is a 16550A
+[    0.536060] printk: legacy console [ttyS2] enabled
+[    0.536060] printk: legacy console [ttyS2] enabled
+[    0.536522] printk: legacy bootconsole [uart0] disabled
+[    0.536522] printk: legacy bootconsole [uart0] disabled
+[    0.560216] clk: Disabling unused clocks
+[    0.568067] dw-apb-uart fe660000.serial: forbid DMA for kernel console
+[    0.598078] Freeing unused kernel memory: 832K
+[    0.613152] Run /init as init process
+rk-forge uptime v1 读到：0.66 1.84
+0 时 0 分 0 秒
+uptime exited successfully
+collector: signal 9, restarting once
+stats received=1 logged=1 sent=0 resent=0 dropped=0 errors=0 file_errors=0
+collector: new sample after restart, clean stop
+[    1.403826] reboot: Power down
+FIT description: Kernel Image image with one or more FDT blobs
+Created:         Wed Dec 16 17:17:30 2026
+ Image 0 (kernel-1)
+  Description:
+  Created:      Wed Dec 16 17:17:30 2026
+  Type:         Kernel Image
+  Compression:  uncompressed
+  Data Size:    4638728 Bytes = 4530.01 KiB = 4.42 MiB
+  Architecture: AArch64
+  OS:           Linux
+  Load Address: 0x02000000
+  Entry Point:  0x02000000
+  Hash algo:    crc32
+  Hash value:   c8b0f0c5
+ Image 1 (fdt-1)
+  Description:  lite
+  Created:      Wed Dec 16 17:17:30 2026
+  Type:         Flat Device Tree
+  Compression:  uncompressed
+  Data Size:    2599 Bytes = 2.54 KiB = 0.00 MiB
+  Architecture: AArch64
+  Hash algo:    crc32
+  Hash value:   09be6f8c
+ Image 2 (ramdisk-1)
+  Description:  unavailable
+  Created:      Wed Dec 16 17:17:30 2026
+  Type:         RAMDisk Image
+  Compression:  uncompressed
+  Data Size:    899981 Bytes = 878.89 KiB = 0.86 MiB
+  Architecture: AArch64
+  OS:           Linux
+  Load Address: unavailable
+  Entry Point:  unavailable
+  Hash algo:    crc32
+  Hash value:   496f84f5
+ Default Configuration: 'conf-1'
+ Configuration 0 (conf-1)
+  Description:  lite
+  Kernel:       kernel-1
+  Init Ramdisk: ramdisk-1
+  FDT:          fdt-1
+  Loadables:    kernel-1
+
+
+U-Boot 2026.10-00001-ge1aec85128cf (Dec 16 2026 - 17:05:44 +0800)
+
+Model: Rockchip RK3568 EVB1 DDR4 V10 Board
+SoC:   RK0000
+DRAM:  1 GiB (total 1022 MiB)
+rk3568_clk_set_rate gpll=0
+Core:  606 devices, 27 uclasses, devicetree: separate
+MMC:   rk3568_clk_set_rate gpll=0
+rk3568_clk_set_rate gpll=0
+rk3568_clk_set_rate gpll=0
+mmc@fe310000 - probe failed: -2
+mmc@fe2b0000: 1rk3568_clk_set_rate gpll=0
+
+Loading Environment from nowhere...Loading Environment from nowhere... OK
+In:    serial@fe660000
+Out:   serial@fe660000
+Err:   serial@fe660000
+Model: Rockchip RK3568 EVB1 DDR4 V10 Board
+SoC:   RK0000
+rk3568_pmuclk_set_rate ppll=0
+rk3568_clk_set_rate gpll=0
+rockchip_dnl_key_pressed: adc_channel_single_shot fail!
+Net:   rk3568_clk_set_rate gpll=0
+rk3568_clk_set_rate gpll=0
+No ethernet found.
+
+Hit any key to stop autoboot: 2Hit any key to stop autoboot: 0
+=> version
+U-Boot 2026.10-00001-ge1aec85128cf (Dec 16 2026 - 17:05:44 +0800)
+
+aarch64-linux-gnu-gcc (GCC) 16.2.0
+GNU ld (GNU Binutils) 2.47
+=> setenv bootargs console=ttyS2,115200 earlycon rdinit=/init panic=-1
+=> bootm 0x20000000
+## Loading kernel (any) from FIT Image at 20000000 ...
+   Using 'conf-1' configuration
+   Verifying Hash Integrity ... OK
+   Trying 'kernel-1' kernel subimage
+     Description:
+     Type:         Kernel Image
+     Compression:  uncompressed
+     Data Start:   0x2000017c
+     Data Size:    4638728 Bytes = 4.4 MiB
+     Architecture: AArch64
+     OS:           Linux
+     Load Address: 0x02000000
+     Entry Point:  0x02000000
+     Hash algo:    crc32
+     Hash value:   c8b0f0c5
+   Verifying Hash Integrity ... crc32+ OK
+## Loading ramdisk (any) from FIT Image at 20000000 ...
+   Using 'conf-1' configuration
+   Verifying Hash Integrity ... OK
+   Trying 'ramdisk-1' ramdisk subimage
+     Description:  unavailable
+     Type:         RAMDisk Image
+     Compression:  uncompressed
+     Data Start:   0x2046d4dc
+     Data Size:    899981 Bytes = 878.9 KiB
+     Architecture: AArch64
+     OS:           Linux
+     Load Address: unavailable
+     Entry Point:  unavailable
+     Hash algo:    crc32
+     Hash value:   496f84f5
+   Verifying Hash Integrity ... crc32+ OK
+## Loading fdt (any) from FIT Image at 20000000 ...
+   Using 'conf-1' configuration
+   Verifying Hash Integrity ... OK
+   Trying 'fdt-1' fdt subimage
+     Description:  lite
+     Type:         Flat Device Tree
+     Compression:  uncompressed
+     Data Start:   0x2046c9e8
+     Data Size:    2599 Bytes = 2.5 KiB
+     Architecture: AArch64
+     Hash algo:    crc32
+     Hash value:   09be6f8c
+   Verifying Hash Integrity ... crc32+ OK
+   Booting using the fdt blob at 0x2046c9e8
+Working FDT set to 2046c9e8
+## Loading loadables (any) from FIT Image at 20000000 ...
+   Trying 'kernel-1' loadables subimage
+     Description:
+     Type:         Kernel Image
+     Compression:  uncompressed
+     Data Start:   0x2000017c
+     Data Size:    4638728 Bytes = 4.4 MiB
+     Architecture: AArch64
+     OS:           Linux
+     Load Address: 0x02000000
+     Entry Point:  0x02000000
+     Hash algo:    crc32
+     Hash value:   c8b0f0c5
+   Verifying Hash Integrity ... crc32+ OK
+   Loading loadables from 0x2000017c to 0x02000000
+   Loading Kernel Image to 2000000
+   Loading Ramdisk to 3ce22000, end 3cefdb8d ... OK
+   Loading Device Tree to 000000003ce1e000, end 000000003ce21a26 ... OK
+Working FDT set to 3ce1e000
+
+Starting kernel ...
+
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x412fd050]
+[    0.000000] Linux version 7.1.0 (charliechen@GUANHAOCHE-NB9R) (aarch64-linux-gnu-gcc (GCC) 16.2.0, GNU ld (GNU Binutils) 2.47) #1 SMP PREEMPT Wed Dec 16 17:03:20 CST 2026
+[    0.000000] Machine model: rockchip,rk3568-lite
+[    0.000000] earlycon: uart0 at MMIO32 0x00000000fe660000 (options '115200n8')
+[    0.000000] printk: legacy bootconsole [uart0] enabled
+[    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000000000200000-0x000000003fffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000000200000-0x000000003fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000000200000-0x000000003fffffff]
+[    0.000000] On node 0, zone Normal: 512 pages in unavailable ranges
+[    0.000000] percpu: Embedded 13 pages/cpu s24480 r0 d28768 u53248
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: detected: GICv3 CPU interface
+[    0.000000] CPU features: detected: Virtualization Host Extensions
+[    0.000000] CPU features: kernel page table isolation disabled by kernel configuration
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: console=ttyS2,115200 earlycon rdinit=/init panic=-1
+[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.000000] Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 0MB
+[    0.000000] software IO TLB: area num 4.
+[    0.000000] software IO TLB: mapped [mem 0x000000003eb00000-0x000000003ec00000] (1MB)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 261632
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-1, MinObjects=0, CPUs=4, Nodes=1
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=4.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GICv3: GIC: Using split EOI/Deactivate mode
+[    0.000000] GICv3: 256 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv3: GICv3 features: 16 PPIs
+[    0.000000] GICv3: GICD_CTLR.DS=1, SCR_EL3.FIQ=0
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x00000000fd460000
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] arch_timer: cp15 timer running at 24.00MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[    0.000086] sched_clock: 56 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+[    0.006595] Console: colour dummy device 80x25
+[    0.010213] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=96000)
+[    0.010575] pid_max: default: 32768 minimum: 301
+[    0.013198] Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.013411] Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.024482] VFS: Finished mounting rootfs on nullfs
+[    0.040125] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.054687] rcu: Hierarchical SRCU implementation.
+[    0.054903] rcu: 	Max phase no-delay instances is 1000.
+[    0.061972] smp: Bringing up secondary CPUs ...
+[    0.065841] Detected VIPT I-cache on CPU1
+[    0.066810] GICv3: CPU1: found redistributor 100 region 0:0x00000000fd480000
+[    0.067048] CPU1: Booted secondary processor 0x0000000100 [0x412fd050]
+[    0.071806] Detected VIPT I-cache on CPU2
+[    0.072014] GICv3: CPU2: found redistributor 200 region 0:0x00000000fd4a0000
+[    0.072153] CPU2: Booted secondary processor 0x0000000200 [0x412fd050]
+[    0.074522] Detected VIPT I-cache on CPU3
+[    0.074743] GICv3: CPU3: found redistributor 300 region 0:0x00000000fd4c0000
+[    0.074877] CPU3: Booted secondary processor 0x0000000300 [0x412fd050]
+[    0.075709] smp: Brought up 1 node, 4 CPUs
+[    0.077098] SMP: Total of 4 processors activated.
+[    0.077220] CPU: All CPU(s) started at EL2
+[    0.077358] CPU features: detected: 32-bit EL0 Support
+[    0.077520] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.077668] CPU features: detected: CRC32 instructions
+[    0.077872] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.078012] CPU features: detected: LSE atomic instructions
+[    0.078146] CPU features: detected: Privileged Access Never
+[    0.078259] CPU features: detected: XNX
+[    0.078404] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.084248] alternatives: applying system-wide alternatives
+[    0.094263] CPU features: detected: ICV_DIR_EL1 trapping
+[    0.133782] Memory: 1016676K/1046528K available (2112K kernel code, 754K rwdata, 716K rodata, 832K init, 363K bss, 27188K reserved, 0K cma-reserved)
+[    0.149267] devtmpfs: initialized
+[    0.164944] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.166626] posixtimers hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.167085] futex hash table entries: 1024 (65536 bytes on 1 NUMA nodes, total 64 KiB, linear).
+[    0.171919] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+[    0.177137] ASID allocator initialised with 65536 entries
+[    0.193377] clocksource: Switched to clocksource arch_sys_counter
+[    0.249942] Unpacking initramfs...
+[    0.252758] workingset: timestamp_bits=62 (anon: 58) max_order=18 bucket_order=0 (anon: 0)
+[    0.300605] Freeing initrd memory: 876K
+[    0.495075] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[    0.515179] printk: legacy console [ttyS2] disabled
+[    0.519754] fe660000.serial: ttyS2 at MMIO 0xfe660000 (irq = 14, base_baud = 1500000) is a 16550A
+[    0.523945] printk: legacy console [ttyS2] enabled
+[    0.523945] printk: legacy console [ttyS2] enabled
+[    0.524446] printk: legacy bootconsole [uart0] disabled
+[    0.524446] printk: legacy bootconsole [uart0] disabled
+[    0.547330] clk: Disabling unused clocks
+[    0.554859] dw-apb-uart fe660000.serial: forbid DMA for kernel console
+[    0.587179] Freeing unused kernel memory: 832K
+[    0.602496] Run /init as init process
+rk-forge uptime v2 读到：0.65 1.82
+0 时 0 分 0 秒
+uptime exited successfully
+collector: signal 9, restarting once
+stats received=1 logged=1 sent=0 resent=0 dropped=0 errors=0 file_errors=0
+collector: new sample after restart, clean stop
+[    1.398767] reboot: Power down

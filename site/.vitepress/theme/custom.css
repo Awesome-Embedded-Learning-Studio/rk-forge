@@ -906,8 +906,8 @@ body {
 }
 
 .VPHome .VPHero {
-  padding-top: 84px !important;
-  padding-bottom: 62px !important;
+  padding-top: calc(var(--vp-nav-height) + 50px) !important;
+  padding-bottom: 48px !important;
 }
 
 .VPHome .VPHero::before {
@@ -916,37 +916,49 @@ body {
 
 .VPHero .container {
   max-width: 1180px !important;
+  align-items: center;
 }
 
 .VPHero .main {
-  max-width: 510px !important;
+  max-width: 42% !important;
+}
+
+.VPHero .image.image {
+  width: 100%;
+  max-width: 700px;
+}
+
+.VPHero .image .image-container {
+  width: 100% !important;
+  transform: none;
 }
 
 .VPHero .name.clip {
-  display: inline-block;
-  margin-bottom: 22px;
-  color: var(--vp-c-brand-1);
+  color: var(--vp-c-text-1);
   background: none;
   -webkit-text-fill-color: currentColor;
-  font-family: var(--vp-font-family-mono);
-  font-size: 11px;
+  font-family: var(--vp-font-family);
+  font-size: clamp(64px, 6.4vw, 88px);
   font-weight: 800;
-  line-height: 1.4;
-  letter-spacing: 0.14em;
+  line-height: 1.1;
+  letter-spacing: -.055em;
 }
 
+.VPHero .name.clip span { color: var(--vp-c-brand-1); }
+
 .VPHero .text {
-  max-width: 500px;
+  max-width: 100%;
+  padding-top: 14px;
   color: var(--vp-c-text-1) !important;
-  font-size: clamp(38px, 4.4vw, 62px) !important;
+  font-size: clamp(26px, 2.54vw, 36px) !important;
   font-weight: 680 !important;
   line-height: 1.06 !important;
-  letter-spacing: -0.065em !important;
+  letter-spacing: -0.035em !important;
 }
 
 .VPHero .tagline {
   max-width: 455px;
-  margin-top: 26px !important;
+  margin-top: 4px !important;
   font-size: 15px !important;
   line-height: 1.85 !important;
 }
@@ -1001,7 +1013,7 @@ body {
 
 @media (min-width: 960px) {
   .VPHero .image {
-    padding-left: 62px;
+    padding-left: 28px;
   }
 }
 
@@ -1018,7 +1030,7 @@ body {
 }
 
 .VPHomeFeatures .container::before {
-  content: 'CAPABILITIES / 01—08';
+  content: '课程导览  /  COURSE INDEX';
   display: block;
   margin-bottom: 18px;
   color: var(--vp-c-text-3);
@@ -1112,19 +1124,22 @@ body {
 }
 
 @media (max-width: 959px) {
-  .VPHome .VPHero { padding-top: 62px !important; }
+  .VPHome .VPHero { padding-top: calc(var(--vp-nav-height) + 30px) !important; }
   .VPHero .main { max-width: 620px !important; }
-  .VPHero .image { margin-top: 52px !important; }
+  .VPHero .image { margin-top: 30px !important; }
   .VPFeatures .item:nth-child(3n) .VPFeature { border-right: 1px solid var(--vp-c-divider) !important; }
   .VPFeatures .item:nth-child(2n) .VPFeature { border-right: 0 !important; }
 }
 
 @media (max-width: 639px) {
-  .VPHome .VPHero { padding-top: 44px !important; padding-bottom: 44px !important; }
-  .VPHero .text { font-size: 39px !important; }
-  .VPHero .tagline { font-size: 14px !important; }
+  .VPHome .VPHero { padding: calc(var(--vp-nav-height) + 22px) 14px 32px !important; }
+  .VPHero .name.clip { font-size: 46px; }
+  .VPHero .text { font-size: clamp(20px, 5.8vw, 26px) !important; padding-top: 10px; }
+  .VPHero .tagline { font-size: 13px !important; line-height: 1.65 !important; }
   .VPHero .actions.actions { align-items: stretch; }
-  .VPHero .actions .action:first-child { flex-basis: 100%; }
+  .VPHero .actions.actions { gap: 6px; padding-top: 14px; }
+  .VPHero .actions .VPButton { min-height: 36px; line-height: 36px; padding: 0 10px; }
+  .VPHero .image { margin-top: 22px !important; }
   .VPHero .actions .action:first-child .VPButton { width: 100%; }
   .VPHomeFeatures { padding: 0 16px; }
   .VPFeatures .item .VPFeature { min-height: 0; border-right: 0 !important; }

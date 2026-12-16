@@ -161,7 +161,8 @@ onUnmounted(() => {
             </div>
           </div>
           <div class="row progress">
-            <a :href="withBase('/todo/001-textbook-outline')">新教材总纲</a>
+            <a :href="withBase('/todo/001-textbook-outline')">教材总纲</a>
+            <a :href="withBase('/todo/boards')">板卡课纲</a>
             <a :href="withBase('/todo/rk-forge-教程目录')">全书编写进度 {{ written }} / {{ tasks.length }} 小节</a>
           </div>
           <p v-if="!visible.length" class="empty">

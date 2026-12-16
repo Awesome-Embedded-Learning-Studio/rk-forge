@@ -17,9 +17,9 @@ estimated_effort: epic
 
 ## Current Assets
 
-- [现有路线](../planning/rk3506b/index.md)已记录选板条件。保留 [SD 卡手动引导](../tutorial/sd-boot/01_sd1_manual.md)、[自动启动](../tutorial/sd-boot/02_sd2_autoboot.md)和 [OpenWrt 移植](../tutorial/openwrt/00_openwrt.md)的板级细节。
-- [闪存写入故障](../tutorial/rootfs/03_ubifs_loader_weakwrite.md)和[两次重启后的读回记录](../logs/boot-sdl-202606162254.txt)适合对照。重启记录只能说明当时的测试结果，冷启动和断电后的数据保留要另测。
-- [外设原课](../tutorial/peripherals/index.md)和[主线适配对照](../sdk-diff.md)记录了网口、串口、存储、无线模块和数字音频的验证范围。
+- [现有路线](rk3506b/index.md)已记录选板条件。保留 [SD 卡手动引导](../tutorial/sd-boot/01_sd1_manual.md)、[自动启动](../tutorial/sd-boot/02_sd2_autoboot.md)和 [OpenWrt 移植](../tutorial/openwrt/00_openwrt.md)的板级细节。
+- [闪存写入故障](../tutorial/rootfs/03_ubifs_loader_weakwrite.md)和[两次重启后的读回记录](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/boot-sdl-202606162254.txt)适合对照。重启记录只能说明当时的测试结果，冷启动和断电后的数据保留要另测。
+- 对照[外设原课](../tutorial/peripherals/index.md)和[实验日志](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/README.md)，核实网口、串口、存储、无线模块和数字音频分别测到了哪一步。
 
 ## Gaps
 

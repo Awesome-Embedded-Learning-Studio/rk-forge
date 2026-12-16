@@ -1,5 +1,5 @@
 ---
-title: 新教材目录
+title: 教材编写计划
 description: 按开发板、外设和所需器材浏览 rk-forge 新教材，查看编写进度与实验计划。
 pageClass: course-catalog-page
 sidebar: false

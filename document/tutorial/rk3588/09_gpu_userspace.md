@@ -241,7 +241,7 @@ screendump：98.67% 非黑，主色 00a0ff
 
 ```sh
 GPUDBG=1 FSQUAD=1 FSQUAD_SOLIDBLUE=1 GDM=1 \
-  setsid nohup python3 sim/resboot.py 7200 > sim/logs/resboot.out 2>&1 &
+  setsid nohup python3 src/sim/resboot.py 7200 > src/sim/logs/resboot.out 2>&1 &
 ```
 
 随后的几个终段，咱们把成果推向了全屏：bf=2 线性目标改成逐块直写，1920×1080 的下采样全光栅跑通，双缓冲的翻页与合成落点精确一致，空 layer 回退把背景带进了合成。screendump 一度打出了 100.00% 的非黑、主色 d0032b 的全屏，机器存活了 7 分钟。三张证据 PPM（visible-desktop、real-desktop、fullscreen-desktop）入了库，其中真图版是 4.71% 非黑的瞬态，独立色数十种且全部与缓冲里的真壁纸色同源。
@@ -324,11 +324,11 @@ p90 与 p50 是分位数的口径，背景域九成的块差要落在 20 以内�
 
 ```sh
 # 全屏对照（每 boot 必跑）
-python3 sim/verify_screen.py sim/logs/X.ppm --ref .../warty-final-ubuntu.png
+python3 src/sim/verify_screen.py src/sim/logs/X.ppm --ref .../warty-final-ubuntu.png
 # staging 的 1:1 条带对照
-python3 sim/verify_screen.py sim/logs/strips.ppm --ref .../warty-final-ubuntu.png --strips
+python3 src/sim/verify_screen.py src/sim/logs/strips.ppm --ref .../warty-final-ubuntu.png --strips
 # 原始字节 dump 的离线分类
-python3 sim/verify_screen.py sim/logs/face.bin --classify
+python3 src/sim/verify_screen.py src/sim/logs/face.bin --classify
 ```
 
 咱们把工具文档字符串里的一句原文引出来：“判定只看数字，MCP/人眼仅复核热图。”
@@ -362,7 +362,7 @@ python3 sim/verify_screen.py sim/logs/face.bin --classify
 | 线性布局后 | 1.3 | 9.5 | 壁纸成形，底部黑条加绿斑 |
 | 补半尾 tile 后 | 1.3 | 9.5 | 完整壁纸，用户确认 |
 
-终局证据收在 sim/logs 的 m2n-warty-pass.ppm，另有 11 张过程证据 PPM 留了档。smoke_monitor.py 以每 2 分钟一轮的节拍自动截屏判决，做的是稳定性冒烟。用户把战役的终点给你定谳为可点亮，而且真的达成了。SDL 弹窗的交互没有做成（libEGL 的 DRI3 告警，加上 DISPLAY/WSLg 窗口变量缺失的嫌疑），列为不再追的余项。输入侧的日用品倒都是就位的：起机脚本会提前关掉 HMP 的 gt911 鼠标桥，virtio 的 tablet 与键盘也接着。收官清理也做了：sim/logs 从 986MB 清到了 22MB，13 个退役取证脚本移进了 sim/attic/，rk3568 的仿真线在含全部改动的二进制上回归 3+2 全过，3 是 linux 冒烟的三项，2 是 rootfs 检查的两项，证明了对 rk3568 线的零干扰。
+终局证据收在 src/sim/logs 的 m2n-warty-pass.ppm，另有 11 张过程证据 PPM 留了档。smoke_monitor.py 以每 2 分钟一轮的节拍自动截屏判决，做的是稳定性冒烟。用户把战役的终点给你定谳为可点亮，而且真的达成了。SDL 弹窗的交互没有做成（libEGL 的 DRI3 告警，加上 DISPLAY/WSLg 窗口变量缺失的嫌疑），列为不再追的余项。输入侧的日用品倒都是就位的：起机脚本会提前关掉 HMP 的 gt911 鼠标桥，virtio 的 tablet 与键盘也接着。收官清理也做了：src/sim/logs 从 986MB 清到了 22MB，13 个退役取证脚本移进了 src/sim/attic/，rk3568 的仿真线在含全部改动的二进制上回归 3+2 全过，3 是 linux 冒烟的三项，2 是 rootfs 检查的两项，证明了对 rk3568 线的零干扰。
 
 想复现的读者，入口在 sim 目录的 README。机器的改动施在 third_party/qemu v11.1.0 上，构建一轮之后本章用的弹药就都在同一层目录里备齐了。本章的每一处数字都能回查到工程日志原文。
 
@@ -370,9 +370,9 @@ python3 sim/verify_screen.py sim/logs/face.bin --classify
 
 | 物件 | 去向 |
 |---|---|
-| 12 张证据 PPM（主打 m2n-warty-pass.ppm） | sim/logs/ 入库留档 |
-| verify_screen.py 与 smoke_monitor.py | sim/ 下常驻，判定与冒烟各管一摊 |
-| 13 个退役取证脚本 | sim/attic/，README 注明出处与现行面 |
+| 12 张证据 PPM（主打 m2n-warty-pass.ppm） | src/sim/logs/ 入库留档 |
+| verify_screen.py 与 smoke_monitor.py | src/sim/ 下常驻，判定与冒烟各管一摊 |
+| 13 个退役取证脚本 | src/sim/attic/，README 注明出处与现行面 |
 | rk3588-lite.c（6931 行） | qemu-sim-machines.patch，应用于 third_party/qemu v11.1.0 |
 
 ## 全卷收官：三条带走的方法论

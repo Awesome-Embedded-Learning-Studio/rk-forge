@@ -18,14 +18,14 @@ import sys
 from pathlib import Path
 
 SIM = Path(__file__).resolve().parent
-sys.path.insert(0, str(SIM.parents[2] / "sim"))
+sys.path.insert(0, str(SIM.parents[2] / "src" / "sim"))
 import engine
 
 ROOT = engine.ROOT
 BOARD = "rk3588-lite"
 IMAGE = ROOT / "third_party/src/rk3588-topeet/linux/arch/arm64/boot/Image"
 LINUX_INC = ROOT / "third_party/src/rk3588-topeet/linux/include"
-INITRD = ROOT / "sim/initramfs-busybox.cpio.gz"
+INITRD = ROOT / "src/sim/initramfs-busybox.cpio.gz"
 ROOTFS = ROOT / "out/rk3588-topeet/rootfs.ext4"
 # 真机与仿真共用同一个、未经 QEMU 修改的 DTB。仿真专用的 block/console/GPU
 # transport 通过 virtio_mmio.device= 内核参数枚举，不写进设备树。

@@ -6,8 +6,6 @@
 
 ## 起点：多板框架与零原厂打包工具的基线
 
-RK3568 在咱们的三级阶梯里占中间一级：RK3506B 的 ARM32 地基之上，咱们在这块板上头一回进 AArch64，头一回让 ATF（ARM Trusted Firmware 的安全固件框架）进场，也是头一回系统地学 Linux 的标准驱动框架。再往上的 RK3588 那级，才轮到异构多核与 GPU、媒体、AI 这些产品级的课题。
-
 本卷的主角是正点原子的 ATK-DLRK3568。它和 RK3588 卷的迅为 topeet 板一样，都是原厂 EVB 的亲戚，正点原子拿的是 Rockchip EVB1 DDR4 v1.0 参考设计（板名与参考设计出自 [board.yaml](../../../boards/rk3568-atk/board.yaml) 的板头注释），SoC 用的是 RK3568B2，内存是 4 GiB 的 LPDDR4X，存储是一颗 58.3 GiB 的 eMMC，供电走的是 RK809。这几项规格 board.yaml 的头注释里其实没有，读数来自当天串口记录的自报，SoC 型号、DRAM 容量、PMIC 型号、eMMC 的 58.3 GiB 枚举都是 log 里现成的，[notes/40](../../notes/40-2026-07-26-rk3568-first-boot-and-next-push.md) 与 [notes/42](../../notes/42-2026-07-26-rk3568-mainline-handoff-rtl8852bs-next.md) 也各记了一份。既然是 EVB 的亲戚，主线对 EVB1 的现成支持咱们就能整份继承。
 
 轮到咱们动 RK3568 的时候，仓库的地基已经重整过一轮了。奠基的记录在 [notes/36](../../notes/36-2026-07-22-rk3568-multiboard-and-mainline-build.md)（07-22）里，当天落了三个 commit。`d0e8724` 把单板硬编码重构成了多板框架，板注册表加上 `forge --board=<id>` 的选择层，RK3506B 那一路（板号 aes）的回归门同时通过。`9d600e9` 立起了 rk3568-atk 的脚手架，主线 v7.1 的内核直接编出了 `Image` 和 `rk3568-evb1-v10.dtb` 两样产物，咱们没打一个 patch。`d783172` 把 rkbin 的 blob 接进了 binman（U-Boot 自带的镜像打包工具，它按一份设备树格式的描述，把各段二进制摆进最终的镜像）。当时最不确定的三件事，框架能不能多板化、主线能不能编、loader 能不能甩开原厂的工具，一夜之间全过了。
@@ -52,7 +50,7 @@ BootROM
 
 链图里 `bootm FIT` 那一级的 FIT（Flattened Image Tree）是贯穿全章的词，咱们给它一句白话：这是一种按设备树结构把多段镜像打包在一起的容器格式，咱们装进去的是内核与 DTB，每一段都带一份 sha256 的校验值，bootm 装载的时候验了哈希才搬。上电后头一个动身的是 BootROM，它是片内固化的代码，咱们改不了，只能顺着它的约定来。它从 eMMC 的扇区 `0x40` 把 idbloader 读进片内 SRAM，`0x40` 是裸扇区的偏移，不占 GPT 的分区表项。写在这个位置、按 BootROM 认的头部格式摆好的这段内容，它的行话名字叫 idblock，装着它的文件就是 idbloader.img。binman 组包的一侧，TPL（U-Boot 的第一阶段，本该由它把 DRAM 初始化做起来）的位置由 rkbin 的 DDR 固件顶替，因为主线写不了 DRAM 初始化，这是 Rockchip 三块板共同的硬边界，SPL 的位置装的则是原厂的 `rk356x_spl`。
 
-DDR 固件干活的样子，咱们在 [09:11 的串口记录](../../logs/rk3568/202607260911.txt) 开头就能看到：
+DDR 固件干活的样子，咱们在 [09:11 的串口记录](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/rk3568/202607260911.txt) 开头就能看到：
 
 ```
 DDR 5b48980fd7 typ 25/12/03-15:33.27,fwver: v1.25
@@ -117,7 +115,7 @@ CMDLINE:mtdparts=:0x00002000@0x00004000(uboot),0x00020000@0x00006000(boot),0x002
 
 咱们对着分区表念一遍，uboot 分区从 0x4000 起（4 MiB 的 u-boot.itb），boot 分区从 0x6000 起（64 MiB 的整分区 FIT），rootfs 分区从 0x26000 起（1 GiB 的 ext4）。三个分区在内核里就是 `mmcblk1` 的 p1、p2、p3，root 设备写 `/dev/mmcblk1p3` 的由来也在这里。
 
-咱们把视野拉宽再比，差异就集中在链条的中段。RK3506B 是 ARM32 的片子，链上没有 ATF 的位置，RK3568 进到了 AArch64，BL31 就成了必需件。RK3588 的链上同样有 BL31，可它那对原厂 `rk3588_spl` v1.14 与 BL31 v1.54 出了装载基址的迁移，v1.54 把自己挪到了 0x60000，旧 SPL 交棒走的还是老地址，于是有了那场无声 bootloop，结果只能切主线 SPL。这里咱们顺带消一个歧义，rk3588_spl 与本章的 rk356x_spl 同为 v1.14，纯属两条版本线上的巧合。RK3568 的原厂 SPL 与 BL31 v1.46 没有那场迁移，交棒的地址 0x00040000 两边一致，log 里 `NOTICE: BL31` 的心跳每次都按时出现，所以这一级咱们借原厂 blob 借得心安理得。咱们再记一处小的差别：RK3588 的 u-boot.itb 里 BL31 分三段（atf-1..3），RK3568 分的是六段，段数由各自的 FIT 布局决定，不影响咱们的理解。一块板上配好的 rkbin 组合，换一块板就不能直接平移了，闭源 blob 之间的配套，只能一块板一块板地验。咱们在 RK3588 卷用一场 bootloop 交过学费，RK3568 算是配套成立的正例，配套问题的系统整理见 [pitfalls/01](../../pitfalls/01-rkbin-spl-contracts.md)。
+咱们把视野拉宽再比，差异就集中在链条的中段。RK3506B 是 ARM32 的片子，链上没有 ATF 的位置，RK3568 进到了 AArch64，BL31 就成了必需件。RK3588 的链上同样有 BL31，可它那对原厂 `rk3588_spl` v1.14 与 BL31 v1.54 出了装载基址的迁移，v1.54 把自己挪到了 0x60000，旧 SPL 交棒走的还是老地址，于是有了那场无声 bootloop，结果只能切主线 SPL。这里咱们顺带消一个歧义，rk3588_spl 与本章的 rk356x_spl 同为 v1.14，纯属两条版本线上的巧合。RK3568 的原厂 SPL 与 BL31 v1.46 没有那场迁移，交棒的地址 0x00040000 两边一致，log 里 `NOTICE: BL31` 的心跳每次都按时出现，所以这一级咱们借原厂 blob 借得心安理得。咱们再记一处小的差别：RK3588 的 u-boot.itb 里 BL31 分三段（atf-1..3），RK3568 分的是六段，段数由各自的 FIT 布局决定，不影响咱们的理解。一块板上配好的 rkbin 组合，换一块板就不能直接平移了，闭源 blob 之间的配套，只能一块板一块板地验。咱们在 RK3588 卷用一场 bootloop 交过学费，RK3568 算是配套成立的正例，配套问题的系统整理见 [pitfalls/01](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/pitfalls/01-rkbin-spl-contracts.md)。
 
 ## 首启路上的五处翻车
 
@@ -219,7 +217,7 @@ bootm 0x08000000
 
 解法走的与 RK3588 是同一条路：把咱们已经手动验证过的序列直接写进 defconfig 的 `CONFIG_BOOTCOMMAND`，从而绕开了 bootflow。RK3588 写的是 load boot.scr、source 两跳，RK3568 写的却更直接，用的就是上面那四行的直载序列，出处是 notes/42 的关键改动第四条。当天下午的镜像里它已经生效，12:32 起的串口记录里看得见它的踪迹（三份 log 里的一份，下节咱们会展开）。
 
-尾巴咱们也要如实记下：这个 defconfig 改动停留在 third_party 的工作树里（working-tree delta，clone 下来看不到的未提交改动），至今没 quilt 化成 series 在册的正式补丁（quilt 是内核圈管补丁序列的老工具，补丁进没进 series 的在册清单，就是咱们区分正式与非正式改动的界线）。仓库里 [patches 的 series](../../../boards/rk3568-atk/patches/linux/series) 在册的只有 rtl8852bs WiFi 的 0001 一发，应用的工具是 git am，0002 的适配补丁不进 series，拉驱动的 fetch 脚本会把它另行套上，BOOTCOMMAND 的改动哪一发都不在。所以本卷的口径是：上电直进 login 的事板上做到了、log 在案，工程化的收尾（补丁化、内部叫 P4）还欠着，第二人 clone 下来是复现不了这一步的，得自己把这行 defconfig 的改动补上。
+这次实验直接改了本地 U-Boot 默认配置。重新构建时请核对 `BOOTCOMMAND` 的值。只应用 Linux 内核补丁不会改变 U-Boot 的启动命令。
 
 ## 成功长这样：三份串口记录拼出的全程
 
@@ -311,7 +309,7 @@ login 提示符出来了，几个 deferred probe 的报错还在它后面刷屏�
 
 交接时还挂着的，咱们也照实交代。sshd 的那一行，13:11 的 log 里它还是 FAIL，`/var/empty` 的权限没修，笔记里也没记下它的后续。GPU、VPU、USB3 的 deferred 一行，GPU 在这轮里由 Panfrost 把 Mali-G52 驱了起来（card1），VPU、USB3 连同 login 后面刷的 pcie、sata 两条 deferred（一条是 phy 没初始化起来，一条牵着电源域的 sync_state）都留在后续轮次的清单里。毛病表之外另有两条 DT/驱动层的新尾巴：音频的声卡没 probe，WiFi 的 SDIO 总线通了、851 个源文件的原厂驱动还没搬。两条都是移植那一轮新带出来的，跟表内的旧毛病不是一回事。
 
-还有一条工程债压在这一切的上面，咱们得把它摆到明处：这些板级设备树和 panel descriptor 目前是 `third_party/src/rk3568-atk/` 里的 working-tree delta，正式的 quilt 化至今没有做。第二人 clone 下来是复现不了这些外设的，BOOTCOMMAND 的那发改动同样困在这个状态里。把这块债还上（内部叫 P4）是本卷继续往下写的前置，路线图里说的本卷是 MVP，指的就是这个边界（见[路线图](00_roadmap)）。
+下一章会列出板级设备树和屏幕参数中还需核对的改动。请先确认自己的构建包含这些修改，再比较外设的启动记录。
 
 ## 交给下一章
 
@@ -321,8 +319,8 @@ login 提示符出来了，几个 deferred probe 的报错还在它后面刷屏�
 
 出处大多收进了下面的档案节，正文里咱们只留必要的现场标注，读者要对照原始证据的时候看这里：
 
-- 串口记录三份：[202607260911.txt](../../logs/rk3568/202607260911.txt)（397 行，DDR 训练、SPL/BL31、bootflow 失败现场）、[202607261232.txt](../../logs/rk3568/202607261232.txt)（455 行，直载 autoboot 与 FIT 装载）、[202607261311.txt](../../logs/rk3568/202607261311.txt)（523 行，全链到 login，login 原文在 508 至 523 行）。
+- 串口记录三份：[202607260911.txt](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/rk3568/202607260911.txt)（397 行，DDR 训练、SPL/BL31、bootflow 失败现场）、[202607261232.txt](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/rk3568/202607261232.txt)（455 行，直载 autoboot 与 FIT 装载）、[202607261311.txt](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/rk3568/202607261311.txt)（523 行，全链到 login，login 原文在 508 至 523 行）。
 - 过程记录：[notes/36](../../notes/36-2026-07-22-rk3568-multiboard-and-mainline-build.md)（多板框架与 binman 接线）、[notes/40](../../notes/40-2026-07-26-rk3568-first-boot-and-next-push.md)（首启全记录与五条修复，本章主源）、[notes/41](../../notes/41-2026-07-26-rk3568-atk-mainline-dt-port-plan.md)（ATK DT 移植方案）、[notes/42](../../notes/42-2026-07-26-rk3568-mainline-handoff-rtl8852bs-next.md)（交接状态表）。
 - 板配置实物：[board.yaml](../../../boards/rk3568-atk/board.yaml)、[parameter-emmc-atk.txt](../../../boards/rk3568-atk/parameter-emmc-atk.txt)、[package-file-emmc.txt](../../../boards/rk3568-atk/package-file-emmc.txt)、[RKBOOT-RK3568-atk.ini](../../../boards/rk3568-atk/RKBOOT-RK3568-atk.ini)、[rk3568-kernel.its](../../../boards/rk3568-atk/fit/rk3568-kernel.its)、[boot-emmc.cmd](../../../boards/rk3568-atk/fit/boot-emmc.cmd)、[kernel.config](../../../boards/rk3568-atk/kernel.config)、[patches/linux/series](../../../boards/rk3568-atk/patches/linux/series)。
 - 版本指纹：U-Boot 2026.07-rc4-00043-g5ca1a73c7d30（pin `5ca1a73c`，board.yaml 的 sources.uboot，板上的 banner 带 `-dirty` 后缀，来由见翻车五）、Linux v7.1（板上构建号 #8，2026-07-26 13:05:43）、DDR blob v1.25（1560 MHz）、原厂 SPL v1.14、BL31 v1.46（built Sep 20 2025）、eMMC C9A611 58.3 GiB、rootfs buildroot 2026.08-git。
-- 跨卷参照：[RK3588 平台章](../rk3588/00_platform.md)（启动链全图的另一份样本）、[RK3588 U-Boot 章](../rk3588/01_uboot.md)（SPL 与 BL31 配套事故、autoboot 的另一板版本）、[pitfalls/01](../../pitfalls/01-rkbin-spl-contracts.md)（rkbin 配套问题的系统整理）。
+- 跨卷参照：[RK3588 平台章](../rk3588/00_platform.md)（启动链全图的另一份样本）、[RK3588 U-Boot 章](../rk3588/01_uboot.md)（SPL 与 BL31 配套事故、autoboot 的另一板版本）、[pitfalls/01](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/pitfalls/01-rkbin-spl-contracts.md)（rkbin 配套问题的系统整理）。

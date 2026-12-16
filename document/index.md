@@ -1,55 +1,36 @@
 ---
 layout: home
-
 hero:
-  name: "RK-FORGE / FIELD MANUAL"
-  text: "把一块 Rockchip 板，真正带到主线 Linux"
-  tagline: 从上电、引导到驱动与用户空间。命令可复现，结果在真板上验证；成功和失败都留下记录。
-  image:
-    src: /Awesome-Embedded.png
-    alt: RK-Forge Logo
+  name: 'rk-<span>forge</span>'
+  text: 从单片机到嵌入式 Linux
+  tagline: 改过一点单片机 C 程序就能开始。点选板上的器件，看看 Linux 怎样使用它。手边没有开发板也能跟着练。
   actions:
     - theme: brand
-      text: 从上电开始
-      link: /tutorial/boot/
+      text: 第一课：对照两次开机
+      link: /textbook/01-first-power-on/04-no-board-log-walkthrough
     - theme: alt
-      text: 教程目录
+      text: 入门教材
+      link: /textbook/
+    - theme: alt
+      text: 按开发板选课
       link: /tutorial/
-    - theme: alt
-      text: GitHub
-      link: https://github.com/Awesome-Embedded-Learning-Studio/rk-forge
-
 features:
-  - icon: "01"
-    title: 每板全栈,不换板
-    details: 三块板各自走完从 bring-up 到上层应用的路径。当前已推进到 GPU 显示，Qt、媒体与 AI 持续补齐。
-    link: /tutorial/
-  - icon: "02"
-    title: 追全开源
-    details: 主线优先，逐层替换闭源依赖。暂时绕不开的 blob 会被明确标出，而不是藏在脚本里。
-    link: /sdk-diff
-  - icon: "03"
-    title: 诚实的差距报告
-    details: 按子系统对照 vendor BSP 与主线：已有能力、缺口、启动状态，以及对应的真板证据。
-    link: /sdk-diff
-  - icon: "04"
-    title: 有序补丁库
-    details: quilt 风格 series，git am 落真实 commit；可 bisect，失败时原子回滚。
+  - title: 写第一个 Linux 程序
+    details: 用 C 读出电脑的开机时长，再把同一份代码编译成 ARM 程序，在模拟器里运行。
+    link: /textbook/02-first-linux-program/
+  - title: 从串口接收一帧数据
+    details: 以前你让单片机发送数据，这次你来写 Linux 接收端。在电脑上用虚拟串口就能练习。
+    link: /textbook/05-linux-applications/02-first-frame-from-serial
+  - title: 看自己的程序随系统启动
+    details: 在模拟器 QEMU 里启动两次 Linux。改过程序后，从启动记录里检查新版本有没有运行。
+    link: /textbook/04-build-from-source/05-qemu-system-boot
+  - title: RK3506B · 工业 Linux
+    details: 从串口观察板子启动，再试试网口和其他外设。
     link: /tutorial/boot/
-  - icon: "05"
-    title: forge 编排器
-    details: 把 kernel、U-Boot、rootfs 收进 setup → build → pack → assemble 流程，支持 DAG 与增量跳过。
-    link: /tutorial/forge/
-  - icon: "06"
-    title: 全栈教程
-    details: 以“通用方法 + 每板证据”组织内容。每章都配真实板上抓取，不用合成日志冒充结果。
-    link: /tutorial/
-  - icon: "07"
-    title: OpenWrt profile
-    details: "--rootfs=openwrt 切换到完整 OpenWrt；自建 musl kernel + rootfs，NAND 与 SD 双路验证。"
-    link: https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/main/board/aes/openwrt/README.md
-  - icon: "08"
-    title: NAND + SD 双启动
-    details: SPI-NAND（UBIFS）与 SD 卡（RKFW）均通过板上验证，并完整记录 loader 弱写问题的根治过程。
-    link: /tutorial/sd-boot/
+  - title: RK3568 · 驱动与外设
+    details: 读懂 64 位系统的启动过程，查看屏幕和触摸控制器怎样接入 Linux。
+    link: /tutorial/rk3568/
+  - title: RK3588 · 显示与推理
+    details: 了解开发板怎样显示 Ubuntu 桌面，再看应用怎样使用芯片上的神经网络加速器。
+    link: /tutorial/rk3588/
 ---

@@ -18,7 +18,7 @@ SD 这一路第一个要认清的事实，就是咱们一开始理所当然地�
 
 ## SD 启动协议：不是猜的，是两处证据对上的
 
-SD 怎么启动，咱们不凭感觉。一处证据是原厂的 SD 启动 log（`document/logs/vendor_sdcard_log.txt`），板子从 SD 启动的时候 SPL 打印了 `Trying fit image at 0x2000 sector`，意思是从 SD 的 sector 0x2000 读 uboot FIT，那个 sector 也就是 4MiB 偏移的地方。另一处是主线 U-Boot 的 defconfig（`evb-rk3506_defconfig`）里硬编码了一行 `CONFIG_SYS_MMCSD_RAW_MODE_U_BOOT_SECTOR=0x2000`，这正是 SPL 从 MMC 读 U-Boot 的 sector 地址。两处独立地对上了，链就是这样的：
+SD 怎么启动，咱们不凭感觉。一处证据是原厂的 SD 启动 log（[厂商系统的 SD 卡启动记录](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/vendor_sdcard_log.txt)），板子从 SD 启动的时候 SPL 打印了 `Trying fit image at 0x2000 sector`，意思是从 SD 的 sector 0x2000 读 uboot FIT，那个 sector 也就是 4MiB 偏移的地方。另一处是主线 U-Boot 的 defconfig（`evb-rk3506_defconfig`）里硬编码了一行 `CONFIG_SYS_MMCSD_RAW_MODE_U_BOOT_SECTOR=0x2000`，这正是 SPL 从 MMC 读 U-Boot 的 sector 地址。两处独立地对上了，链就是这样的：
 
 ```
 BootROM 读 SD sector 0x40 的 idblock → DDR init + SPL(rkbin)
@@ -52,7 +52,7 @@ SD-1 每次上电手敲的都是那三行，咱们是真敲烦了，所以 SD-2 
 
 ## 成功长这样
 
-SD-2 autoboot 的尽头长这样，板子上电零输入就跑到了这儿——咱们从 [boot-sdl-2026-06211109](../../logs/boot-sdl-2026-06211109.txt) 截的：
+SD-2 autoboot 的尽头长这样，板子上电零输入就跑到了这儿——咱们从 [boot-sdl-2026-06211109](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/boot-sdl-2026-06211109.txt) 截的：
 
 ```
 Hit any key to stop autoboot: 0          ← 没按键

@@ -17,8 +17,9 @@
 | `cli.py` | 命令树与参数解析，子命令按 `_cmd_*` 方法分发 | [cli.py](../../../src/forge/cli.py) |
 | `config/` | 配置加载，`Board` 读板配置、`Project` 读项目配置 | [board.py](../../../src/forge/config/board.py)、[project.py](../../../src/forge/config/project.py) |
 | `core/` | 编排的地基，DAG、内容指纹、子进程、日志、防护 | [dag.py](../../../src/forge/core/dag.py)、[stage.py](../../../src/forge/core/stage.py)、[proc.py](../../../src/forge/core/proc.py) |
-| `build/` | 各构建器，内核、U-Boot、三种 rootfs、initramfs | [linux.py](../../../src/forge/build/linux.py)、[uboot.py](../../../src/forge/build/uboot.py)、[rootfs.py](../../../src/forge/build/rootfs.py) |
-| `pack/` | 各打包器，loader、FIT、UBIFS、ext4、组装 | [fit.py](../../../src/forge/pack/fit.py)、[assemble.py](../../../src/forge/pack/assemble.py) |
+| `build/` | 编译内核与 U-Boot | [linux.py](../../../src/forge/build/linux.py)、[uboot.py](../../../src/forge/build/uboot.py) |
+| `rootfs/` | 构建根文件系统、准备目录和制作 UBI 镜像 | [buildroot.py](../../../src/forge/rootfs/buildroot.py)、[stage.py](../../../src/forge/rootfs/stage.py)、[ubifs.py](../../../src/forge/rootfs/ubifs.py) |
+| `pack/` | 打包引导程序、FIT 和存储镜像 | [fit.py](../../../src/forge/pack/fit.py)、[assemble.py](../../../src/forge/pack/assemble.py) |
 | `fetch/` | 拉源，pin 住的源码树与 WiFi 驱动 drop | [deps.py](../../../src/forge/fetch/deps.py)、[driver.py](../../../src/forge/fetch/driver.py) |
 | `tools/` | 两个纯 Python 打包器，替原厂的闭源工具 | [fit_pack.py](../../../src/forge/tools/fit_pack.py)、[rkfw_pack.py](../../../src/forge/tools/rkfw_pack.py) |
 
@@ -139,8 +140,6 @@ a misconfiguration fails at load (in <1 ms), not mid-build
 
 forge 的第一代是 bash 写的：单入口的编排器 `scripts/forge.sh` 有 444 行，每个 stage 都对应一个 `stage_xxx` 形式的函数，配上 `scripts/lib/` 下的 `stage.sh`、`env.sh`、`rkbin.sh` 一摞库脚本，再加 `build-linux.sh`、`pack-loader.sh` 这样的十几个叶子脚本。它如今已退役了，删除它的 commit 是 `cce9f63`。咱们想看旧模样的话，git 的历史里还有：`git show cce9f63^:scripts/forge.sh` 一条命令就能翻出来。它在咱们的演进史里不算失败品，四段的名字、stage 的命名、指纹的格式都是它定的，Python 版是照着它的行为逐字移植的。
 
-退役的原因记在 [architecture.md](../../architecture.md) 的决策记录里，咱们拣最实的说。
-
 头一个是环境变量的渗透。bash 靠 `source` 传配置的路子，一个变量漏了 export 或者被 `:-` 的默认值顶掉，症状要等到构建的半路才冒头，咱们之前看不到一点提示。Python 版的回应在全包只留 `Proc.run` 一个子进程的入口，[core/proc.py](../../../src/forge/core/proc.py) 文档串里的核心不变量：
 
 ```
@@ -188,7 +187,7 @@ forge assemble --board aes --variant sd  # SD 卡的 RKFW 镜像（本板 ROM �
 forge all --board aes --rootfs openwrt   # OpenWrt profile 的同一条龙
 ```
 
-产物落在 out/aes/update.img 的位置，咱们把烧录的路子记在 [QUICK_START](../../../QUICK_START.md) 里，本板 ROM 只认 RK-tool 卡的细节也有完整的交代。
+RK3506B 默认生成 `out/aes/update.img`，写入方法见[构建指南](../boot/build.md)。
 
 rk3568-atk 那边最近的一次真用 forge 是补丁化的规划：[RK3568 外设章](../rk3568/02_peripherals.md)写的做法是 `forge setup --board=rk3568-atk` 拉一份干净的、带 `.git` 的 `v7.1` 源树，然后把 working-tree 里的板级改动，各自做成 quilt 的补丁进 series。这板眼下的工程债咱们看得清楚，在册的补丁还没齐，第二个人 clone 下来之后就复现不了板上的八个子系统了，所以 setup 的这一步就是还债的起点。
 
@@ -250,7 +249,6 @@ all done → out/aes/update.img
 | 黄金网 | 三板产物的 sha256 存底 | `tests/golden/` |
 | 地基 commit | `4d70e3d`，配置进 YAML、七枚叶子与黄金网（2026 年 8 月 8 日） | git 历史 |
 | 退役 commit | `cce9f63`，scripts 的整批删除（2026 年 8 月 11 日） | git 历史 |
-| 移植决策 | 目录、配置、迁移顺序的完整记录 | [architecture.md](../../architecture.md) |
 | 打包器逆向 | 去 SDK 的评估、mkimage 的长记录 | [notes/12](../../notes/12-2026-06-17-kill-vendor-sdk-assessment.md)、[notes/20](../../notes/20-2026-06-19-mkimage-saga-handoff.md) |
 | 移植后修 bug | 普通用户全链的三修 | [notes/58](../../notes/58-2026-08-15-rk3588-wifi-rtl8723du-rtw88-bringup.md) |
 | 日用的实例 | pack fit 与 assemble 的碎节奏 | [notes/117](../../notes/117-2026-10-31-rk3588-nfs-root-direct-link-bringup.md)、[notes/123](../../notes/123-2026-11-01-rk3588-uboot-rockusb-loader-mode.md) |

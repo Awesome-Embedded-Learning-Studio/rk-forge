@@ -10,7 +10,7 @@ rootfs 这程要的是正规流程，所以上 buildroot。buildroot 会从源�
 
 ## 材料：buildroot 本体 + 咱们的 BR2_EXTERNAL
 
-buildroot 本体用 loose 检出的上游 2026.08-dev，仓库在 `third_party/buildroot/`、状态是 gitignored 的，和 uboot/linux 的 explore 模式一样。定制这一块咱们不直接改 buildroot，而是通过一棵 **BR2_EXTERNAL 树**注入：[`board/aes/buildroot-external/`](../../../boards/aes/buildroot-external/) 这棵树是 rk-forge 自有、进版本控制的，里面放着的是 `configs/rk3506_aes_defconfig`（板级 defconfig），overlay 管的是 `/etc` 配置和 init 脚本，树里的 post-build hook 也一起放着。调用的时候跑 `make BR2_EXTERNAL=.../buildroot-external rk3506_aes_defconfig`，buildroot 就会注册这棵外部树、读咱们的 defconfig。
+buildroot 本体用 loose 检出的上游 2026.08-dev，仓库在 `third_party/buildroot/`、状态是 gitignored 的，和 uboot/linux 的 explore 模式一样。定制这一块咱们不直接改 buildroot，而是通过一棵 **BR2_EXTERNAL 树**注入：[`rootfs/aes/buildroot-external/`](../../../rootfs/aes/buildroot-external/) 这棵树是 rk-forge 自有、进版本控制的，里面放着的是 `configs/rk3506_aes_defconfig`（板级 defconfig），overlay 管的是 `/etc` 配置和 init 脚本，树里的 post-build hook 也一起放着。调用的时候跑 `make BR2_EXTERNAL=.../buildroot-external rk3506_aes_defconfig`，buildroot 就会注册这棵外部树、读咱们的 defconfig。
 
 本体 loose、定制走 BR2_EXTERNAL 的结构不是洁癖。它是踩过雷才定下来的。当年咱们 `git add -A` 把 buildroot 当 embedded git 仓（gitlink）加进去，结果 clone 根本拿不到内容。解法就是 buildroot 本体保持 gitignored 的状态，defconfig 和 overlay 就全挪进了 BR2_EXTERNAL，挪进这棵真正进版本控制的树。详细的决策记在 [notes/19](../../notes/19-2026-06-18-buildroot-minimal-rootfs-first-build.md)。
 
@@ -54,7 +54,7 @@ make
 
 有两个易踩的点咱们得记下来。一是改了 `configs/*.defconfig` 之后要跑的是 `make <name>_defconfig`，**不是** `make olddefconfig`——后者只对已有的 `.config` 做比对、不重读 defconfig 文件，这次的语言标志头一回没生效，就栽在了这上面。二是咱们别画蛇添足传 `O=output`，buildroot 默认 `O=$(CURDIR)/output` 已经把 build 树放进 `output/` 了、`.config` 留 in-tree，这本来就是上游的设计、不是 hack（`git diff Makefile` 空）。
 
-自动化的事咱们也顺带交代一句。当年这个调用咱们封进过 `scripts/build-rootfs.sh`，直接跑 `scripts/build-rootfs.sh [--reconfigure] [--clean]` 就可以了。脚本里 PATH 清洗走 `lib/host.sh` 的 `forge_clean_path`，工具链路径走 `lib/toolchain.sh` 从 `config/toolchain.conf` 推导出来的单一来源（commit a3f2936），所以工具链挪位置只动 `toolchain.conf` 一处，不用改 defconfig 里的硬编码，也不用咱们手改 PATH。这一套已随 cce9f63 退役了，继任的是 [src/forge/build/rootfs.py](../../../src/forge/build/rootfs.py)：PATH 清洗并进了 [src/forge/build/host.py](../../../src/forge/build/host.py) 的 `clean_path`，工具链的单一来源挪进了 [boards/aes/board.yaml](../../../boards/aes/board.yaml) 的 `toolchain:` 块，构建时从 `toolchain_bin_dir` 改写 defconfig 里硬编码的路径，单一来源的立场没变。
+自动化的事咱们也顺带交代一句。当年这个调用咱们封进过 `scripts/build-rootfs.sh`，直接跑 `scripts/build-rootfs.sh [--reconfigure] [--clean]` 就可以了。脚本里 PATH 清洗走 `lib/host.sh` 的 `forge_clean_path`，工具链路径走 `lib/toolchain.sh` 从 `config/toolchain.conf` 推导出来的单一来源（commit a3f2936），所以工具链挪位置只动 `toolchain.conf` 一处，不用改 defconfig 里的硬编码，也不用咱们手改 PATH。这一套已随 cce9f63 退役了，继任的是 [src/forge/rootfs/buildroot.py](../../../src/forge/rootfs/buildroot.py)：PATH 清洗并进了 [src/forge/build/host.py](../../../src/forge/build/host.py) 的 `clean_path`，工具链的单一来源挪进了 [boards/aes/board.yaml](../../../boards/aes/board.yaml) 的 `toolchain:` 块，构建时从 `toolchain_bin_dir` 改写 defconfig 里硬编码的路径，单一来源的立场没变。
 
 ## 成功长这样
 
@@ -67,6 +67,6 @@ rootfs.tar    8.76 MB   ← 给 UBIFS staging 用
 
 咱们再看内容：busybox 是 ARM EABI5 **hard-float**（`ld-linux-armhf.so.3`）、动态链接，`/sbin/init` 是 busybox 的符号链接、`/etc/inittab|passwd|shadow` 齐全，glibc 的运行时加 libstdc++ 都在 `/lib`，FHS 的结构也是完整的。一份正规的、能烧能启的最小 rootfs，到手了。
 
-rootfs 烧进板子跑起来的那一轮记录在 [boot-sdl-202606181919](../../logs/boot-sdl-202606181919.txt)，链路走的是主线 U-Boot 起 ubiprog 置备、switch_root 切根，打出 `Welcome to rk-forge buildroot` 的横幅，最后 root 登了进去。把 rootfs 打包进 NAND 用的 FIT packer 已经从早期的原厂 mkimage 换成了纯 Python 的 [`scripts/fit-pack.py`](../../../src/forge/tools/fit_pack.py)（字节级复现原厂 mkimage 的 SPL 兼容 -E 外部数据布局，见 [notes/20](../../notes/20-2026-06-19-mkimage-saga-handoff.md) 的记录），ubiprog 和持久化细节则是 Ch3 的事。这章咱们只要知道一条：buildroot 出的 rootfs，板上就能跑进 shell 了。
+rootfs 烧进板子跑起来的那一轮记录在 [boot-sdl-202606181919](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/boot-sdl-202606181919.txt)，链路走的是主线 U-Boot 起 ubiprog 置备、switch_root 切根，打出 `Welcome to rk-forge buildroot` 的横幅，最后 root 登了进去。把 rootfs 打包进 NAND 用的 FIT packer 已经从早期的原厂 mkimage 换成了纯 Python 的 [`scripts/fit-pack.py`](../../../src/forge/tools/fit_pack.py)（字节级复现原厂 mkimage 的 SPL 兼容 -E 外部数据布局，见 [notes/20](../../notes/20-2026-06-19-mkimage-saga-handoff.md) 的记录），ubiprog 和持久化细节则是 Ch3 的事。这章咱们只要知道一条：buildroot 出的 rootfs，板上就能跑进 shell 了。
 
 rootfs 的内容有了。但从内核 handoff 到 busybox init 把 shell 起起来的这一段，中间还卡着两道 init 时序的暗门：头一道是控制台被抢了，另一道是新根的 `/dev` 是空的。咱们 Ch2 见。

@@ -122,4 +122,4 @@ peb=124 full-read uncorrectable → page recovery (1/64)
 - [[rootfs-weakwrite-reexam]]:之前用 SR trace(st=0x20)否回"翻案",现在看 SR trace 那次要么是真弱写抖动(偶发)、要么本身被 Linux 读 bug 污染——**主因是 Linux 读**。
 - 笔记 24:abort 真根因(独立,已修)。
 - 笔记 25:DDR/SFC 两轮误诊(本条是第三轮,同方法论)。
-- [pitfalls/05](../pitfalls/05-secure-mem-reservation-imprecise-abort.md):需补"双读者矩阵"这条。
+- [pitfalls/05](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/pitfalls/05-secure-mem-reservation-imprecise-abort.md):需补"双读者矩阵"这条。

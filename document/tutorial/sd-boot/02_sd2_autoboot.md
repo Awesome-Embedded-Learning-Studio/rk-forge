@@ -51,7 +51,7 @@ git -C $UBOOT_DIR worktree remove --force $WT_DIR   # trap on exit，无论成�
 
 ## 成功长这样
 
-SD defconfig 编出来的 `uboot-sd.img` 烧进 `update-sd.img`，RK 工具也把卡写好了，咱们一上电、一个键都不用敲，[boot-sdl-2026-06211109](../../logs/boot-sdl-2026-06211109.txt) 就是 SD-2 的全自动 boot：
+SD defconfig 编出来的 `uboot-sd.img` 烧进 `update-sd.img`，RK 工具也把卡写好了，咱们一上电、一个键都不用敲，[boot-sdl-2026-06211109](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/boot-sdl-2026-06211109.txt) 就是 SD-2 的全自动 boot：
 
 ```
 Hit any key to stop autoboot: 0          ← 倒计时归零，没人按键

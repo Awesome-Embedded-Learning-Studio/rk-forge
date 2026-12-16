@@ -95,7 +95,7 @@ WARNING: No OPTEE provided by BL2 boot loader, Booting device without OPTEE init
 - BL31 v1.54 这一代把自身的装载基址迁到了 0x60000，旧 SPL 的交棒逻辑还是按它当年配套的老基址去的。
 - 于是 BL31 根本没被执行，安全世界没搭起来，自然也没有 `NOTICE: BL31`，板子复位重来，循环 23 次以上。
 
-最骗人的一点是对照板给的假安全感：RK3568-atk 用“rkbin 的原厂 SPL 加主线 U-Boot”的组合在板上跑得好好的，咱们把这套组合照搬到 RK3588 上就翻了车。原因是 rkbin 的 `rk356x_spl` 没有这次基址迁移，而 `rk3588_spl` 是有的。**别把一块板的 rkbin 组合经验平移到另一块**，闭源 blob 的版本配套关系咱们只能逐板去验证。这跟 RK3506B 那卷 [rkbin 配套问题的 pitfalls 笔记](../../pitfalls/01-rkbin-spl-contracts.md) 里芯片标签、OP-TEE 哈希校验、FIT 布局三件事是同一类问题：rkbin 单方面定死的这类配套不会写进任何文档，所以咱们遇到了再对齐，或者就提前把它们逐项核对好了。
+最骗人的一点是对照板给的假安全感：RK3568-atk 用“rkbin 的原厂 SPL 加主线 U-Boot”的组合在板上跑得好好的，咱们把这套组合照搬到 RK3588 上就翻了车。原因是 rkbin 的 `rk356x_spl` 没有这次基址迁移，而 `rk3588_spl` 是有的。**别把一块板的 rkbin 组合经验平移到另一块**，闭源 blob 的版本配套关系咱们只能逐板去验证。这跟 RK3506B 那卷 [rkbin 配套问题的 pitfalls 笔记](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/pitfalls/01-rkbin-spl-contracts.md) 里芯片标签、OP-TEE 哈希校验、FIT 布局三件事是同一类问题：rkbin 单方面定死的这类配套不会写进任何文档，所以咱们遇到了再对齐，或者就提前把它们逐项核对好了。
 
 定位阶段的实验设计也值得咱们记上一笔。当时链上的嫌疑人有三个：原厂 SPL、主线 U-Boot 自身，还有排在最后的 BL31。判别实验的设计原则是**一次只换一级、其余全不动**，咱们当时的做法，是把 @0x40 的 idblock 换成主线 binman 的 `idbloader.img`，DDR blob 是不动的，SPL 从原厂换成了主线。如果 banner 出来了，凶手就是被换掉的那一级。如果换完之后咱们看到的还是 bootloop，嫌疑就得移交给主线 U-Boot 自身了。这是二分法在启动链上的应用，跟心跳表配合着用：心跳表告诉你死的是哪一级，判别实验告诉你换了它行不行。最终的修复（下一小节），正是这次的“换 SPL”实验换出来的结果。
 
@@ -342,7 +342,7 @@ MMC read: dev # 0, block # 24576, count 131072 ... 131072 blocks read: OK
 - U-Boot 源码基线：2026.07-rc4，pin 在提交 `5ca1a73c`（board.yaml 的 `sources.uboot` 段），十发补丁从这个基线重放。
 - autoboot 三补丁（0001/0002/0003）齐活那轮 update.img 的 MD5 前缀：`8520c77f`。
 - 触发 bootloop 的第一版镜像里，u-boot.itb 中 u-boot 本体（Image 0，818288 B）的 sha256 前缀是 `e0f0a73688`（dumpimage 记录，见 bootloop-analysis）。
-- bootloop 原始 log：[202607271337.txt](../../logs/rk3588/202607271337.txt)（212 行），逐级分析见 `logs/rk3588/bootloop-analysis.md`。
-- 收工 bootlog：[202608011826.txt](../../logs/rk3588/202608011826.txt)（“成功长这样”一节的出处）。
+- bootloop 原始 log：[202607271337.txt](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/rk3588/202607271337.txt)（212 行），逐级分析见 [逐级分析](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/rk3588/bootloop-analysis.md)。
+- 收工 bootlog：[202608011826.txt](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/26776eba4a6095d2bc790dae778f4f79d3b500fc/document/logs/rk3588/202608011826.txt)（“成功长这样”一节的出处）。
 - USE_PREBOOT 误判与音量键排查全记录：`notes/loader/001-2026-11-02-ddrbin-dnl-re.md`（§8）与 `notes/loader/002-2026-11-02-volup-loader-mode-saga.md`。
 - 其余过程记录：`notes/43`（波特率与 autoboot）、`notes/49`（bootloop 根因）、`notes/50`（首次启动的 root 设备号与波特率）、`notes/123`（rockusb 启用链预研）。

@@ -1,0 +1,26 @@
+# 用户级 systemd 单元模板：rk-statusd.service
+#
+# 安装步骤（在本目录）：
+#   1. 把下面 ExecStart 里的占位改成您的串口路径和编译出的 collector 路径。
+#   2. mkdir -p ~/.config/systemd/user/
+#   3. cp rk-statusd.service ~/.config/systemd/user/
+#   4. systemctl --user daemon-reload
+#   5. systemctl --user enable --now rk-statusd
+#   6. systemctl --user status rk-statusd     # 看运行状态
+#   7. journalctl --user -u rk-statusd -f     # 跟着看输出
+#
+# 停止用 systemctl --user stop rk-statusd，改了单元文件后重新 daemon-reload。
+
+[Unit]
+Description=从串口采集状态帧，写日志并发给 TCP 监控端
+
+[Service]
+# 把 /dev/ttyUSB0 换成您的串口，路径换成您机器上 collector 的位置。
+# --log 不写时默认 ./statusd.log，服务的工作目录不固定，建议写绝对路径。
+ExecStart=/home/你的用户名/rk-forge/document/textbook/examples/statusd/collector /dev/ttyUSB0 --log %h/statusd.log
+# 异常退出（退出码非 0 或被信号杀死）时自动拉起；正常 stop 不重启。
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

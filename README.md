@@ -1,80 +1,34 @@
-<div align="center">
+# rk-forge · 从单片机到嵌入式 Linux
 
-# rk-forge
+[在线阅读](https://awesome-embedded-learning-studio.github.io/rk-forge/) · [教材目录](document/textbook/index.md) · [English](README.en.md)
 
-每板全栈的 Rockchip 主线 Linux 教学 + 工程项目 · RK3506B / RK3568 / RK3588
-主线优先 · 真板诚实 · 追全开源
+如果你改过一点单片机的 C 程序，会用变量、条件和循环，就可以从这里学 Linux。第一课只需要浏览器，不用买板，也不用先编译系统。
 
-[![License](https://img.shields.io/badge/License-MIT-orange?style=flat-square)](LICENSE)
-[![Kernel](https://img.shields.io/badge/Kernel-mainline%207.1-blue?style=flat-square)](#这是什么)
-[![U-Boot](https://img.shields.io/badge/U--Boot-mainline%202026.07--rc4-blue?style=flat-square)](#这是什么)
-[![Mainline](https://img.shields.io/badge/Mainline-first%20%E2%9C%93-brightgreen?style=flat-square)](#这是什么)
-[![Boards](https://img.shields.io/badge/boards-RK3506B%20%C2%B7%20RK3568%20%C2%B7%20RK3588-brightgreen?style=flat-square)](#这是什么)
-[![WSL2](https://img.shields.io/badge/WSL2-tested-brightgreen?style=flat-square)](QUICK_START.md)
-[![Docs](https://img.shields.io/badge/docs-online%20%E2%86%92-blue?style=flat-square)](https://awesome-embedded-learning-studio.github.io/rk-forge/)
-[![Deploy](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/actions/workflows/deploy.yml/badge.svg)](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/actions/workflows/deploy.yml)
+**[打开第一课：对照两次开机的串口记录](document/textbook/01-first-power-on/04-no-board-log-walkthrough.md)**。一次开机成功，另一次中途停了。试着找出两次开机最后都走到的那一行，再看看是哪条命令查出了系统已经运行了多久。
 
-[English](README.en.md) · 中文
+## 在电脑上动手
 
-</div>
+接着写[第一个 Linux 程序](document/textbook/02-first-linux-program/index.md)，用 C 读出开机时长。先在电脑上编译运行，再把同一份代码编译成 ARM 程序，用模拟器 QEMU 运行。用 Windows 的读者可以跟着[环境准备](document/tutorial/host/00_wsl2.md)装好 Linux。
 
----
+之后看你更想做什么：
 
-## 这是什么
+- **想写应用**，就把小程序改成[采集服务](document/textbook/05-linux-applications/index.md)。以前你让单片机往串口发数据，这次你写接收端，用虚拟串口练习收齐一帧数据。
+- **想弄清系统怎么启动**，就从[启动记录](document/textbook/03-read-boot-log/index.md)里找出 Linux 接手的位置，再[用 QEMU 启动系统](document/textbook/04-build-from-source/05-qemu-system-boot.md)。改一次程序，重启后看打印的版本有没有变。
 
-rk-forge 把**主线** Linux 7.1 + U-Boot 2026.07 跑到三块 Rockchip 板上,围绕每块板搭一条从驱动 bring-up 到应用层的全栈车道。**不是**发行版镜像 / Armbian / Yocto / 厂商 BSP——交付的是可复现构建链 + 有序补丁库 + 教程,不是成品。
+## 手里有开发板，选对应的教程
 
-- **主线优先**:kernel / U-Boot 走上游,只集成不重造;`rkbin` 是唯一闭源依赖(当靶子、追踪消除)。
-- **真板诚实**:每项能力挂真板证据,跑通说跑通、没通标没通,状态不刷绿。
-- **追全开源**:逐层消灭闭源 blob,走向全开源(北极星)。
+在 [Awesome-Embedded 的嵌入式 Linux 路线](https://awesome-embedded-learning-studio.github.io/Awesome-Embedded/roadmap/03-linux/rk-forge)里，rk-forge 和 imx-forge 是并列的入口。基础知识在这里就能学，三块 Rockchip 开发板任选一块即可。
 
-> 定位的完整论述与设计原则见 [蓝图与定位](document/blueprint.md);架构与构建见 [架构与构建](document/architecture.md)(这两份也在[文档站](https://awesome-embedded-learning-studio.github.io/rk-forge/)「项目」菜单里)。
+| 开发板 | 现有教程 | 后续方向 |
+| --- | --- | --- |
+| 正点原子 RK3506B | [从上电到内核启动](document/tutorial/boot/index.md)，再试[网口和串口](document/tutorial/peripherals/index.md) | 工业 Linux 与数据采集 |
+| 正点原子 RK3568 | [看 64 位 Linux 启动，查屏幕和触摸的配置](document/tutorial/rk3568/index.md) | Linux 驱动开发与 Android 应用入门 |
+| 迅为 iTOP-RK3588 | [从系统启动到桌面显示](document/tutorial/rk3588/index.md)，再看[板端推理实验](document/tutorial/rk3588/08_npu.md) | 端侧 AI 与音视频加速 |
 
-## 🚀 快速开始
+## 复现实验和参与编写
 
-```bash
-python3 src/forge/cli.py doctor --board aes   # 检查 host 依赖 + 交叉工具链(缺啥给 apt 命令)
-python3 src/forge/cli.py all    --board aes   # setup → build → pack → assemble → board/aes/out/update.img
-```
+想自己编译系统，可以从 [RK3506B 构建指南](document/tutorial/boot/build.md)开始。[板级配置和补丁](boards/)描述硬件，[根文件系统](rootfs/)提供各板运行的程序和配置。用 [forge](src/forge/) 构建镜像，或按[仿真说明](src/sim/README.md)在电脑上做实验。
 
-默认板 `aes`(RK3506B);构建其它板加 `--board=rk3568-atk` / `rk3588-topeet`(自动选工具链 / 存储 / rootfs profile);OpenWrt 加 `--rootfs=openwrt`。完整步骤、烧录上板、常见坑见 [QUICK_START.md](QUICK_START.md) 与 [document/tutorial/](document/tutorial/)。
+如果某一步跟不下去，欢迎[告诉我们](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/issues)你读的是哪一节、执行了什么命令，以及实际看到了什么。补充实验或修改代码前请看[贡献指南](.github/CONTRIBUTING.md)。
 
-## 去哪找什么
-
-| 想找什么 | 去哪 |
-|---|---|
-| 怎么用 / 教程 | [document/tutorial/](document/tutorial/) |
-| 每板规划与进度(ROADMAP) | [document/planning/](document/planning/) |
-| 主线 vs vendor 差距、**验证了什么** | [document/sdk-diff.md](document/sdk-diff.md) |
-| 闭源 blob 清单与消除路径 | [document/blobs.md](document/blobs.md) |
-| 踩过的坑 | [document/pitfalls/](document/pitfalls/) |
-| 真板日志 / 时间线 | [document/logs/](document/logs/) · [document/notes/](document/notes/) |
-| 定位与设计原则 | [document/blueprint.md](document/blueprint.md) |
-| 架构与构建 | [document/architecture.md](document/architecture.md) |
-| 贡献指南 | [CONTRIBUTING.md](CONTRIBUTING.md) |
-
-## 仓库结构
-
-```
-scripts/                      forge.sh(单一入口)+ lib/ + build-*/pack-* .sh + apply-series.sh + 纯 Python 打包器
-patches/<board>/{linux,uboot}/series   按板隔离的有序补丁序列(git format-patch 的 [PATCH] 主题)
-board/                        各板构建工作区 + 配置(aes · rk3568-atk · rk3588-topeet)
-third_party/                  rkbin(pinned submodule)· buildroot · src/<board>/(主线源码树)
-reference/                    各板 vendor SDK(参照/萃取池,非构建依赖)
-config/                       forge.env · toolchain.conf(声明式配置)
-document/                     tutorial · planning · sdk-diff · blobs · pitfalls · logs · notes
-```
-
-> 这是**当前**布局;正在就地重构为更清晰的形状(无 `config/` 目录、`board/→boards/` 自含 `board.yaml`+`patches/`、产物归到根 `out/`)。目标结构见 [document/architecture.md](document/architecture.md)。
-
-## 📄 协议
-
-MIT,详见 [LICENSE](LICENSE)。源自 GPL SDK 的补丁保留 GPL-2.0 并在补丁头标注。`rkbin` 为 Rockchip 专有固件,仅以 pinned 子模块引用,**不拷入本仓库**、不再分发。
-
----
-
-<div align="center">
-
-[⭐ Star](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge) · [🍴 Fork](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/fork) · [📢 Issues](https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/issues)
-
-</div>
+本仓库采用 [MIT 许可证](LICENSE)。源自 GPL 项目的补丁保留原许可。Rockchip 的专有固件 `rkbin` 通过 Git 子模块引用，不随本仓库再分发。
